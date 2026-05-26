@@ -82,8 +82,31 @@ const websiteSchema = {
   keywords="Senior Product Engineer, Argentina, LATAM, AI agents, Claude, Anthropic, vertical SaaS, NestJS, TypeScript, SvelteKit, freelance, USD remoto, Kaszek hackathon, Buenos Aires"
 >
   <Fragment slot="head">
+    {/* Preload LCP portrait — only on home where it renders */}
+    <link
+      rel="preload"
+      as="image"
+      href="/portrait-800.avif"
+      type="image/avif"
+      imagesrcset="/portrait-400.avif 400w, /portrait-800.avif 800w, /portrait-1200.avif 1200w"
+      imagesizes="(min-width: 1280px) 26rem, (min-width: 1024px) 22rem, 85vw"
+    />
     <JsonLd schema={personSchema} />
     <JsonLd schema={websiteSchema} />
+    <JsonLd
+      schema={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: dict.faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      }}
+    />
   </Fragment>
 
   <MenuBar locale={locale} dict={dict} />

@@ -40,8 +40,8 @@ const canonical = new URL(currentPath, siteOrigin).href;
 const esUrl = new URL(ensureSlash(pathEs), siteOrigin).href;
 const enUrl = new URL(ensureSlash(pathEn), siteOrigin).href;
 
-// OG image — for now uses the portrait (until a dedicated banner is designed)
-const ogImage = new URL("/portrait-1200.jpg", siteOrigin).href;
+// OG image — 1200×630 branded banner
+const ogImage = new URL("/og/default.png", siteOrigin).href;
 ---
 
 <!doctype html>
@@ -70,8 +70,9 @@ const ogImage = new URL("/portrait-1200.jpg", siteOrigin).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content="Emanuel Cejas — Senior Product Engineer" />
-    <meta property="og:image:width" content="800" />
-    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
