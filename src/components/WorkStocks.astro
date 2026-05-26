@@ -1,0 +1,128 @@
+---
+interface Metric {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  name: string;
+  description: string;
+  metrics: Metric[];
+  link?: { label: string; href: string };
+}
+
+const { name, description, metrics, link } = Astro.props;
+
+const points = [
+  "0,32", "6,30", "12,28", "18,29", "24,24", "30,25", "36,21", "42,22",
+  "48,18", "54,19", "60,14", "66,15", "72,11", "78,12", "84,8", "90,9", "96,5",
+].join(" ");
+---
+
+<article
+  class="group relative flex h-full flex-col gap-5 rounded-[20px] border-[0.5px] border-[rgba(255,255,255,0.08)] bg-[rgba(20,20,22,0.7)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-1"
+  data-glass
+>
+  <header class="flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span
+        class="flex size-9 items-center justify-center rounded-[10px] bg-[var(--color-stocks-up-soft)] text-[var(--color-stocks-up)]"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="size-4">
+          <path d="M3 17l6-6 4 4 8-8v4h2V4h-7v2h4l-7 7-4-4-8 8z" />
+        </svg>
+      </span>
+      <div class="flex flex-col">
+        <span class="text-[11px] tracking-tight text-[var(--color-text-3)]">
+          Stocks
+        </span>
+        <h3 class="text-[16px] font-semibold tracking-[-0.01em] text-[var(--color-text)]">
+          {name}
+        </h3>
+      </div>
+    </div>
+    <span
+      class="inline-flex items-center gap-1 rounded-full bg-[var(--color-stocks-up-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-stocks-up)]"
+    >
+      ↑ Growing
+    </span>
+  </header>
+
+  <div class="flex items-end justify-between">
+    <div class="flex flex-col gap-1">
+      <span
+        class="text-[3.5rem] font-light leading-none tracking-[-0.04em] text-[var(--color-text)]"
+        style="font-feature-settings: 'tnum';"
+      >
+        {metrics[0]?.value}
+      </span>
+      <span class="text-[11px] text-[var(--color-text-3)]">
+        {metrics[0]?.label}
+      </span>
+    </div>
+    <span class="text-[11px] font-mono font-medium text-[var(--color-stocks-up)]">
+      ↑ +9 ytd
+    </span>
+  </div>
+
+  <svg
+    viewBox="0 0 100 40"
+    class="h-14 w-full"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="stocksFill" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="var(--color-stocks-up)" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="var(--color-stocks-up)" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <polyline
+      points={`0,40 ${points} 100,40`}
+      fill="url(#stocksFill)"
+      stroke="none"
+    />
+    <polyline
+      points={points}
+      fill="none"
+      stroke="var(--color-stocks-up)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+
+  <dl class="grid grid-cols-2 gap-3 border-t border-[var(--color-divider)] pt-4 text-[12px]">
+    {
+      metrics.slice(1).map((m) => (
+        <div class="flex flex-col gap-1">
+          <dt class="text-[11px] text-[var(--color-text-3)]">{m.label}</dt>
+          <dd class="text-[15px] font-semibold text-[var(--color-text)]">
+            {m.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <p class="text-[13.5px] leading-relaxed text-[var(--color-text-2)]">
+    {description}
+  </p>
+
+  {
+    link && (
+      <footer class="mt-auto flex items-center gap-4 text-[13px]">
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-stocks-up)]"
+        >
+          {link.label} ↗
+        </a>
+      </footer>
+    )
+  }
+</article>

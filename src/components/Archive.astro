@@ -1,0 +1,124 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+
+// Tint per item (cassette palette)
+const tints = ["#ffb347", "#0a84ff", "#5e5ce6", "#5ac8fa", "#ff9f0a", "#30d158", "#ff375f"];
+---
+
+<section
+  id="archive"
+  class="container-wide pb-12 pt-[var(--space-section)]"
+  aria-labelledby="archive-title"
+>
+  <header class="reveal mb-12 flex flex-col gap-6" data-reveal>
+    <span class="rule-hairline w-24" aria-hidden="true"></span>
+    <p class="section-eyebrow">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.archive.eyebrow}</span>
+      <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">/ ARCHIVE</span>
+    </p>
+    <h2 id="archive-title" class="section-h2 max-w-3xl">
+      {dict.archive.title.lead}{" "}
+      <span class="section-h2-soft">{dict.archive.title.accent}</span>
+      {dict.archive.title.tail}
+    </h2>
+    <p class="max-w-xl text-[14.5px] leading-relaxed text-[var(--color-text-2)]">
+      {dict.archive.note}
+    </p>
+  </header>
+
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      dict.archive.items.map((item, idx) => {
+        const tint = tints[idx % tints.length];
+        return (
+          <li class="reveal" data-reveal style={`--reveal-delay: ${idx * 70}ms;`}>
+            <article
+              class="float-on-hover group relative flex h-full flex-col gap-4 overflow-hidden rounded-[16px] border-[0.5px] border-[rgba(255,255,255,0.08)] bg-[rgba(20,20,22,0.7)] p-5 shadow-[var(--shadow-card)] backdrop-blur-2xl"
+              data-glass
+            >
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.18em]"
+                    style={`color:${tint};`}
+                  >
+                    {item.tag}
+                  </span>
+                  <h3 class="text-[18px] font-semibold tracking-[-0.015em] text-[var(--color-text)]">
+                    {item.name}
+                  </h3>
+                </div>
+                <span class="shrink-0 font-mono text-[10.5px] text-[var(--color-text-faint)]">
+                  {item.year}
+                </span>
+              </header>
+
+              <p class="text-[13px] leading-relaxed text-[var(--color-text-2)]">
+                {item.description}
+              </p>
+
+              <ul class="mt-auto flex flex-wrap gap-1.5">
+                {item.stack.map((s) => (
+                  <li class="chip" style={`border-color: ${tint}33;`}>{s}</li>
+                ))}
+              </ul>
+
+              <footer class="flex items-center justify-between gap-3 border-t border-[var(--color-divider)] pt-3 text-[11.5px]">
+                <span class="font-mono uppercase tracking-[0.16em] text-[var(--color-text-3)]">
+                  /{" "}
+                  <span style={`color:${tint};`}>{item.status}</span>
+                </span>
+                {item.link && (
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-underline text-[var(--color-text)] transition-colors"
+                    style={`--hover-color:${tint};`}
+                  >
+                    {item.link.label} ↗
+                  </a>
+                )}
+              </footer>
+
+              <span
+                class="pointer-events-none absolute inset-x-0 top-0 h-px scale-x-0 origin-left transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+                style={`background:${tint};`}
+                aria-hidden="true"
+              ></span>
+            </article>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  {/* CTA to projects page */}
+  <a
+    href={dict.archive.cta.href}
+    class="reveal group mt-10 flex items-center justify-between gap-6 rounded-[16px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(20,20,22,0.6)] px-6 py-5 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-amber)] hover:bg-[var(--color-amber-soft)] sm:px-8"
+    data-reveal
+  >
+    <div class="flex flex-col gap-1">
+      <span class="text-[16px] font-semibold leading-snug tracking-[-0.005em] text-[var(--color-text)] transition-colors group-hover:text-[var(--color-amber)]">
+        {dict.archive.cta.label}
+      </span>
+      <span class="text-[13px] text-[var(--color-text-2)]">
+        {dict.archive.cta.sub}
+      </span>
+    </div>
+    <span
+      class="inline-flex size-10 shrink-0 items-center justify-center rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] text-[var(--color-text)] transition-all duration-300 group-hover:border-[var(--color-amber)] group-hover:bg-[var(--color-amber)] group-hover:text-[#0a0a0c]"
+      aria-hidden="true"
+    >
+      →
+    </span>
+  </a>
+</section>

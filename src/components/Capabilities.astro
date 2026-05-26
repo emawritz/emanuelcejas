@@ -1,0 +1,200 @@
+---
+import type { Dict } from "../i18n/dictionary";
+import TrafficLights from "./TrafficLights.astro";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+
+const icons = [
+  '<path d="M4 5h16v10H4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 19h8M12 15v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  '<rect x="3.5" y="4.5" width="17" height="6" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/><rect x="3.5" y="13.5" width="17" height="6" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="7" cy="7.5" r="0.7" fill="currentColor"/><circle cx="7" cy="16.5" r="0.7" fill="currentColor"/>',
+  '<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z" fill="currentColor" opacity="0.85"/><path d="M19 14l0.8 2.2 2.2 0.8-2.2 0.8L19 20l-0.8-2.2L16 17l2.2-0.8L19 14z" fill="currentColor" opacity="0.7"/>',
+  '<rect x="6.5" y="6.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/><rect x="9.5" y="9.5" width="5" height="5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M4 9h2M4 13h2M18 9h2M18 13h2M9 4v2M13 4v2M9 18v2M13 18v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+  '<path d="M8 4v6M16 4v6M6 10h12v3a6 6 0 11-12 0v-3zM12 19v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>',
+  '<path d="M12 21a6 6 0 006-6V9a2 2 0 00-4 0V5a2 2 0 10-4 0v4M10 9a2 2 0 10-4 0v6a6 6 0 006 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+];
+
+const accents = [
+  "#0a84ff", // Frontend → blue
+  "#5e5ce6", // Backend → purple
+  "#ff375f", // AI / Agents → pink
+  "#30d158", // Native & Infra → green
+  "#ff9f0a", // Integrations → orange
+  "#5ac8fa", // How I work → cyan
+];
+---
+
+<section id="build" class="container-wide pb-12 pt-[var(--space-section)]">
+  <header
+    class="reveal mb-16 flex flex-col gap-6"
+    data-reveal
+  >
+    <span class="rule-hairline w-24" aria-hidden="true"></span>
+    <p class="section-eyebrow">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.build.eyebrow}</span>
+      <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">/ STACK</span>
+    </p>
+    <h2 class="section-h2 max-w-3xl">
+      {dict.build.title.lead}
+      <span class="section-h2-soft">{dict.build.title.accent}</span>
+      {dict.build.title.tail}
+    </h2>
+    <p class="max-w-xl text-[14.5px] leading-relaxed text-[var(--color-text-2)]">
+      {dict.build.note}
+    </p>
+  </header>
+
+  <div class="reveal window" data-reveal data-glass>
+    <div class="titlebar">
+      <TrafficLights />
+      <span class="ml-2 flex-1 truncate text-center font-mono text-[11px] text-[var(--color-text-3)]">
+        System Settings — Stack
+      </span>
+      <span class="font-mono text-[11px] text-[var(--color-text-faint)]">
+        {dict.build.groups.length} panes
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[15rem_1fr]" data-settings>
+      <aside
+        class="border-b-[0.5px] border-[var(--color-divider)] bg-[rgba(34,34,38,0.5)] p-2.5 lg:border-b-0 lg:border-r-[0.5px]"
+        role="tablist"
+        aria-label={dict.build.eyebrow}
+      >
+        <ul class="flex flex-row gap-1 overflow-x-auto lg:flex-col">
+          {
+            dict.build.groups.map((g, idx) => (
+              <li class="shrink-0 lg:shrink lg:w-full">
+                <button
+                  type="button"
+                  role="tab"
+                  data-settings-tab={idx}
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  aria-controls={`settings-pane-${idx}`}
+                  class="group flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[13.5px] text-[var(--color-text-2)] transition-colors aria-selected:bg-[var(--color-blue)] aria-selected:text-white hover:bg-[rgba(255,255,255,0.08)] aria-selected:hover:bg-[var(--color-blue)]"
+                >
+                  <span
+                    class="flex size-6 shrink-0 items-center justify-center rounded-[6px] group-aria-selected:bg-white/15"
+                    style={`background:${accents[idx]}1F; color:${accents[idx]};`}
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 24 24" class="size-3.5" set:html={icons[idx]} />
+                  </span>
+                  <span class="truncate font-medium">{g.title}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+
+      <div class="p-6 sm:p-10">
+        {
+          dict.build.groups.map((g, idx) => (
+            <section
+              id={`settings-pane-${idx}`}
+              role="tabpanel"
+              data-settings-pane={idx}
+              hidden={idx !== 0}
+              class="flex flex-col gap-6"
+            >
+              <header class="flex items-center justify-between gap-3 border-b-[0.5px] border-[var(--color-divider)] pb-5">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="flex size-10 shrink-0 items-center justify-center rounded-[10px]"
+                    style={`background:${accents[idx]}1F; color:${accents[idx]};`}
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 24 24" class="size-5" set:html={icons[idx]} />
+                  </span>
+                  <h3 class="text-[20px] font-semibold tracking-[-0.01em] text-[var(--color-text)]">
+                    {g.title}
+                  </h3>
+                </div>
+                <span class="text-[11px] text-[var(--color-text-faint)]">
+                  {g.items.length} items
+                </span>
+              </header>
+
+              <ul class="flex flex-col">
+                {g.items.map((item) => (
+                  <li class="flex items-center justify-between gap-3 border-b-[0.5px] border-[var(--color-divider)] py-3.5 last:border-b-0">
+                    <span class="text-[14px] text-[var(--color-text)]">{item}</span>
+                    <span
+                      class="inline-flex h-[20px] items-center rounded-full px-2 text-[10.5px] font-medium"
+                      style={`background:${accents[idx]}24; color:${accents[idx]};`}
+                    >
+                      ON
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-settings]").forEach((root) => {
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-settings-tab]");
+    const panes = root.querySelectorAll<HTMLElement>("[data-settings-pane]");
+
+    // Animate each pane on first render
+    panes.forEach((p) => {
+      p.style.transition =
+        "opacity 320ms cubic-bezier(0.16,1,0.3,1), transform 320ms cubic-bezier(0.16,1,0.3,1)";
+    });
+
+    function activate(idx: number) {
+      tabs.forEach((t, i) => t.setAttribute("aria-selected", i === idx ? "true" : "false"));
+      // Smooth crossfade + slide
+      panes.forEach((p, i) => {
+        if (i === idx) {
+          p.removeAttribute("hidden");
+          // Force reflow then animate in
+          p.style.opacity = "0";
+          p.style.transform = "translateX(10px)";
+          // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+          void p.offsetHeight;
+          requestAnimationFrame(() => {
+            p.style.opacity = "1";
+            p.style.transform = "translateX(0)";
+          });
+        } else {
+          p.style.opacity = "0";
+          p.style.transform = "translateX(-6px)";
+          setTimeout(() => p.setAttribute("hidden", ""), 200);
+        }
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.getAttribute("data-settings-tab"));
+        if (!Number.isNaN(idx)) activate(idx);
+      });
+      tab.addEventListener("keydown", (e) => {
+        const arr = Array.from(tabs);
+        const cur = arr.indexOf(tab);
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = arr[(cur + 1) % arr.length];
+          next?.focus();
+          activate(arr.indexOf(next));
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = arr[(cur - 1 + arr.length) % arr.length];
+          prev?.focus();
+          activate(arr.indexOf(prev));
+        }
+      });
+    });
+  });
+</script>

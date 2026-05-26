@@ -1,0 +1,88 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="container-wide pb-4">
+  <!-- macOS Sequoia notification banner -->
+  <article
+    role="status"
+    aria-live="polite"
+    data-glass
+    class="group relative mx-auto flex w-full max-w-[480px] items-start gap-3 rounded-[18px] border-[0.5px] border-[rgba(255,255,255,0.14)] bg-[rgba(50,50,55,0.72)] p-3 pr-4 shadow-[var(--shadow-notification)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-0.5 sm:max-w-[520px]"
+  >
+    <!-- App icon -->
+    <div
+      class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#d97706] to-[#7c2d12] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)]"
+      aria-hidden="true"
+    >
+      <!-- Anthropic-inspired mark (stylized A) -->
+      <svg viewBox="0 0 24 24" class="size-5 text-white" fill="currentColor">
+        <path d="M9.2 4h2.6l5.4 16h-2.8l-1.2-3.6H6l-1.2 3.6H2L7.4 4h1.8zm-2.3 9.7h5.2L9.5 6.5 6.9 13.7z" />
+      </svg>
+    </div>
+
+    <!-- Body -->
+    <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div class="flex items-baseline justify-between gap-3">
+        <span class="truncate text-[13px] font-semibold tracking-tight text-[var(--color-text)]">
+          {dict.kaszek.app}
+        </span>
+        <span class="shrink-0 text-[11px] text-[var(--color-text-3)]">
+          {dict.kaszek.time}
+        </span>
+      </div>
+      <p class="truncate text-[13px] font-medium text-[var(--color-text)]">
+        {dict.kaszek.title}
+      </p>
+      <p class="text-[12.5px] leading-snug text-[var(--color-text-2)]">
+        {dict.kaszek.body}
+      </p>
+
+      <a
+        href="#work"
+        class="mt-1.5 inline-flex w-fit items-center gap-1 text-[12px] font-medium text-[var(--color-blue)] transition-opacity hover:opacity-80"
+      >
+        {dict.kaszek.cta}
+      </a>
+    </div>
+
+    <!-- Dismiss button (visible on hover) -->
+    <button
+      type="button"
+      aria-label={dict.kaszek.dismiss}
+      data-dismiss-notification
+      class="absolute right-2 top-2 inline-flex size-5 items-center justify-center rounded-full bg-[rgba(255,255,255,0.12)] text-[var(--color-text-2)] opacity-0 transition-opacity duration-200 hover:bg-[rgba(255,255,255,0.2)] hover:text-[var(--color-text)] focus-visible:opacity-100 group-hover:opacity-100"
+    >
+      <svg viewBox="0 0 10 10" class="size-2.5" fill="none" aria-hidden="true">
+        <path
+          d="M1 1l8 8M9 1l-8 8"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+    </button>
+  </article>
+</section>
+
+<script>
+  document.querySelectorAll("[data-dismiss-notification]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const article = btn.closest("article");
+      if (!article) return;
+      article.animate(
+        [
+          { transform: "translateX(0)", opacity: 1 },
+          { transform: "translateX(120%)", opacity: 0 },
+        ],
+        { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)" }
+      ).onfinish = () => article.remove();
+    });
+  });
+</script>

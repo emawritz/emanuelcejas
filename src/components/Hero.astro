@@ -1,0 +1,250 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+const letters = Array.from(dict.hero.name);
+---
+
+<section
+  class="relative flex min-h-[calc(100dvh-2.25rem)] flex-col overflow-hidden bg-black px-6 py-12 sm:py-16"
+  aria-labelledby="hero-name"
+  data-hero
+  style="background: #000;"
+>
+  <!-- Pure black backdrop -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-10"
+    aria-hidden="true"
+    style="background: radial-gradient(ellipse 65% 50% at 50% 45%, rgba(20,20,22,1) 0%, rgba(0,0,0,1) 70%);"
+  >
+  </div>
+
+  <!-- Ambient light spill — navy + warm grey from portrait palette -->
+  <div
+    class="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.18] blur-[140px] motion-safe:[animation:ambient-light_26s_ease-in-out_infinite]"
+    aria-hidden="true"
+    style="background: conic-gradient(from 40deg at 50% 50%, rgba(59,91,138,0.55), rgba(216,205,184,0.08), rgba(176,122,85,0.35), rgba(26,36,56,0.4), rgba(59,91,138,0.55));"
+  >
+  </div>
+
+  <!-- Film grain -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 opacity-[0.05] mix-blend-overlay"
+    aria-hidden="true"
+    style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E&quot;);"
+  >
+  </div>
+
+  <!-- Status pill — top center (deck recorder) -->
+  <p
+    class="hero-reveal mx-auto inline-flex items-center gap-3 motion-safe:[animation-duration:1100ms] motion-safe:[animation-timing-function:var(--ease-out-expo)] motion-safe:[animation-fill-mode:forwards]"
+    style="animation-delay: 200ms;"
+  >
+    <span class="led-dot" aria-hidden="true"></span>
+    <span class="tape-label">
+      <span class="num">REC</span>
+      <span class="mx-2 opacity-40">·</span>
+      <span>AVAILABLE</span>
+      <span class="mx-2 opacity-40">·</span>
+      <span>ASYNC</span>
+      <span class="mx-2 opacity-40">·</span>
+      <span class="accent">USD</span>
+    </span>
+  </p>
+
+  <!-- Magazine cover layout: portrait left + headline block right -->
+  <div class="container-wide my-auto grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+    <!-- Portrait — editorial Apple-book minimalism: no chrome, integrated with background -->
+    <figure
+      class="hero-reveal relative mx-auto w-full max-w-[480px] lg:mx-0 lg:max-w-none"
+      style="animation-delay: 350ms;"
+    >
+      <!-- Soft white halo behind portrait — gives the photo presence on the dark backdrop -->
+      <span
+        class="pointer-events-none absolute -inset-10 -z-10 rounded-[2rem] opacity-60 blur-[80px]"
+        style="background: radial-gradient(closest-side, rgba(255,255,255,0.14), rgba(216,205,184,0.08) 55%, transparent 85%);"
+        aria-hidden="true"
+      ></span>
+
+      <img
+        src="/portrait-800.jpg"
+        srcset="/portrait-400.jpg 400w, /portrait-800.jpg 800w, /portrait-1200.jpg 1200w"
+        sizes="(min-width: 1280px) 26rem, (min-width: 1024px) 22rem, 85vw"
+        width="800"
+        height="1024"
+        alt={dict.personal.portraitAlt}
+        fetchpriority="high"
+        decoding="async"
+        class="block aspect-[4/5] h-auto w-full select-none rounded-2xl object-cover ring-1 ring-white/10"
+        style="filter: contrast(1.06) saturate(0.78) brightness(0.96); box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 20px 60px -20px rgba(255,255,255,0.28), 0 8px 30px -10px rgba(0,0,0,0.6);"
+      />
+
+      <!-- Single tiny signature mark, bottom-left, almost imperceptible -->
+      <figcaption
+        class="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-faint)]"
+      >
+        <span class="flex items-center gap-2">
+          <span
+            class="size-1 rounded-full bg-[var(--color-green)] motion-safe:animate-pulse"
+            aria-hidden="true"
+          ></span>
+          <span>{dict.personal.availability}</span>
+        </span>
+        <span aria-hidden="true">EC · 2026</span>
+      </figcaption>
+    </figure>
+
+    <!-- Headline block -->
+    <div class="flex flex-col gap-7 text-center lg:text-left">
+      <h1
+        id="hero-name"
+        class="ink-press flex items-baseline justify-center overflow-hidden leading-[0.86] tracking-[-0.05em] text-white will-change-transform lg:justify-start"
+        style="font-size: clamp(4rem, 11.5vw, 11rem); font-weight: 900;"
+        data-hero-name
+        aria-label={dict.hero.name}
+      >
+        <span class="inline-flex" aria-hidden="true">
+          {
+            letters.map((ch, i) => (
+              <span
+                class="inline-block opacity-0 motion-safe:[animation:letter-rise_900ms_var(--ease-spring)_forwards]"
+                style={`animation-delay: ${500 + i * 55}ms;`}
+              >
+                {ch === " " ? " " : ch}
+              </span>
+            ))
+          }
+        </span>
+      </h1>
+
+      <p
+        class="hero-reveal max-w-[24ch] self-center leading-[1.12] tracking-[-0.02em] text-white/90 lg:self-start"
+        style="font-size: clamp(1.375rem, 2.4vw, 1.875rem); font-weight: 300; animation-delay: 1200ms;"
+      >
+        {dict.hero.statement.lead}{" "}
+        <span class="text-white/55">{dict.hero.statement.tail}</span>
+      </p>
+
+      <span
+        class="hero-reveal mt-2 block h-px self-center bg-gradient-to-r from-transparent via-white/30 to-transparent lg:self-start"
+        style="width: 3.5rem; animation-delay: 1600ms;"
+        aria-hidden="true"
+      ></span>
+
+      <ul
+        class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12.5px] text-white/70 lg:justify-start"
+        aria-label="Highlights"
+      >
+        {
+          dict.hero.proofs.map((p, idx) => (
+            <Fragment>
+              <li class="overflow-hidden whitespace-nowrap font-mono tracking-tight">
+                <span
+                  class="inline-block opacity-0 motion-safe:[animation:counter-tick_600ms_var(--ease-out-expo)_forwards]"
+                  style={`animation-delay: ${1800 + idx * 120}ms;`}
+                >
+                  {p}
+                </span>
+              </li>
+              {idx < dict.hero.proofs.length - 1 && (
+                <li aria-hidden="true" class="text-white/25">·</li>
+              )}
+            </Fragment>
+          ))
+        }
+      </ul>
+
+      <dl
+        class="hero-reveal mt-2 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 self-center border-t-[0.5px] border-white/10 pt-5 text-left text-[13px] lg:self-stretch"
+        style="animation-delay: 2200ms;"
+      >
+        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">/ Role</dt>
+        <dd class="text-white/85">{dict.personal.role}</dd>
+
+        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">/ Based</dt>
+        <dd class="text-white/65">{dict.personal.location}</dd>
+
+        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">/ Timezones</dt>
+        <dd class="text-white/65">{dict.personal.timezones}</dd>
+      </dl>
+
+      <a
+        href="#work"
+        class="hero-reveal group mt-6 inline-flex items-center gap-3 self-center text-white/65 transition-colors duration-300 hover:text-white lg:self-start"
+        style="animation-delay: 2500ms;"
+      >
+        <span class="font-mono text-[10.5px] uppercase tracking-[0.24em]">
+          <span class="text-[var(--color-amber)]">→</span>
+          <span class="ml-3">{dict.hero.scrollCue}</span>
+        </span>
+        <svg
+          viewBox="0 0 24 24"
+          class="size-4 motion-safe:animate-bounce"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 5v14m0 0l-6-6m6 6l6-6"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  const name = document.querySelector<HTMLElement>("[data-hero-name]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (hero && name && !reduceMotion) {
+    let raf = 0;
+    let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      name.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    hero.addEventListener("mousemove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      targetX = px * 10;
+      targetY = py * 5;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+
+    hero.addEventListener("mouseleave", () => {
+      targetX = 0;
+      targetY = 0;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+
+    const letters = name.querySelectorAll<HTMLElement>("span > span");
+    letters.forEach((letter) => {
+      letter.style.transition = "transform 380ms cubic-bezier(0.16, 1, 0.3, 1), color 380ms ease";
+      letter.style.willChange = "transform";
+      letter.addEventListener("mouseenter", () => {
+        letter.style.transform = "translateY(-8px) scale(1.04)";
+      });
+      letter.addEventListener("mouseleave", () => {
+        letter.style.transform = "translateY(0) scale(1)";
+      });
+    });
+  }
+</script>

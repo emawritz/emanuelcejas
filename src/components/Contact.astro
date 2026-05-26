@@ -1,0 +1,273 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+const incoming = dict.contact.thread.incoming;
+const outgoing = dict.contact.thread.outgoing;
+
+const turns: { side: "in" | "out"; text: string }[] = [];
+const max = Math.max(incoming.length, outgoing.length);
+for (let i = 0; i < max; i++) {
+  if (incoming[i]) turns.push({ side: "in", text: incoming[i] });
+  if (outgoing[i]) turns.push({ side: "out", text: outgoing[i] });
+}
+---
+
+<section id="contact" class="container-wide pb-16 pt-[var(--space-section)]">
+  <header
+    class="reveal mb-16 flex flex-col gap-6"
+    data-reveal
+  >
+    <span class="rule-hairline w-24" aria-hidden="true"></span>
+    <p class="section-eyebrow">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.contact.eyebrow}</span>
+      <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">/ CONTACT</span>
+    </p>
+    <h2 class="section-h2 max-w-4xl">
+      {dict.contact.title.lead}{" "}
+      <span class="section-h2-soft">{dict.contact.title.accent}</span>
+    </h2>
+    <p class="max-w-2xl text-[15px] leading-relaxed text-[var(--color-text-2)]">
+      {dict.contact.body}
+    </p>
+  </header>
+
+  <div class="reveal grid gap-6 lg:grid-cols-[1fr_22rem]" data-reveal>
+    <article
+      class="window flex flex-col"
+      data-glass
+      aria-label="iMessage conversation"
+    >
+      <header
+        class="flex items-center gap-3 border-b-[0.5px] border-[var(--color-divider)] bg-[rgba(34,34,38,0.5)] px-4 py-3"
+      >
+        <div
+          class="relative size-9 overflow-hidden rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[var(--color-bg-3)]"
+          aria-hidden="true"
+        >
+          <img
+            src="/portrait-160.jpg"
+            width="160"
+            height="160"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="size-full object-cover"
+          />
+          <span class="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-[1.5px] border-[rgba(34,34,38,1)] bg-[var(--color-green)]"></span>
+        </div>
+        <div class="flex flex-1 flex-col">
+          <span class="text-[13.5px] font-semibold tracking-[-0.005em] text-[var(--color-text)]">
+            Emanuel Cejas
+          </span>
+          <span class="text-[11.5px] text-[var(--color-text-3)]">
+            {dict.contact.thread.status}
+          </span>
+        </div>
+        <button
+          type="button"
+          aria-label="FaceTime"
+          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-[var(--color-blue)]"
+        >
+          <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
+            <path d="M17 10.5V7a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2h11a2 2 0 002-2v-3.5l4 4v-11l-4 4z" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          aria-label="Info"
+          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-[var(--color-blue)]"
+        >
+          <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
+            <path d="M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 100 20 10 10 0 000-20z" />
+          </svg>
+        </button>
+      </header>
+
+      <ol class="flex flex-1 flex-col gap-1.5 px-4 py-6" data-thread>
+        {
+          turns.map((t, i) => {
+            const isOut = t.side === "out";
+            const showTail = i === turns.length - 1 || turns[i + 1]?.side !== t.side;
+            return (
+              <li
+                class:list={["flex w-full opacity-0", isOut ? "justify-end" : "justify-start"]}
+                data-bubble-index={i}
+              >
+                <p
+                  class:list={[
+                    "relative max-w-[78%] px-3.5 py-2 text-[14px] leading-snug",
+                    isOut ? "text-white" : "text-[var(--color-text)]",
+                    "rounded-[18px]",
+                    showTail && isOut ? "rounded-br-[6px]" : "",
+                    showTail && !isOut ? "rounded-bl-[6px]" : "",
+                  ]}
+                  style={
+                    isOut
+                      ? "background:linear-gradient(180deg,#2e9bff 0%,#0a84ff 100%);box-shadow:0 1px 0 rgba(255,255,255,0.18) inset;"
+                      : "background:rgba(58,58,62,0.85);box-shadow:0 1px 0 rgba(255,255,255,0.05) inset;"
+                  }
+                >
+                  {t.text}
+                </p>
+              </li>
+            );
+          })
+        }
+
+        <li class="flex justify-start">
+          <span
+            class="inline-flex items-center gap-1 rounded-[18px] bg-[rgba(58,58,62,0.7)] px-3 py-2"
+            aria-label="Typing"
+          >
+            <span class="size-1.5 rounded-full bg-[var(--color-text-2)] motion-safe:animate-bounce" style="animation-delay:0ms;"></span>
+            <span class="size-1.5 rounded-full bg-[var(--color-text-2)] motion-safe:animate-bounce" style="animation-delay:150ms;"></span>
+            <span class="size-1.5 rounded-full bg-[var(--color-text-2)] motion-safe:animate-bounce" style="animation-delay:300ms;"></span>
+          </span>
+        </li>
+      </ol>
+
+      <script>
+        // Stagger iMessage bubble entrance when thread enters viewport
+        const thread = document.querySelector<HTMLElement>("[data-thread]");
+        const bubbles = thread?.querySelectorAll<HTMLElement>("[data-bubble-index]");
+        const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (thread && bubbles && bubbles.length) {
+          if (rm) {
+            bubbles.forEach((b) => (b.style.opacity = "1"));
+          } else {
+            const io = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (!entry.isIntersecting) return;
+                  bubbles.forEach((b, i) => {
+                    b.style.animation = `bubble-pop 520ms cubic-bezier(0.32, 0.72, 0, 1) both`;
+                    b.style.animationDelay = `${i * 420}ms`;
+                  });
+                  io.disconnect();
+                });
+              },
+              { threshold: 0.25 }
+            );
+            io.observe(thread);
+          }
+        }
+      </script>
+
+      <form
+        class="flex items-center gap-2 border-t-[0.5px] border-[var(--color-divider)] bg-[rgba(34,34,38,0.5)] px-3 py-2.5"
+        action="mailto:emanuel.cejas.ar@gmail.com"
+        method="get"
+      >
+        <button
+          type="button"
+          aria-label="More options"
+          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-[var(--color-blue)]"
+        >
+          <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
+            <path d="M5 11h14v2H5v-2zm7-7v6h-2V4h2zm0 10v6h-2v-6h2z" />
+          </svg>
+        </button>
+        <label class="sr-only" for="imessage-input">
+          {dict.contact.thread.composerPlaceholder}
+        </label>
+        <input
+          id="imessage-input"
+          name="body"
+          type="text"
+          placeholder={dict.contact.thread.composerPlaceholder}
+          class="flex-1 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.05)] px-3.5 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
+        />
+        <button
+          type="submit"
+          aria-label={dict.contact.thread.sendAria}
+          class="inline-flex size-7 items-center justify-center rounded-full bg-[var(--color-blue)] text-white shadow-[0_2px_6px_-1px_rgba(10,132,255,0.5)] transition-transform hover:-translate-y-px"
+        >
+          <svg viewBox="0 0 16 16" class="size-3.5" fill="none" aria-hidden="true">
+            <path
+              d="M8 13V3m0 0L3.5 7.5M8 3l4.5 4.5"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </button>
+      </form>
+    </article>
+
+    <aside class="window-sm self-start" data-glass>
+      <div class="titlebar">
+        <span class="font-mono text-[11px] text-[var(--color-text-3)]">
+          ~/contact.json
+        </span>
+      </div>
+
+      <ul class="flex flex-col gap-4 p-5 text-[13.5px]">
+        <li class="flex flex-col gap-1">
+          <span class="text-[10.5px] font-medium text-[var(--color-text-faint)]">
+            {dict.contact.channels.email}
+          </span>
+          <a
+            href="mailto:emanuel.cejas.ar@gmail.com"
+            class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-blue)]"
+          >
+            emanuel.cejas.ar@gmail.com
+          </a>
+        </li>
+        <li class="flex flex-col gap-1">
+          <span class="text-[10.5px] font-medium text-[var(--color-text-faint)]">
+            {dict.contact.channels.github}
+          </span>
+          <a
+            href="https://github.com/emawritz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-blue)]"
+          >
+            github.com/emawritz
+          </a>
+        </li>
+        <li class="flex flex-col gap-1">
+          <span class="text-[10.5px] font-medium text-[var(--color-text-faint)]">
+            {dict.contact.channels.linkedin}
+          </span>
+          <a
+            href="https://www.linkedin.com/in/emanuel-cejas/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-blue)]"
+          >
+            linkedin.com/in/emanuel-cejas
+          </a>
+        </li>
+        <li class="flex flex-col gap-1">
+          <span class="text-[10.5px] font-medium text-[var(--color-text-faint)]">
+            {dict.contact.channels.studio}
+          </span>
+          <a
+            href="https://duvaltech.com.ar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-blue)]"
+          >
+            duvaltech.com.ar
+          </a>
+        </li>
+        <li class="flex flex-col gap-1">
+          <span class="text-[10.5px] font-medium text-[var(--color-text-faint)]">
+            {dict.contact.channels.location}
+          </span>
+          <span class="text-[var(--color-text)]">
+            {dict.contact.channels.locationValue}
+          </span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>

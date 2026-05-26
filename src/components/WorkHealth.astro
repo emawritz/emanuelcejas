@@ -1,0 +1,139 @@
+---
+interface Metric {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  name: string;
+  description: string;
+  metrics: Metric[];
+  link?: { label: string; href: string };
+  github?: string;
+}
+
+const { name, description, metrics, link, github } = Astro.props;
+
+const points = [
+  "0,18", "8,18", "12,18", "14,4", "16,28", "18,10", "20,18",
+  "28,18", "36,18", "40,18", "44,8", "48,26", "52,12", "56,18",
+  "70,18", "80,18",
+].join(" ");
+---
+
+<article
+  class="group relative flex h-full flex-col gap-5 rounded-[20px] border-[0.5px] border-[rgba(255,255,255,0.08)] bg-[rgba(20,20,22,0.7)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-1"
+  data-glass
+>
+  <header class="flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span
+        class="flex size-9 items-center justify-center rounded-[10px] bg-[var(--color-health-soft)]"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="var(--color-health)"
+          class="size-4 motion-safe:[animation:heart-pulse_1.6s_var(--ease-spring)_infinite]"
+        >
+          <path d="M12 21s-7-4.5-9.4-9C1 8.8 2.6 5 6.2 5c2 0 3.4 1 4.8 2.6C12.4 6 13.8 5 15.8 5c3.6 0 5.2 3.8 3.6 7-2.4 4.5-9.4 9-9.4 9z" />
+        </svg>
+      </span>
+      <div class="flex flex-col">
+        <span class="text-[11px] tracking-tight text-[var(--color-text-3)]">
+          Health
+        </span>
+        <h3 class="text-[16px] font-semibold tracking-[-0.01em] text-[var(--color-text)]">
+          {name}
+        </h3>
+      </div>
+    </div>
+    <span class="text-[11px] font-medium text-[var(--color-health)]">
+      Live
+    </span>
+  </header>
+
+  <div class="flex flex-col gap-1">
+    <div class="flex items-baseline gap-2">
+      <span
+        class="text-[3.5rem] font-light leading-none tracking-[-0.04em] text-[var(--color-health)]"
+        style="font-feature-settings: 'tnum';"
+      >
+        {metrics[0]?.value}
+      </span>
+      <span class="text-[12px] font-medium text-[var(--color-text-3)]">
+        / paciente·mes
+      </span>
+    </div>
+    <span class="text-[11px] text-[var(--color-text-3)]">
+      {metrics[0]?.label}
+    </span>
+  </div>
+
+  <svg
+    viewBox="0 0 80 36"
+    class="h-14 w-full"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="healthFade" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stop-color="var(--color-health)" stop-opacity="0.15" />
+        <stop offset="100%" stop-color="var(--color-health)" stop-opacity="1" />
+      </linearGradient>
+    </defs>
+    <polyline
+      points={points}
+      fill="none"
+      stroke="url(#healthFade)"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+
+  <dl class="grid grid-cols-2 gap-3 border-t border-[var(--color-divider)] pt-4 text-[12px]">
+    {
+      metrics.slice(1).map((m) => (
+        <div class="flex flex-col gap-1">
+          <dt class="text-[11px] text-[var(--color-text-3)]">{m.label}</dt>
+          <dd class="text-[15px] font-semibold text-[var(--color-text)]">
+            {m.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <p class="text-[13.5px] leading-relaxed text-[var(--color-text-2)]">
+    {description}
+  </p>
+
+  <footer class="mt-auto flex items-center gap-4 text-[13px]">
+    {
+      link && (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-health)]"
+        >
+          {link.label} ↗
+        </a>
+      )
+    }
+    {
+      github && (
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-underline text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+        >
+          GitHub ↗
+        </a>
+      )
+    }
+  </footer>
+</article>

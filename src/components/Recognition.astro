@@ -1,0 +1,95 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section
+  id="recognition"
+  class="container-wide pb-12 pt-[var(--space-section)]"
+  aria-labelledby="recognition-title"
+>
+  <header class="reveal mb-12 flex flex-col gap-6" data-reveal>
+    <span class="rule-hairline w-24" aria-hidden="true"></span>
+    <p class="section-eyebrow">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.recognition.eyebrow}</span>
+      <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">
+        / VALIDATION
+      </span>
+    </p>
+    <h2 id="recognition-title" class="section-h2 max-w-3xl">
+      {dict.recognition.title}
+    </h2>
+  </header>
+
+  <ul class="grid gap-4 lg:grid-cols-2">
+    {
+      dict.recognition.items.map((item, idx) => (
+        <li
+          class="reveal float-on-hover group relative flex flex-col gap-5 overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(20,20,22,0.78)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl sm:p-7"
+          data-reveal
+          style={`--reveal-delay: ${idx * 120}ms;`}
+          data-glass
+        >
+          {/* Top hairline accent — amber */}
+          <span
+            class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-amber)] to-transparent opacity-60"
+            aria-hidden="true"
+          />
+
+          <header class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[var(--color-amber)]">
+                {item.tag}
+              </span>
+              <span class="font-mono text-[11px] text-[var(--color-text-3)]">
+                {item.year} · {item.org}
+              </span>
+            </div>
+            {/* Award icon — minimal star/medal */}
+            <span
+              class="inline-flex size-9 items-center justify-center rounded-full border-[0.5px] border-[var(--color-amber-glow)] bg-[var(--color-amber-soft)] text-[var(--color-amber)]"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path
+                  d="M12 2l2.6 6.2L21 9l-5 4.4L17.2 20 12 16.8 6.8 20 8 13.4 3 9l6.4-.8L12 2z"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </header>
+
+          <h3 class="text-[20px] font-semibold leading-snug tracking-[-0.015em] text-[var(--color-text)]">
+            {item.title}
+          </h3>
+
+          <p class="text-[14px] leading-relaxed text-[var(--color-text-2)]">
+            {item.detail}
+          </p>
+
+          {item.link && (
+            <footer class="mt-auto flex items-center justify-between border-t-[0.5px] border-[var(--color-divider)] pt-4 text-[12px]">
+              <span class="font-mono uppercase tracking-[0.18em] text-[var(--color-text-faint)]">
+                ↗ {item.org}
+              </span>
+              <a
+                href={item.link.href}
+                target={item.link.href.startsWith("http") ? "_blank" : undefined}
+                rel={item.link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-amber)]"
+              >
+                {item.link.label}
+              </a>
+            </footer>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>

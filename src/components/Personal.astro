@@ -1,0 +1,115 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section
+  class="container-wide pb-12 pt-[var(--space-section)]"
+  aria-labelledby="personal-title"
+>
+  <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+    <!-- Portrait — editorial frame -->
+    <figure
+      class="reveal relative mx-auto w-full max-w-[420px]"
+      data-reveal
+    >
+      <div
+        class="relative overflow-hidden rounded-[20px] border-[0.5px] border-[var(--color-divider-strong)] bg-[var(--color-bg-3)] shadow-[var(--shadow-window)]"
+      >
+        <!-- Tape label frame above the photo (editorial cassette vibe) -->
+        <div
+          class="flex items-center justify-between border-b-[0.5px] border-[var(--color-divider)] bg-[rgba(38,38,42,0.7)] px-4 py-2 backdrop-blur-md"
+          aria-hidden="true"
+        >
+          <span class="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[var(--color-text-3)]">
+            <span class="size-1.5 rounded-full bg-[var(--color-amber)] shadow-[0_0_10px_rgba(255,179,71,0.55)]"></span>
+            EC · 2026
+          </span>
+          <span class="font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">
+            / PORTRAIT
+          </span>
+        </div>
+
+        <img
+          src="/portrait-800.jpg"
+          srcset="/portrait-400.jpg 400w, /portrait-800.jpg 800w, /portrait-1200.jpg 1200w"
+          sizes="(min-width: 1024px) 420px, 80vw"
+          width="800"
+          height="1024"
+          alt={dict.personal.portraitAlt}
+          loading="lazy"
+          decoding="async"
+          class="block aspect-[4/5] h-auto w-full object-cover"
+          style="filter: contrast(1.04) saturate(0.92);"
+        />
+
+        <!-- Amber LED highlight bottom-right -->
+        <span
+          class="pointer-events-none absolute right-4 top-14 inline-flex items-center gap-1.5 rounded-full bg-[rgba(0,0,0,0.55)] px-2.5 py-1 backdrop-blur-md"
+          aria-hidden="true"
+        >
+          <span class="size-1.5 rounded-full bg-[var(--color-green)] motion-safe:animate-pulse"></span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/85">
+            {dict.personal.availability}
+          </span>
+        </span>
+      </div>
+    </figure>
+
+    <!-- Copy block -->
+    <div class="reveal flex flex-col gap-7" data-reveal style="--reveal-delay: 150ms;">
+      <span class="rule-hairline w-24" aria-hidden="true"></span>
+
+      <p class="section-eyebrow">
+        <span class="led-dot" aria-hidden="true"></span>
+        <span>{dict.personal.eyebrow}</span>
+        <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">/ PROFILE</span>
+      </p>
+
+      <h2
+        id="personal-title"
+        class="section-h2 max-w-[22ch]"
+      >
+        {dict.personal.tagline}
+      </h2>
+
+      <!-- Identity block — like a magazine cutline -->
+      <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t-[0.5px] border-[var(--color-divider)] pt-6 text-[14px]">
+        <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--color-text-faint)]">
+          / Name
+        </dt>
+        <dd class="text-[var(--color-text)]">{dict.personal.name}</dd>
+
+        <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--color-text-faint)]">
+          / Role
+        </dt>
+        <dd class="text-[var(--color-text)]">{dict.personal.role}</dd>
+
+        <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--color-text-faint)]">
+          / Based
+        </dt>
+        <dd class="text-[var(--color-text-2)]">{dict.personal.location}</dd>
+
+        <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--color-text-faint)]">
+          / Timezones
+        </dt>
+        <dd class="text-[var(--color-text-2)]">{dict.personal.timezones}</dd>
+
+        <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--color-text-faint)]">
+          / Start
+        </dt>
+        <dd>
+          <span class="inline-flex items-center gap-2 rounded-full bg-[rgba(48,209,88,0.12)] px-2.5 py-1 text-[12px] font-medium text-[var(--color-green)]">
+            <span class="size-1.5 rounded-full bg-[var(--color-green)] motion-safe:animate-pulse"></span>
+            {dict.personal.availability}
+          </span>
+        </dd>
+      </dl>
+    </div>
+  </div>
+</section>

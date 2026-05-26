@@ -1,0 +1,40 @@
+---
+import type { Locale } from "../i18n/dictionary";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<div
+  class="inline-flex items-center rounded-md border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] p-0.5 text-[11px] font-medium"
+  role="group"
+  aria-label="Language switcher"
+>
+  <a
+    href="/"
+    aria-current={locale === "es" ? "page" : undefined}
+    class:list={[
+      "inline-flex h-6 items-center justify-center rounded-[5px] px-2.5 transition-colors duration-150",
+      locale === "es"
+        ? "bg-[rgba(255,255,255,0.18)] text-[var(--color-text)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.25)]"
+        : "text-[var(--color-text-3)] hover:text-[var(--color-text)]",
+    ]}
+  >
+    ES
+  </a>
+  <a
+    href="/en/"
+    aria-current={locale === "en" ? "page" : undefined}
+    class:list={[
+      "inline-flex h-6 items-center justify-center rounded-[5px] px-2.5 transition-colors duration-150",
+      locale === "en"
+        ? "bg-[rgba(255,255,255,0.18)] text-[var(--color-text)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.25)]"
+        : "text-[var(--color-text-3)] hover:text-[var(--color-text)]",
+    ]}
+  >
+    EN
+  </a>
+</div>

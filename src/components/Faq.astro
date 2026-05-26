@@ -1,0 +1,114 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section
+  id="faq"
+  class="container-wide pb-12 pt-[var(--space-section)]"
+  aria-labelledby="faq-title"
+>
+  <header class="reveal mb-12 flex flex-col gap-6" data-reveal>
+    <span class="rule-hairline w-24" aria-hidden="true"></span>
+    <p class="section-eyebrow">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.faq.eyebrow}</span>
+      <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">
+        / FAQ
+      </span>
+    </p>
+    <h2 id="faq-title" class="section-h2 max-w-3xl">
+      {dict.faq.title.lead}{" "}
+      <span class="section-h2-soft">{dict.faq.title.accent}</span>
+    </h2>
+  </header>
+
+  <div class="grid gap-6 lg:grid-cols-[1fr_22rem]">
+    {/* Q&A list — native HTML details/summary, no JS */}
+    <ul
+      class="reveal flex flex-col overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(20,20,22,0.78)] backdrop-blur-2xl"
+      data-reveal
+      data-glass
+    >
+      {
+        dict.faq.items.map((item, idx) => (
+          <li
+            class={`group ${idx > 0 ? "border-t-[0.5px] border-[var(--color-divider)]" : ""}`}
+          >
+            <details class="px-6 py-5 sm:px-8">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 outline-none">
+                <span class="text-[15px] font-medium leading-snug tracking-[-0.005em] text-[var(--color-text)] group-hover:text-[var(--color-amber)] group-open:text-[var(--color-amber)]">
+                  {item.q}
+                </span>
+                <span
+                  class="inline-flex size-7 shrink-0 items-center justify-center rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] font-mono text-[14px] text-[var(--color-text-2)] transition-transform duration-300 group-open:rotate-45 group-open:border-[var(--color-amber)] group-open:text-[var(--color-amber)]"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 max-w-[60ch] text-[13.5px] leading-relaxed text-[var(--color-text-2)]">
+                {item.a}
+              </p>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+
+    {/* "What I don't do" sidebar — inverted, deliberately blunt */}
+    <aside
+      class="reveal float-on-hover sticky top-20 flex h-fit flex-col gap-5 overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-red)] bg-[rgba(255,69,58,0.06)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl"
+      data-reveal
+      data-glass
+      style="--reveal-delay: 200ms;"
+    >
+      <header class="flex items-center gap-2">
+        <span
+          class="inline-flex size-5 items-center justify-center rounded-full border-[0.5px] border-[var(--color-red)] text-[var(--color-red)]"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 12 12" class="size-2.5" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 2l8 8M10 2l-8 8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <h3 class="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-red)]">
+          {dict.faq.dontDo.title}
+        </h3>
+      </header>
+
+      <ul class="flex flex-col gap-3 text-[13.5px] leading-snug text-[var(--color-text-2)]">
+        {
+          dict.faq.dontDo.items.map((item) => (
+            <li class="flex items-start gap-3">
+              <span
+                class="mt-1.5 inline-block size-1 shrink-0 rounded-full bg-[var(--color-red)]"
+                aria-hidden="true"
+              />
+              <span class="line-through decoration-[var(--color-red)]/40 decoration-[1.5px]">
+                {item}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  details summary::-webkit-details-marker { display: none; }
+  details > * + * { animation: faq-fade 240ms ease-out; }
+  @keyframes faq-fade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details > * + * { animation: none; }
+  }
+</style>

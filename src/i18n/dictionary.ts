@@ -1,0 +1,2484 @@
+export type Locale = "es" | "en";
+
+export interface Dict {
+  meta: {
+    title: string;
+    description: string;
+  };
+  menubar: {
+    name: string;
+    monogram: string;
+    work: string;
+    workHref: string;
+    build: string;
+    buildHref: string;
+    contact: string;
+    contactHref: string;
+    cta: string;
+    ctaHref: string;
+    statusLabel: string;
+    timeline: string;
+  };
+  hero: {
+    status: string;
+    title: { lead: string; accent: string; tail: string };
+    subtitle: string;
+    stackLine: string;
+    bookCall: string;
+    github: string;
+    linkedin: string;
+    eyebrow: string;
+    name: string;
+    statement: { lead: string; tail: string };
+    proofs: string[];
+    scrollCue: string;
+  };
+  kaszek: {
+    badge: string;
+    text: { prefix: string; bold: string; tail: string };
+    cta: string;
+    app: string;
+    title: string;
+    body: string;
+    time: string;
+    dismiss: string;
+  };
+  work: {
+    eyebrow: string;
+    title: { lead: string; accent: string; tail: string };
+    fullRepo: string;
+    fullRepoHref: string;
+    items: WorkItem[];
+  };
+  build: {
+    eyebrow: string;
+    title: { lead: string; accent: string; tail: string };
+    note: string;
+    groups: { title: string; items: string[] }[];
+  };
+  contact: {
+    eyebrow: string;
+    title: { lead: string; accent: string };
+    body: string;
+    email: string;
+    linkedin: string;
+    channels: {
+      heading: string;
+      email: string;
+      github: string;
+      linkedin: string;
+      studio: string;
+      location: string;
+      locationValue: string;
+    };
+    thread: {
+      status: string;
+      incoming: string[];
+      outgoing: string[];
+      composerPlaceholder: string;
+      sendAria: string;
+    };
+  };
+  spotlight: {
+    placeholder: string;
+    hint: string;
+    sections: {
+      projects: string;
+      links: string;
+      actions: string;
+    };
+    footer: {
+      navigate: string;
+      open: string;
+      close: string;
+    };
+  };
+  numbers: {
+    eyebrow: string;
+    title: string;
+    items: { value: string; label: string }[];
+  };
+  archive: {
+    eyebrow: string;
+    title: { lead: string; accent: string; tail: string };
+    note: string;
+    items: ArchiveItem[];
+    cta: { label: string; sub: string; href: string };
+  };
+  now: {
+    eyebrow: string;
+    title: string;
+    updated: string;
+    items: { tag: string; label: string; note: string }[];
+  };
+  process: {
+    eyebrow: string;
+    title: { lead: string; accent: string; tail: string };
+    items: { num: string; title: string; body: string }[];
+  };
+  about: {
+    eyebrow: string;
+    label: string;
+    quote: string;
+    attribution: string;
+    paragraphs: string[];
+    sidemeta: { label: string; value: string }[];
+    pull: string;
+  };
+  personal: {
+    eyebrow: string;
+    portraitAlt: string;
+    tagline: string;
+    name: string;
+    role: string;
+    location: string;
+    availability: string;
+    timezones: string;
+  };
+  recognition: {
+    eyebrow: string;
+    title: string;
+    items: {
+      year: string;
+      org: string;
+      title: string;
+      detail: string;
+      tag: string;
+      link?: { label: string; href: string };
+    }[];
+  };
+  pulse: {
+    eyebrow: string;
+    title: { lead: string; accent: string };
+    updated: string;
+    stats: { value: string; label: string }[];
+    events: { time: string; label: string; repo: string }[];
+  };
+  engagement: {
+    eyebrow: string;
+    title: { lead: string; accent: string };
+    availability: { status: string; detail: string; nextSlot: string };
+    models: {
+      tag: string;
+      title: string;
+      pitch: string;
+      ideal: string;
+      cta: string;
+    }[];
+    note: string;
+  };
+  faq: {
+    eyebrow: string;
+    title: { lead: string; accent: string };
+    items: { q: string; a: string }[];
+    dontDo: { title: string; items: string[] };
+  };
+  projects: {
+    meta: { title: string; description: string };
+    hero: {
+      eyebrow: string;
+      title: { lead: string; accent: string };
+      intro: string;
+      backLink: string;
+    };
+    sectionHeaders: { why: string; decisions: string; lessons: string };
+    categories: ProjectCategory[];
+    items: ProjectDetailItem[];
+    thinking: {
+      eyebrow: string;
+      title: { lead: string; accent: string };
+      intro: string;
+      principles: {
+        title: string;
+        body: string;
+        learnedFrom: string;
+      }[];
+    };
+    footer: { closingLine: string; ctaLabel: string };
+    ui: {
+      readMore: string;
+      readLess: string;
+      stackLabel: string;
+    };
+  };
+  dock: {
+    label: string;
+    items: { label: string; href: string }[];
+  };
+  footer: {
+    left: string;
+    right: string;
+  };
+  windowFile: {
+    sesion: string;
+    jarvis: string;
+    localcenter: string;
+  };
+}
+
+interface WorkItem {
+  index: string;
+  tag: string;
+  filename: string;
+  name: string;
+  description: string;
+  stack: string[];
+  metrics: { label: string; value: string }[];
+  link?: { label: string; href: string };
+  github?: string;
+}
+
+interface ArchiveItem {
+  name: string;
+  year: string;
+  tag: string;
+  description: string;
+  stack: string[];
+  status: string;
+  link?: { label: string; href: string };
+}
+
+type ProjectSize = "big" | "med" | "small";
+type CategoryKey = "saas" | "ai" | "quant" | "rnd";
+
+interface ProjectCategory {
+  key: CategoryKey;
+  label: string;
+  description: string;
+  accent: string;   // hex color
+  count: string;    // e.g. "03 ITEMS"
+}
+
+interface ProjectDetailItem {
+  slug: string;
+  category: CategoryKey;
+  size: ProjectSize;
+  year: string;
+  statuses: string[];
+  name: string;
+  tagline: string;
+  stack: string[];
+  links?: { label: string; href: string }[];
+  highlight?: string; // short headline metric for big tiles
+  why: string;
+  decisions: { heading: string; body: string }[];
+  lessons: string[];
+}
+
+export const es: Dict = {
+  meta: {
+    title: "Emanuel Cejas — Senior Product Engineer",
+    description:
+      "Senior Product Engineer construyendo SaaS verticales y agentes IA, end-to-end. USD remoto. Top 200/3000 builders en el hackathon Kaszek × Anthropic 2025.",
+  },
+  menubar: {
+    name: "Emanuel Cejas",
+    monogram: "EC",
+    work: "Proyectos",
+    workHref: "/proyectos",
+    build: "Stack",
+    buildHref: "/#build",
+    contact: "Contacto",
+    contactHref: "/#contact",
+    cta: "Hablemos",
+    ctaHref: "/#contact",
+    statusLabel: "Disponible",
+    timeline: "TIMELINE",
+  },
+  hero: {
+    status: "Disponible · Async · USD",
+    title: {
+      lead: "Construyo",
+      accent: "SaaS AI-native",
+      tail: "end-to-end — no demos.",
+    },
+    subtitle:
+      "Senior Product Engineer construyendo SaaS verticales y agentes IA, end-to-end.",
+    stackLine: "TypeScript · NestJS · Svelte · Rust + Tauri.",
+    bookCall: "Agendar una llamada",
+    github: "Ver código en GitHub",
+    linkedin: "LinkedIn",
+    eyebrow: "Senior Product Engineer · Kaszek × Anthropic 2025",
+    name: "Emanuel.",
+    statement: {
+      lead: "Construyo productos end-to-end.",
+      tail: "De idea a clientes pagando.",
+    },
+    proofs: ["$0.14 / paciente · costo medido en prod", "Sesión live", "Kaszek × Anthropic"],
+    scrollCue: "Empezá por el trabajo",
+  },
+  kaszek: {
+    badge: "★ Seleccionado",
+    text: {
+      prefix: "Seleccionado en el ",
+      bold: "Hackathon Kaszek × Anthropic",
+      tail: " — 200 builders de ~3,000 aplicantes.",
+    },
+    cta: "Ver qué construí →",
+    app: "Anthropic",
+    title: "Hackathon Kaszek × Anthropic",
+    body: "Seleccionado entre ~3,000 aplicantes (top 200). Construí Sesión en 5 días.",
+    time: "ahora",
+    dismiss: "Cerrar notificación",
+  },
+  work: {
+    eyebrow: "Trabajo seleccionado",
+    title: {
+      lead: "Tres cosas",
+      accent: "en producción",
+      tail: " con usuarios reales.",
+    },
+    fullRepo: "Ver cada uno con detalle →",
+    fullRepoHref: "/proyectos",
+    items: [
+      {
+        index: "01",
+        tag: "AI · HEALTHCARE",
+        filename: "sesion.app",
+        name: "Sesión",
+        description:
+          "Los psicólogos no pueden estar disponibles 24/7. Sesión sí. Co-supervisor clínico con Claude Opus 4.6 + Sonnet 4.6, capa Safe-Fail (41 keywords + segundo pase de Opus) y protocolo Fast Lane (<3s en crisis). $0.14 USD por paciente al mes.",
+        stack: [
+          "Claude Opus + Sonnet",
+          "NestJS",
+          "SvelteKit",
+          "LiveKit",
+          "Postgres",
+        ],
+        metrics: [
+          { label: "Costo / paciente", value: "$0.14" },
+          { label: "Latencia crisis", value: "< 3 s" },
+          { label: "Estado", value: "En vivo" },
+        ],
+        link: { label: "app.sesion.com.ar", href: "https://app.sesion.com.ar" },
+        github: "https://github.com/emawritz/sesion",
+      },
+      {
+        index: "02",
+        tag: "DESKTOP · MULTI-AGENT",
+        filename: "jarvis.app",
+        name: "JARVIS",
+        description:
+          "Operar 4 máquinas con agentes Claude Code era una pesadilla de SSH. JARVIS lo convierte en un dashboard nativo. Tauri 2 + Rust + Svelte 5. Real-time, multi-host, vía Tailscale/SSH.",
+        stack: ["Tauri 2", "Rust", "Svelte 5", "Tailscale", "MCP"],
+        metrics: [
+          { label: "Máquinas", value: "4" },
+          { label: "Stack", value: "Nativo" },
+          { label: "Licencia", value: "MIT" },
+        ],
+        github: "https://github.com/emawritz/share-sharvis",
+      },
+      {
+        index: "03",
+        tag: "VERTICAL SAAS · PROD",
+        filename: "localcenter.app",
+        name: "LocalCenter",
+        description:
+          "Vertical SaaS para mayoristas en Argentina. 9 clientes pagos · 1 año en producción · integración AFIP completa (WSAA + WSFE). Solo build. NestJS + Angular + SQL Server. Releases semanales, soporte directo.",
+        stack: ["NestJS", "Angular", "SQL Server", "Docker", "Linux"],
+        metrics: [
+          { label: "Clientes pagos", value: "9" },
+          { label: "Tiempo en prod", value: "1+ año" },
+          { label: "Estado", value: "En vivo" },
+        ],
+        link: { label: "localcenter.com.ar", href: "https://localcenter.com.ar" },
+      },
+    ],
+  },
+  build: {
+    eyebrow: "Lo que uso",
+    title: {
+      lead: "El stack en producción,",
+      accent: "no en el CV.",
+      tail: "",
+    },
+    note: "Las mismas herramientas que los productos arriba. Todo abajo shippeado a producción con usuarios pagos al menos una vez.",
+    groups: [
+      {
+        title: "Frontend",
+        items: [
+          "TypeScript (strict)",
+          "Svelte 5 / SvelteKit",
+          "Next.js 15",
+          "Angular 17+",
+          "Tailwind v4",
+        ],
+      },
+      {
+        title: "Backend",
+        items: [
+          "NestJS",
+          "Node.js 22",
+          "Postgres + pgvector",
+          "SQL Server",
+          "Redis + BullMQ",
+        ],
+      },
+      {
+        title: "AI / Agents",
+        items: [
+          "Claude Opus + Sonnet",
+          "Orquestación multi-agente",
+          "MCP servers",
+          "RAG con pgvector",
+          "Modelado de costo LLM",
+        ],
+      },
+      {
+        title: "Nativo & Infra",
+        items: [
+          "Rust + Tauri 2",
+          "Docker",
+          "Linux VPS desde cero",
+          "Nginx + Caddy",
+          "LiveKit (self-hosted)",
+        ],
+      },
+      {
+        title: "Integraciones",
+        items: [
+          "AFIP facturación electrónica",
+          "Mercado Pago + Stripe",
+          "WhatsApp (Baileys + WABA)",
+          "Hardware industrial (serial)",
+          "Tailscale mesh",
+        ],
+      },
+      {
+        title: "Cómo trabajo",
+        items: [
+          "Ownership end-to-end",
+          "Async / written-first",
+          "Producción sobre demo",
+          "Ship semanal, iteración con usuarios",
+          "USD remoto",
+        ],
+      },
+    ],
+  },
+  contact: {
+    eyebrow: "Contacto",
+    title: {
+      lead: "¿Buscando un senior o founding engineer?",
+      accent: "Hablemos.",
+    },
+    body: "Basado en Buenos Aires, async con clientes USD en US y EU. Mejor en sistemas de agentes IA en producción, vertical SaaS, y equipos chicos donde shippear pesa más que el proceso.",
+    email: "Escribir email",
+    linkedin: "LinkedIn",
+    channels: {
+      heading: "Canales directos",
+      email: "EMAIL",
+      github: "GITHUB",
+      linkedin: "LINKEDIN",
+      studio: "ESTUDIO",
+      location: "UBICACIÓN",
+      locationValue: "Buenos Aires, Argentina · UTC−3",
+    },
+    thread: {
+      status: "Activo ahora · responde en horas",
+      incoming: [
+        "Hola Emanuel, estamos buscando un senior engineer fullstack para nuestra startup IA.",
+        "Vimos Sesión y JARVIS. ¿Estás disponible para una call esta semana?",
+      ],
+      outgoing: [
+        "Hola, gracias por escribir. Disponible para FT remoto USD.",
+        "Decime qué fechas te sirven esta semana y te confirmo.",
+      ],
+      composerPlaceholder: "iMessage",
+      sendAria: "Enviar mensaje",
+    },
+  },
+  spotlight: {
+    placeholder: "Buscar en el perfil…",
+    hint: "⌘K",
+    sections: {
+      projects: "Proyectos",
+      links: "Enlaces",
+      actions: "Acciones rápidas",
+    },
+    footer: {
+      navigate: "navegar",
+      open: "abrir",
+      close: "cerrar",
+    },
+  },
+  numbers: {
+    eyebrow: "En números",
+    title: "El track record, sin redondeos.",
+    items: [
+      { value: "6", label: "años construyendo software" },
+      { value: "8", label: "productos SaaS construidos" },
+      { value: "9", label: "clientes pagos en LocalCenter" },
+    ],
+  },
+  archive: {
+    eyebrow: "Archivo",
+    title: {
+      lead: "Más cosas",
+      accent: "que construí",
+      tail: ".",
+    },
+    note: "Productos shippeados, side projects en producción y experimentos R&D que no entraron arriba.",
+    items: [
+      {
+        name: "BoletoLive",
+        year: "2026",
+        tag: "TICKETING · PAYMENTS",
+        description:
+          "Plataforma self-service de venta de tickets con cobros, gestión de eventos y burst-deduping server-side.",
+        stack: ["NestJS", "PostgreSQL", "PL/pgSQL", "Mercado Pago"],
+        status: "Live",
+      },
+      {
+        name: "agentingk",
+        year: "2026",
+        tag: "WHATSAPP × LLM · MULTI-TENANT",
+        description:
+          "Sistema multi-tenant de operadores IA conversacionales sobre WhatsApp. Anti-ban, handover humano, failover a WABA oficial.",
+        stack: ["Fastify", "Next.js 15", "Baileys", "OpenRouter", "pgvector"],
+        status: "Internal R&D",
+      },
+      {
+        name: "marketing-engine",
+        year: "2026",
+        tag: "MULTI-PLATFORM",
+        description:
+          "Plataforma de marketing con interfaz web, mobile nativa (Flutter + iOS + Android) y orquestación IA para audits de marca.",
+        stack: ["TypeScript", "Flutter", "Swift", "Kotlin", "Python"],
+        status: "Internal R&D",
+      },
+      {
+        name: "aurus",
+        year: "2026",
+        tag: "VERTICAL SAAS",
+        description:
+          "Sistema de gestión vertical con visualización 3D, UX premium y dashboards en tiempo real.",
+        stack: ["TypeScript", "Next.js", "Docker"],
+        status: "Closed beta",
+      },
+      {
+        name: "app-crossfit",
+        year: "2026",
+        tag: "FITNESS · COACHING",
+        description:
+          "Plataforma de coaching CrossFit con 25+ módulos, 139 ejercicios indexados, nutrición, pagos y analítica.",
+        stack: ["TypeScript", "NestJS", "PostgreSQL"],
+        status: "Cliente",
+      },
+      {
+        name: "localcenter-balanza-agent",
+        year: "2026",
+        tag: "INDUSTRIAL · NATIVE",
+        description:
+          "Agente nativo que se comunica con balanzas Kretz por puerto serie, integrado al SaaS LocalCenter para pesaje en vivo.",
+        stack: ["Rust", "Tauri 2", "Serial · CMD 1524"],
+        status: "Producción",
+      },
+      {
+        name: "Mendr",
+        year: "2026",
+        tag: "AUTOPATCH · SENTRY",
+        description:
+          "Concepto de agente que arregla bugs de Sentry automáticamente y los entrega como pull request. Landing + arquitectura.",
+        stack: ["Concept", "Landing", "Mermaid"],
+        status: "Concept",
+      },
+    ],
+    cta: {
+      label: "Ver los 11 proyectos con detalle",
+      sub: "Por qué los hice, qué decidí, qué aprendí.",
+      href: "/proyectos",
+    },
+  },
+  now: {
+    eyebrow: "Ahora mismo",
+    title: "En qué estoy esta semana.",
+    updated: "Actualizado " + new Date().toISOString().slice(0, 10),
+    items: [
+      {
+        tag: "MANTENIENDO",
+        label: "LocalCenter en producción",
+        note: "9 clientes activos, releases semanales, soporte directo.",
+      },
+      {
+        tag: "BUSCANDO",
+        label: "Senior Product Engineer role · USD remoto",
+        note: "Disponibilidad inmediata. Async. LATAM/US East/US Pacific.",
+      },
+      {
+        tag: "R&D",
+        label: "Patrones de orquestación multi-agente con Claude",
+        note: "Aplicando lecciones de Sesión (Opus + Sonnet, Safe-Fail, Fast Lane) a otros verticales.",
+      },
+      {
+        tag: "LEYENDO",
+        label: "Anthropic Builder Guide + MCP spec",
+        note: "Cómo evoluciona el ecosistema de agentes a producción seria.",
+      },
+      {
+        tag: "CONSTRUYENDO",
+        label: "Mejorando JARVIS para multi-team coordination",
+        note: "Tauri 2 + Svelte 5 + Tailscale. Open source.",
+      },
+    ],
+  },
+  process: {
+    eyebrow: "Cómo trabajo",
+    title: {
+      lead: "Producto sobre",
+      accent: "proceso.",
+      tail: "",
+    },
+    items: [
+      {
+        num: "01",
+        title: "No hago tickets. Hago productos.",
+        body: "Cuando el cliente llama porque algo se rompió a las 11 PM, no necesito pasarle a 'el otro equipo'. Yo soy el otro equipo. Discovery, código, deploy, soporte — todo mismo cerebro.",
+      },
+      {
+        num: "02",
+        title: "Si lo importante no está escrito, no pasó.",
+        body: "Async-first. Calls solo cuando aporta. Un buen doc vale más que 5 standups por semana. Mi standup es mi commit log.",
+      },
+      {
+        num: "03",
+        title: "Demos para inversores. Código para clientes.",
+        body: "Los demos impresionan en pitch day. El código mantiene a 9 clientes pagando un año después. Mido latencia, costo, errores reales — no slides.",
+      },
+      {
+        num: "04",
+        title: "Lo que no medís, no existe.",
+        body: "Sesión cuesta $0.14 USD por paciente porque lo medí, no porque lo estimo. Cada feature de IA tiene su economics validada antes de shippear. Si no podés mostrarme el costo por unidad, no es producción.",
+      },
+      {
+        num: "05",
+        title: "Ship cada semana. Sin excusas.",
+        body: "Loop corto. Algo cambia en producción cada lunes. Feedback de cliente entra directo al backlog del martes. Si pasaste 3 semanas sin shippear, perdiste el partido.",
+      },
+      {
+        num: "06",
+        title: "IA es capa, no UI.",
+        body: "Sonnet ejecuta, Opus asesora cuando hay crisis, Safe-Fail layer atrapa lo crítico. Patrones de orquestación, no wrappers de OpenAI. El chatbot es la feature más obvia y la menos diferenciada — la IA tiene que ser infraestructura del producto.",
+      },
+    ],
+  },
+  about: {
+    eyebrow: "Quién soy",
+    label: "ESSAY · ONE PAGE",
+    quote: "Para arreglar las cosas, primero hay que desarmarlas.",
+    attribution: "— mi abuelo, taller mecánico, 1998",
+    paragraphs: [
+      "Tenía 11 años y trabajaba con mi abuelo en su taller mecánico. Él me ponía a desarmar todo: motores, carburadores, cajas de cambio. Un día le pregunté: «Abuelo, ¿por qué me hacés desarmar todo?» Me miró y me dijo la frase de arriba. Tardé veinte años en entender qué me estaba enseñando.",
+      "El código vino tarde. Recién en 2020, a los 23, agarré JavaScript por mi cuenta. Sin bootcamp, sin universidad, sin mentor — solo la misma lógica del taller aplicada a otra cosa: desarmar hasta entender, después armar mejor. Seis años programando todos los días, dos cobrando por hacerlo.",
+      "Hoy sigo desarmando cosas, pero ahora son ideas. Las desarmo para entender cómo construirlas. Un equipo que quiere meter IA en su producto pero no sabe por dónde, un vertical que nadie atacó todavía, una idea que existe en la cabeza de alguien pero no en producción — todas son piezas que se pueden imaginar, diseñar y armar desde cero. La lógica del taller sigue intacta: si lo entendés, lo podés hacer.",
+      "Pasé por empresas. Me enseñaron a hacer tickets, a esperar specs, a delegar deploys. Aprendí el oficio ahí. Después descubrí que me rinde más solo, cerrando el loop entero. Hace 6 años que construyo productos así, end-to-end. LocalCenter, Sesión, JARVIS — no son features que mantengo, son productos que existen porque los pensé, los diseñé y los lancé yo.",
+      "Hoy busco un equipo donde eso valga. No quiero ser el ingeniero que recibe tickets. Quiero ser el que cierra el loop: idea, código, deploy, cliente, feedback, iteración. Si tu producto IA necesita salir del laboratorio y empezar a cobrar, probablemente sea el que buscás.",
+    ],
+    sidemeta: [
+      { label: "Año", value: "2026" },
+      { label: "Lugar", value: "Buenos Aires" },
+      { label: "Edición", value: "v.6.0 — 6 años codeando" },
+      { label: "Estado", value: "Disponible" },
+    ],
+    pull: "Ningún sistema es magia. Todo se puede entender si te tomás el tiempo de desarmarlo.",
+  },
+  personal: {
+    eyebrow: "Sobre mí",
+    portraitAlt: "Retrato de Emanuel Cejas",
+    tagline: "Buenos Aires · construyendo SaaS verticales y agentes IA.",
+    name: "Emanuel Cejas",
+    role: "Senior Product Engineer",
+    location: "Buenos Aires · UTC−3 · async-first",
+    availability: "Disponible esta semana",
+    timezones: "Cualquier timezone con overlap async · LATAM, US, EU.",
+  },
+  recognition: {
+    eyebrow: "Reconocimiento",
+    title: "Lo que validó el trabajo.",
+    items: [
+      {
+        year: "2025",
+        org: "Kaszek × Anthropic",
+        title: "Hackathon AI-native LATAM",
+        detail:
+          "Seleccionado entre ~3,000 aplicantes. Construí Sesión en 5 días — sigue activo desde entonces.",
+        tag: "BUILDERS · 200/3000",
+        link: { label: "Ver Sesión", href: "https://app.sesion.com.ar" },
+      },
+      {
+        year: "2024",
+        org: "LocalCenter",
+        title: "9 clientes pagos · 1 año en producción",
+        detail:
+          "Vertical SaaS B2B para mayoristas argentinos. Construido solo, end-to-end. Integración AFIP completa, hosting propio, soporte directo al cliente.",
+        tag: "REVENUE · SOLO BUILD",
+        link: { label: "Caso de estudio", href: "#work" },
+      },
+    ],
+  },
+  pulse: {
+    eyebrow: "Actividad",
+    title: { lead: "Lo que se está", accent: "shippeando." },
+    updated: "Auto-sync · últimos 30 días",
+    stats: [
+      { value: "47", label: "commits" },
+      { value: "12", label: "deploys a producción" },
+      { value: "3", label: "features shippeadas" },
+    ],
+    events: [
+      { time: "Hoy", label: "Sesión — refactor del onboarding flow + nuevo retention email", repo: "sesion-back" },
+      { time: "Ayer", label: "LocalCenter v2.4 — facturas masivas AFIP en batch", repo: "localcenter-back" },
+      { time: "2 días", label: "JARVIS — sync engine multi-host estable en ATLAS/NOVA/PIXEL", repo: "jarvis" },
+      { time: "Esta semana", label: "Onboarded cliente #9 a LocalCenter", repo: "interno" },
+      { time: "Este mes", label: "Arquitectura nuevo agente IA — orchestration layer con safe-fail", repo: "WIP" },
+    ],
+  },
+  engagement: {
+    eyebrow: "Cómo trabajamos",
+    title: { lead: "Tres formas", accent: "de empezar." },
+    availability: {
+      status: "Disponible ahora",
+      detail: "Tomando contratos USD · FT y freelance",
+      nextSlot: "Discovery 30 min · sin compromiso",
+    },
+    models: [
+      {
+        tag: "01 · SPRINT",
+        title: "Sprint de 2 semanas",
+        pitch: "Una idea, un MVP funcional o una feature crítica. Discovery + build + deploy en 10 días hábiles. Sin contrato largo.",
+        ideal: "Validar rápido, probar antes de comprometerse a más.",
+        cta: "Reservar sprint",
+      },
+      {
+        tag: "02 · RETAINER",
+        title: "Retainer mensual",
+        pitch: "Soy tu Senior Product Engineer in-house. 4 sprints por mes, cadencia semanal, prioridades flexibles según el negocio.",
+        ideal: "Equipos que necesitan velocidad sostenida y owner técnico.",
+        cta: "Solicitar retainer",
+      },
+      {
+        tag: "03 · FIXED",
+        title: "Producto end-to-end",
+        pitch: "De idea a producto en producción. Discovery, arquitectura, build, deploy, 4 semanas de soporte post-launch.",
+        ideal: "MVPs de 6-12 semanas con alcance claro y founding team comprometido.",
+        cta: "Pedir estimación",
+      },
+    ],
+    note: "Todos los modelos incluyen acceso directo — sin PMs ni intermediarios. Discovery inicial siempre gratis (30 min).",
+  },
+  faq: {
+    eyebrow: "Antes de escribirme",
+    title: { lead: "Las preguntas", accent: "que te ahorrás." },
+    items: [
+      {
+        q: "¿Trabajás solo o tenés equipo?",
+        a: "Solo. Si el proyecto necesita diseño, QA o un especialista, puedo traer colaboradores con los que ya trabajé. Te lo aclaro upfront en discovery — sin sorpresas.",
+      },
+      {
+        q: "¿En qué timezone trabajás?",
+        a: "Buenos Aires (UTC-3). Async-first con clientes en US East, US Pacific y EU. Standup diario por Slack/Linear. Calls en bloques de 1-2h cuando hace falta.",
+      },
+      {
+        q: "¿Hacés mantenimiento post-launch?",
+        a: "Sí. Las primeras 4 semanas después de live están cubiertas en el contrato. Después decidimos juntos — retainer mensual, sprints puntuales, o handoff documentado.",
+      },
+      {
+        q: "¿Trabajás con startups pre-seed?",
+        a: "Sí, pero con criterio. Necesito claridad de problema y compromiso del founding team. Si todavía estás buscando el problema, lo mejor es arrancar con discovery, no con build.",
+      },
+      {
+        q: "¿Firmás NDA?",
+        a: "Sí, antes de discovery. Mandame el tuyo si lo tenés, o adaptamos uno juntos.",
+      },
+      {
+        q: "¿Qué pasa si el proyecto necesita escalar más allá de mí?",
+        a: "Te ayudo a contratar y onboardear al próximo engineer. Puedo recomendar gente con la que ya trabajé.",
+      },
+    ],
+    dontDo: {
+      title: "Lo que NO hago",
+      items: [
+        "WordPress, Drupal, stacks no-code",
+        "Pixel-pushing sin estrategia de producto",
+        "Fixed-bid de +3 meses sin discovery previo",
+        "Build sin acceso directo al cliente final",
+        "Subcontract para agencias intermediarias",
+        "Mockups sin plan de implementación",
+      ],
+    },
+  },
+  projects: {
+    meta: {
+      title: "Proyectos — Emanuel Cejas",
+      description:
+        "Todo lo que construí en los últimos años, terminado o no. Por qué lo hice, qué decisiones tomé, qué aprendí.",
+    },
+    hero: {
+      eyebrow: "Archivo abierto",
+      title: { lead: "Lo que construí,", accent: "y por qué." },
+      intro:
+        "Esto es todo lo que armé en los últimos años. Algunos shippean. Otros se murieron en el camino. Los dejo igual porque cada uno me enseñó algo. No es portfolio de venta — es cuaderno de trabajo.",
+      backLink: "← Volver al sitio",
+    },
+    sectionHeaders: {
+      why: "Por qué lo hice",
+      decisions: "Decisiones técnicas",
+      lessons: "Lo que aprendí",
+    },
+    categories: [
+      {
+        key: "saas",
+        label: "Vertical SaaS",
+        description:
+          "Software a medida para industrias específicas. Build → deploy → soporte directo al cliente.",
+        accent: "#6f93b8",
+        count: "03 productos",
+      },
+      {
+        key: "ai",
+        label: "Sistemas IA / Agentes",
+        description:
+          "Agentes autónomos que ejecutan trabajo. Orchestration, RAG, multi-agent.",
+        accent: "#5ac8fa",
+        count: "04 sistemas",
+      },
+      {
+        key: "quant",
+        label: "Trading Cuantitativo",
+        description:
+          "Sistemas quant en mercados de predicción. Multi-strategy, defensive safeguards.",
+        accent: "#ffd60a",
+        count: "02 sistemas",
+      },
+      {
+        key: "rnd",
+        label: "Herramientas R&D",
+        description:
+          "Experimentos, design tools, visión computacional. Lo que pruebo cuando no tengo cliente.",
+        accent: "#bf95f9",
+        count: "02 experimentos",
+      },
+    ],
+    items: [
+      {
+        slug: "sesion",
+        category: "saas",
+        size: "big",
+        year: "2025",
+        statuses: ["SHIPPED", "WIP"],
+        name: "Sesión",
+        tagline:
+          "SaaS de gestión para psicólogos independientes. Construido en 5 días durante el hackathon Kaszek × Anthropic 2025.",
+        highlight: "200/3000 builders · 5 días · $0.14 por paciente",
+        stack: [
+          "SvelteKit",
+          "NestJS",
+          "PostgreSQL",
+          "Prisma",
+          "Tailwind",
+          "Claude Sonnet",
+          "Claude Opus",
+        ],
+        links: [
+          { label: "Live app", href: "https://app.sesion.com.ar" },
+          { label: "Landing", href: "https://sesion.com.ar" },
+        ],
+        why:
+          "Mi terapeuta me contó que pasaba 3 horas por semana cargando turnos, facturas y notas en cuatro herramientas distintas. Vi un vertical maduro sin SaaS argentino decente — los que existen son carísimos o están podridos por dentro. Cuando salió la convocatoria del hackathon Kaszek × Anthropic, fue la excusa: 5 días, deadline real, era ahora o nunca.",
+        decisions: [
+          {
+            heading: "SvelteKit sobre Next",
+            body:
+              "Necesitaba shippear UI completa en 48 horas sin ceremonias. La curva de Svelte es brutalmente más corta que la de Next + React Server Components. Para un solo dev contra reloj, la decisión era obvia.",
+          },
+          {
+            heading: "PostgreSQL + Prisma",
+            body:
+              "Ya conozco el stack. No podía permitirme debuggear Mongo aggregations a las 3 AM del día 4. Prisma me dio migrations versionadas y type-safety sin pensar.",
+          },
+          {
+            heading: "Claude Sonnet para ejecutar, Opus para asesorar",
+            body:
+              "Sonnet genera el resumen automático de sesión post-llamada (~1500 tokens, $0.14 por paciente/mes). Opus solo entra cuando la familia pide informe trimestral o aparece un caso clínicamente complejo. Patrón cheap-by-default, expensive-when-needed.",
+          },
+          {
+            heading: "Auth con magic link, sin OAuth social",
+            body:
+              "Psicólogos no quieren tracking cross-app de Google/Facebook adentro de la herramienta donde guardan notas clínicas. Email + magic link fue la respuesta correcta aunque agregó fricción al onboarding.",
+          },
+        ],
+        lessons: [
+          "Construir solo es 3x más rápido que tener equipo cuando el problema cabe en una cabeza. Comunicación tiene costo no-trivial.",
+          "Los hackathons valen: te dan deadline, validación social y un primer cliente (vos mismo) en el mismo plato.",
+          "El feature más usado (recordatorio de turno por SMS al paciente) lo agregué la última noche por aburrimiento. Lección: tirá ideas marginales si te quedan 2 horas libres — a veces son las que mueven el producto.",
+        ],
+      },
+      {
+        slug: "localcenter",
+        category: "saas",
+        size: "big",
+        year: "2024",
+        statuses: ["SHIPPED", "REVENUE"],
+        name: "LocalCenter",
+        tagline:
+          "Vertical SaaS B2B para comerciantes mayoristas en Argentina. 9 clientes pagos, 1 año en producción, integración AFIP completa (WSAA + WSFE).",
+        highlight: "9 clientes · 1 año en prod · AFIP WSAA + WSFE",
+        stack: [
+          "Angular 17",
+          "NestJS",
+          "SQL Server",
+          "AFIP WSAA",
+          "AFIP WSFE",
+          "Tailwind",
+          "Angular Material",
+        ],
+        links: [{ label: "App principal", href: "#" }],
+        why:
+          "Mi viejo tenía un negocio de venta mayorista y todos los sistemas que probó cobraban $200k ARS/mes o estaban podridos por dentro (UI de 2008, sin API, soporte por mail con respuesta de tres días). Le armé el mío. Después le dije «esto se puede vender» — y empezamos a venderlo de boca en boca. Hoy hay 9 clientes pagos y soy el único developer, soporte y customer success del producto.",
+        decisions: [
+          {
+            heading: "SQL Server sobre Postgres",
+            body:
+              "Los clientes de mi viejo ya usaban Excel + Office y vivían en el ecosistema Microsoft. Reducir fricción cultural era más importante que el «mejor stack». Cuando el cliente necesita un export, sale directo a .xlsx sin convertir nada.",
+          },
+          {
+            heading: "Angular 17 con Material",
+            body:
+              "Tenía componentes Angular Material reutilizables de otro proyecto. La velocidad de empezar pesó más que la pureza del framework. En 2 semanas tenía CRUD de productos, clientes, facturas y stock funcionando.",
+          },
+          {
+            heading: "AFIP: cola Redis con retry exponencial",
+            body:
+              "La integración con AFIP (WSAA + WSFE) es lo más doloroso del producto. Tickets de acceso que vencen cada 12 horas, rate limits agresivos (3 req/s), errores 8001 sin documentar. Resolución: cola Redis que guarda cada facturación pendiente y reintenta con backoff exponencial. Si AFIP está caído, el cliente factura igual y el sistema sync cuando vuelve.",
+          },
+          {
+            heading: "Hosting propio en VPS argentino",
+            body:
+              "AWS hubiera sido más caro y más lento para mis clientes. El VPS en Buenos Aires da latencia <30ms para todos. Compliance argentino también es más simple (los datos no salen del país).",
+          },
+          {
+            heading: "Soporte directo, yo atiendo los tickets",
+            body:
+              "No hay nivel 1 ni chatbot. Saco más insight de una call de 15 minutos con un cliente real que de 100 surveys. El 70% de las features del último año salieron de problemas que vi en soporte.",
+          },
+        ],
+        lessons: [
+          "Vender lo que ya construiste es 10x más fácil que vender lo que vas a construir. Tener el primer cliente (mi viejo) cubierto eliminó toda la presión de validation.",
+          "Los clientes argentinos quieren WhatsApp, no chat web. Aprendido tras 6 meses de silencio total en mi chat de soporte web — el día que activé WhatsApp Business, recibí 12 mensajes en la primera hora.",
+          "Un vertical aburrido (mayoreo de electrónica) con margen alto y churn bajo vence a un vertical sexy (AI startup B2C) con métricas vanity y churn del 8% mensual. Mayoristas no se mudan de sistema fácil.",
+        ],
+      },
+      {
+        slug: "jarvis",
+        category: "ai",
+        size: "med",
+        year: "2024 — presente",
+        statuses: ["WIP", "LAB"],
+        name: "JARVIS",
+        tagline:
+          "Sistema multi-máquina para orquestar agentes Claude Code en mi setup local. Cuatro máquinas, cuatro cuentas, un solo cerebro.",
+        highlight: "4 máquinas · ATLAS · NOVA · PIXEL · NOMAD",
+        stack: [
+          "Bash",
+          "Node.js",
+          "tmux",
+          "SSH",
+          "Tailscale",
+          "Claude Code SDK",
+          "macOS · Pop!_OS · Windows 11",
+        ],
+        links: [],
+        why:
+          "Cuando empecé a usar Claude Code en serio me di cuenta que en un día llenaba el context window de una sola cuenta. La solución obvia (pagar más) no resolvía el cuello de botella real: yo no podía pensar en cuatro problemas simultáneos. JARVIS es el sistema que arma cuatro agentes paralelos, cada uno con su cuenta, atacando partes distintas del mismo problema, y los sincroniza al final de cada ronda.",
+        decisions: [
+          {
+            heading: "Tailscale como mesh VPN",
+            body:
+              "Las cuatro máquinas viven en redes distintas (casa, oficina, móvil). Setear OpenVPN o WireGuard manual fue lo primero que intenté — perdí 2 días. Tailscale resolvió todo en 15 minutos. Lección: usar la herramienta correcta cuando existe.",
+          },
+          {
+            heading: "tmux como UI",
+            body:
+              "No quería construir un frontend web cuando una grilla de 4 paneles tmux ya hace el trabajo. Cada panel = una máquina + agente. Status bar tmux muestra carga, latencia y cuenta activa. Sin polish, full information density.",
+          },
+          {
+            heading: "Bash + Node para orquestación",
+            body:
+              "Python hubiera sido más limpio pero menos portable (NOMAD es Windows con WSL). Bash + node es el mínimo común denominador. Toda la lógica de paralelización vive en ~/jarvis-parallel.sh, 200 líneas de bash que entiendo de memoria.",
+          },
+          {
+            heading: "Roles fijos por máquina",
+            body:
+              "ATLAS (Mac Mini M4 Pro) = orquestador. NOVA (i5 + RTX 3060, Windows) = backend Node. PIXEL (Ryzen + RTX 3070, Pop!_OS) = frontend + GPU heavy. NOMAD (laptop Ryzen 7) = mobile + respaldo. Cada máquina aporta lo que mejor hace, el orquestador hace match-making.",
+          },
+        ],
+        lessons: [
+          "Las herramientas que construís para vos mismo son las que mejor entendés. Si algún día productizo JARVIS, será con conocimiento de uso real, no specs de mercado.",
+          "SSH stdin keepalive es un mundo aparte. Aprendí más bash en dos semanas de JARVIS que en cinco años programando. Cuando un sistema falla en silencio, es donde más se aprende.",
+          "El context window es un cuello de botella real, no inventado. La gente que use Claude Code 10hrs/día va a llegar a esta conclusión sola. Una versión cleaned-up de JARVIS podría ser producto, pero todavía es muy mío.",
+        ],
+      },
+      {
+        slug: "atlas-fleet",
+        category: "quant",
+        size: "big",
+        year: "2026",
+        statuses: ["SHIPPED", "WIP"],
+        name: "atlas-fleet",
+        tagline:
+          "Flota de 13 trading bots con nombres Marvel sobre Polymarket. Multi-strategy: weather ensemble, bonds, market making, whale-copy, contrarian, arbitrage Polymarket vs Kalshi. V2.0 con circuit breakers, atomic state y heartbeats.",
+        highlight: "13 bots · Avellaneda-Stoikov MM · circuit breakers · v2.0",
+        stack: [
+          "Node.js",
+          "Polymarket CLOB",
+          "WebSocket",
+          "Claude",
+          "Telegram",
+          "Docker",
+          "PM2",
+        ],
+        links: [],
+        why:
+          "Los mercados de predicción son uno de los pocos lugares donde un retail tiene edge si pone trabajo. Polymarket en particular tiene libros líquidos, fees bajos y una superficie de información gigante que las casas grandes no miran. Lo que arranqué como un script de 200 líneas terminó siendo una flota de bots especializados — cada uno con su rol claro — porque resolver «predicción + ejecución + riesgo + arbitraje» con un solo agente es engineering malo.",
+        decisions: [
+          {
+            heading: "Naming Marvel + roles fijos",
+            body:
+              "Cada bot tiene un nombre Marvel y un rol único. TONY orquesta. JARVIS escanea news (RSS, Reddit, Twitter, CoinGecko). FRIDAY mira WebSocket prices + whales. VISION aprende y genera wisdom. XAVIER coachea a cada bot. STEVE corre weather ensemble (GFS/ICON/ECMWF). REED juega bonds (compra cerca-certeza a 93-99c). QUILL hace market making con Avellaneda-Stoikov. STRANGE arbitraje Polymarket vs Kalshi. Los nombres no son cosméticos — me obligan a separar responsabilidades.",
+          },
+          {
+            heading: "RiskManager con state atómico",
+            body:
+              "Drawdown limits, correlación entre posiciones, circuit breakers per-domain (CLOSED → OPEN → HALF_OPEN como Hystrix). El RiskManager es la única forma de tocar capital. Si la máquina muere mid-trade, write→verify→rename garantiza que no quede en estado inconsistente.",
+          },
+          {
+            heading: "Heartbeat + preflight",
+            body:
+              "Cada bot manda heartbeat al orchestrator. Si uno muere, TONY lo restarta. Antes de cualquier launch, preflight valida env vars, disk space, red, dependencias. Aprendí construyendo esto: un sistema que no se mata solo se muere sucio.",
+          },
+          {
+            heading: "Telegram para todo el monitoring",
+            body:
+              "Cero dashboard al principio. Solo Telegram bot (@atlas_fleet_lauti_bot) que tira eventos críticos: fills, drawdowns, circuit-breaks. Mucho más eficiente que abrir 5 pestañas a las 3 AM cuando algo se prende fuego.",
+          },
+        ],
+        lessons: [
+          "Separar bots por rol único es 5x más fácil de razonar que un super-agente. La regla: si dos bots se comunican mucho, probablemente son uno solo.",
+          "Defensive programming no es opcional cuando hay plata real en juego. Atomic state, circuit breakers y preflight no son sobrecarga — son las únicas razones por las que el sistema corre sin supervisión.",
+          "Los nombres importan. El día que renombré PEPPER (stocks ARG/MERVAL) le entendí el rol. Antes era «el bot del mercado argentino» y no terminaba de cuajar.",
+        ],
+      },
+      {
+        slug: "atlas-fleet-nautilus",
+        category: "quant",
+        size: "small",
+        year: "2026",
+        statuses: ["WIP"],
+        name: "atlas-fleet-nautilus",
+        tagline:
+          "Port de atlas-fleet a NautilusTrader (Python). 1935 tests, 81.63% coverage, mypy clean, ruff clean. 3 strategies activas, 5 safeguards production-grade.",
+        highlight: "1935 tests · 81% coverage · mypy + ruff clean",
+        stack: ["Python 3.13", "NautilusTrader", "uv", "pytest", "mypy", "ruff"],
+        links: [],
+        why:
+          "JS está bien para prototypear pero NautilusTrader es la única plataforma open-source seria para event-driven trading. Type safety total, backtest determinista, paper/live con la misma codebase. Migrar atlas-fleet a NautilusTrader es el siguiente paso para que el sistema sea defensible.",
+        decisions: [
+          {
+            heading: "5 safeguards de defense-in-depth",
+            body:
+              "Wallet spend caps, circuit breaker, pre-submit simulation, deadline enforcement y isolated private-key handling. Live mode está detrás de un flag y dormant hasta que el operador firme kernel-validation.",
+          },
+          {
+            heading: "Coverage como contrato",
+            body:
+              "1935 tests no son ego — son la única forma de migrar sin destruir el legacy. Cada strategy del JS tiene un test golden que matchea outputs antes/después. Si rompo algo, sé exactamente qué.",
+          },
+        ],
+        lessons: [
+          "Migrar es 3x más difícil que construir. Cada decisión vieja tiene un por qué que descubrís mid-port.",
+          "El test suite es lo más caro y lo más valioso. Sin él, no me animaba a tocar nada.",
+        ],
+      },
+      {
+        slug: "agentingk",
+        category: "ai",
+        size: "med",
+        year: "2026",
+        statuses: ["WIP"],
+        name: "Agentingk",
+        tagline:
+          "Sistema multi-tenant de operadores IA conversacionales sobre WhatsApp. Multi-línea, anti-ban, handover humano, failover a WABA oficial. Reemplaza operadores en contact centers.",
+        highlight: "Turborepo · Postgres+pgvector · Baileys / OpenWA / WABA",
+        stack: [
+          "TypeScript",
+          "Turborepo",
+          "Fastify 5",
+          "Next.js 15",
+          "Postgres + pgvector",
+          "Redis + BullMQ",
+          "Baileys",
+          "OpenWA",
+          "WABA",
+          "OpenRouter",
+        ],
+        links: [],
+        why:
+          "La mayoría de las empresas argentinas que venden por WhatsApp lo hacen con operadores humanos sentados frente a Chrome todo el día. El costo es alto, la rotación es brutal y la calidad es desigual. Lo que la IA hace bien hoy (atender consultas estándar, calificar leads, dar info de producto) cubre buena parte del trabajo. Agentingk apunta a ese trabajo y deja el resto al humano via handover.",
+        decisions: [
+          {
+            heading: "Monorepo con apps + packages estrictos",
+            body:
+              "Turborepo con tres apps (dashboard Next 15, orchestrator Fastify, worker Node) y siete packages (ai-engine, rag, wa-providers, human-emulation, db, config, shared). TypeScript estricto con exactOptionalPropertyTypes y noUncheckedIndexedAccess. Es el nivel de rigor que hace falta cuando el sistema tiene que correr 24/7.",
+          },
+          {
+            heading: "Adapter pattern para proveedores WhatsApp",
+            body:
+              "BaileysProvider por defecto (gratis), OpenWAProvider como alternativa, WhatsAppBusinessAPIProvider para failover oficial. Si Meta cierra un número, el sistema migra solo al canal oficial. Es la única forma de operar con confianza al lado de un canal hostil al automation.",
+          },
+          {
+            heading: "LLM router cascada por costo",
+            body:
+              "Groq Llama 3.3 como default ($0.05/M tokens). Claude Haiku para queries que requieren context más largo. Sonnet solo en triggers críticos (escalation, leads grandes, complaints). El cost-per-message importa cuando manejás miles de chats simultáneos.",
+          },
+          {
+            heading: "Human emulation explícita",
+            body:
+              "Package human-emulation con delays gaussianos, typing indicators, message splits y warm-up limits. WhatsApp banea cuentas que se comportan «demasiado bien». La IA tiene que escribir como humano cansado, no como GPT-4 perfecto.",
+          },
+        ],
+        lessons: [
+          "Operar sobre canales hostiles (Baileys + WhatsApp no oficial) es una guerra constante. El failover a WABA no es opcional — es el plan B obligatorio.",
+          "Multi-tenant es 4x más difícil que single-tenant. Cada cliente tiene su KB, sus líneas, sus operadores, sus prompts. Si no tenés isolation buena, un error rompe todo.",
+          "RAG híbrido (vector + tsvector) supera a vector puro en español argentino. Las consultas tipo «cuanto cuesta el caño de 1/2 cromado» mezclan substring matching con embeddings.",
+        ],
+      },
+      {
+        slug: "mendr",
+        category: "ai",
+        size: "med",
+        year: "2026",
+        statuses: ["IDEA", "LAB"],
+        name: "Mendr",
+        tagline:
+          "El bug entra a Sentry → sale como pull request. Auto-fix de bugs en producción con Claude SDK. 5 niveles de autonomía: desde comentario hasta push directo en hotfix.",
+        highlight: "5 niveles de autonomía · Claude SDK · Sentry webhook → PR",
+        stack: ["Claude Agent SDK", "Next.js", "Redis + BullMQ", "GitHub API", "Sentry webhook"],
+        links: [],
+        why:
+          "Cada equipo tiene un on-call que se despierta a las 3 AM por bugs que se podrían arreglar con 10 líneas de código. El 70% son bugs de regresión que el agente puede diagnosticar mejor que un humano dormido. Mendr es la idea: el primer line of defense de tu on-call es una IA.",
+        decisions: [
+          {
+            heading: "5 niveles de autonomía como contrato",
+            body:
+              "Nivel 0: comentario en Sentry. Nivel 1: PR draft. Nivel 2: PR + tests verdes. Nivel 3: PR auto-merge si bajo riesgo. Nivel 4: push directo a hotfix branch. El equipo elige el nivel por repo. La confianza se gana, no se asume.",
+          },
+          {
+            heading: "Claude Agent SDK como runtime",
+            body:
+              "El agente clona el repo, lee el stack trace, identifica el archivo culpable, propone un fix y corre los tests. Sandbox por tenant. Sin output streamed al cliente — el agente trabaja en silencio y entrega el resultado.",
+          },
+        ],
+        lessons: [
+          "La idea nació mirando errores recurrentes de AFIP en LocalCenter — los mismos patrones de bug ocurriendo de noche y resolviéndose en 10 minutos a la mañana. Si un agente puede ver el patrón, debería poder proponer el fix.",
+          "Ideas que se construyen para vos mismo son las que mejor entendés. Mendr nace de mi frustración operando productos, no de un pitch deck.",
+        ],
+      },
+      {
+        slug: "lightrag-mcp",
+        category: "ai",
+        size: "small",
+        year: "2026",
+        statuses: ["LAB", "OPEN SOURCE"],
+        name: "lightrag-mcp",
+        tagline:
+          "MCP server para LightRAG. Conecta Claude Code a un knowledge graph + vector store unificado. Python 3.13, voyage AI embeddings, Anthropic API.",
+        highlight: "MCP server · LightRAG-HKU · voyage AI",
+        stack: ["Python 3.13", "LightRAG", "MCP", "voyageai", "Anthropic"],
+        links: [],
+        why:
+          "LightRAG es un graph-based RAG que combina knowledge graph + dense retrieval. Es mejor que vector-puro para queries que requieren múltiples hops. Quería usarlo desde Claude Code sin levantar un servidor HTTP custom — MCP es el canal correcto.",
+        decisions: [
+          {
+            heading: "MCP como capa de adapter",
+            body:
+              "MCP estandariza el contrato entre el agente y la fuente de datos. Cualquier MCP client (Claude Code, Cline, Zed) puede usar este server. Reuso > custom.",
+          },
+        ],
+        lessons: [
+          "Los protocolos abiertos como MCP eliminan trabajo. Si un protocolo existe y funciona, el costo de adoptarlo siempre vale.",
+        ],
+      },
+      {
+        slug: "localcenter-balanza",
+        category: "saas",
+        size: "small",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "balanza-agent",
+        tagline:
+          "App de escritorio (Tauri, Rust + JS) que conecta balanzas Kretz al sistema LocalCenter. v1.1.4 en producción. Companion del producto principal.",
+        highlight: "Tauri · Rust · Kretz protocol · v1.1.4 en prod",
+        stack: ["Tauri 2", "Rust", "TypeScript", "Kretz protocol"],
+        links: [],
+        why:
+          "Mis clientes de LocalCenter venden por peso (cables, varillas, materiales eléctricos). Cada balanza Kretz tiene su protocolo serial propio. Sin integración, el operario lee la balanza con el ojo y escribe el número a mano — error humano garantizado. El balanza-agent lee la balanza por USB y manda el peso al sistema sin tocar el teclado.",
+        decisions: [
+          {
+            heading: "Tauri sobre Electron",
+            body:
+              "Electron pesaba 200MB y los clientes corren Windows viejos en máquinas modestas. Tauri pesa 12MB y abre instantáneo. Para una app companion que no necesita un browser engine, fue obvia.",
+          },
+          {
+            heading: "Protocolo Kretz documentado a mano",
+            body:
+              "Kretz no publica spec. Lo hice por reverse engineering con un osciloscopio USB y dos horas de paciencia. Documenté el protocolo en kretz-protocol/ por si algún día alguien más lo necesita.",
+          },
+        ],
+        lessons: [
+          "Hardware integration es 80% paciencia + 20% código. El día que la balanza «no respondía» era un cable USB roto.",
+          "Apps companion son una way undervalued de extender un SaaS. Para los clientes, el balanza-agent vale tanto como toda la app principal.",
+        ],
+      },
+      {
+        slug: "lume",
+        category: "rnd",
+        size: "big",
+        year: "2026",
+        statuses: ["IDEA", "WIP"],
+        name: "Lume",
+        tagline:
+          "«Diseñá webs como en Canva. Publicá código como un senior.» Multi-Modal Generative Web Design (MMGD). Conversación con IA + edición visual → código limpio Astro/Next + Tailwind.",
+        highlight: "PRD completo · 7 docs · prototype Next.js",
+        stack: ["Next.js", "Astro", "Tailwind v4", "Claude / GPT", "TipTap-like editor"],
+        links: [],
+        why:
+          "Hoy el usuario no-técnico que quiere una web está atrapado entre dos malas opciones: Webflow/Canva (output limitado, lock-in) o contratar a un dev (lento, caro). Las herramientas «no-code» nunca generan código que un humano quiera tocar. Lume apunta al medio: vos describís en español lo que querés, la IA propone, vos editás visualmente, y al final salís con un repo Git que un dev puede mantener.",
+        decisions: [
+          {
+            heading: "MMGD: metodología propia",
+            body:
+              "Multi-Modal Generative Web Design separa intent (qué querés) de form (cómo se ve) y emite tres outputs: design tokens, componentes Astro/Next, y un PRD reusable. La separación es lo que permite que el código sea limpio en vez de gobbledygook generado por LLM.",
+          },
+          {
+            heading: "Output target: Astro/Next + Tailwind",
+            body:
+              "No HTML estático, no «exportar a Wix». Repos reales con package.json, CI/CD listo, deploy a Vercel/Netlify. Si la IA no genera código que vos tocarías, es ruido.",
+          },
+          {
+            heading: "Editor visual sobre el AST, no sobre el DOM",
+            body:
+              "Cuando el usuario arrastra un componente, edita el AST de Astro y regenera el código. No se inyecta CSS inline. El resultado es código que parece escrito por un humano.",
+          },
+        ],
+        lessons: [
+          "Escribir el PRD entero antes de tirar una línea de código duele pero salva meses. Ya tengo claro qué problemas son del MVP y cuáles del v2.",
+          "Las metodologías propias (MMGD) son una herramienta de pensamiento, no marketing. Me ayudan a defender decisiones cuando viene la presión de «hacer lo que hace Framer».",
+        ],
+      },
+      {
+        slug: "fb-marketplace-search",
+        category: "rnd",
+        size: "small",
+        year: "2026",
+        statuses: ["LAB"],
+        name: "fb-marketplace-search",
+        tagline:
+          "Scraping de FB Marketplace + ranking visual con CLIP embeddings locales (MPS / CUDA / CPU). Buscás «membrana de caucho» y te ordena los listings por similitud visual contra una imagen tuya.",
+        highlight: "CLIP local · MPS / CUDA / CPU · FastAPI + React",
+        stack: ["Python", "Apify", "CLIP", "FastAPI", "Vite", "React 19", "Tailwind v4"],
+        links: [],
+        why:
+          "Buscar materiales específicos en FB Marketplace es horrible: el algoritmo te muestra cosas tangenciales, los títulos mienten, y no podés filtrar por «se parece a esto». Lo armé porque necesitaba encontrar exactamente una membrana de caucho y FB me devolvía neumáticos. Cinco horas después funcionaba.",
+        decisions: [
+          {
+            heading: "CLIP local en lugar de API",
+            body:
+              "Embeddings de OpenAI cuestan dinero y son lentos por la red. CLIP corre local en Apple Silicon (MPS) en 200ms por imagen. Una vez calculados los embeddings, el ranking es coseno puro.",
+          },
+        ],
+        lessons: [
+          "Las herramientas que armás para resolver un problema propio son las que mejor terminás. No tenía cliente, solo necesidad.",
+          "CLIP es absurdamente útil para casi cualquier task de visual similarity. Si tu producto involucra imágenes, debería estar en tu stack.",
+        ],
+      },
+    ],
+    thinking: {
+      eyebrow: "Cómo pienso",
+      title: { lead: "Cinco principios", accent: "que aplico." },
+      intro:
+        "No son axiomas. Son cosas que aprendí construyendo, fallando y matando proyectos. Cada uno con su factura.",
+      principles: [
+        {
+          title: "Empezá con datos reales antes que con UI.",
+          body:
+            "Diseñé pantallas durante un día entero antes de saber si la API daba la data que necesitaba. No daba. Tuve que rediseñar todo. Ahora: data y endpoints primero, UI después.",
+          learnedFrom: "sesion",
+        },
+        {
+          title: "El vertical aburrido > el vertical sexy.",
+          body:
+            "Mayoristas argentinos no son tema de pitch deck. Pero pagan a tiempo, no se mudan de sistema, y un bug bien arreglado te genera lealtad por dos años. Lo aprendí con LocalCenter.",
+          learnedFrom: "localcenter",
+        },
+        {
+          title: "Construí solo hasta que no podás.",
+          body:
+            "Cuando el problema cabe en una cabeza, el equipo es overhead. JARVIS funciona porque soy yo decidiendo todo. Sumo gente cuando el cuello de botella es velocidad, no cuando es ego.",
+          learnedFrom: "jarvis",
+        },
+        {
+          title: "Matar es más difícil que construir.",
+          body:
+            "Cada proyecto muerto me costó meses. La señal para matar nunca es ruidosa — es ausencia: silencio del cliente, falta de ganas de tocar el código, métricas que mentís en una conversación. Cuando aparece, matá.",
+          learnedFrom: "",
+        },
+        {
+          title: "El cliente no quiere features, quiere que el problema desaparezca.",
+          body:
+            "Agregué 12 reportes en Excel a LocalCenter que nadie usaba mientras el cliente solo quería que «deje de tirar error 8001 cuando facturo». Una hora arreglando ese error movió más que tres meses de features nuevas.",
+          learnedFrom: "localcenter",
+        },
+      ],
+    },
+    footer: {
+      closingLine: "Si algo de esto te resonó, escribime.",
+      ctaLabel: "Hablemos →",
+    },
+    ui: {
+      readMore: "Ver detalle",
+      readLess: "Cerrar",
+      stackLabel: "STACK",
+    },
+  },
+  dock: {
+    label: "Dock",
+    items: [
+      { label: "GitHub", href: "https://github.com/emawritz" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/emanuel-cejas/" },
+      { label: "Email", href: "mailto:emanuel.cejas.ar@gmail.com" },
+      { label: "Duvaltech", href: "https://duvaltech.com.ar" },
+      { label: "Sesión", href: "https://app.sesion.com.ar" },
+    ],
+  },
+  footer: {
+    left: "© {year} Emanuel Cejas · Construido solo con Astro + Tailwind",
+    right: "v0.1.0 · {date}",
+  },
+  windowFile: {
+    sesion: "sesion.app",
+    jarvis: "jarvis.app",
+    localcenter: "localcenter.app",
+  },
+};
+
+export const en: Dict = {
+  meta: {
+    title: "Emanuel Cejas — Senior Product Engineer",
+    description:
+      "Senior Product Engineer building vertical SaaS and AI agents, end-to-end. USD remote. Top 200/3000 builders at the Kaszek × Anthropic 2025 hackathon.",
+  },
+  menubar: {
+    name: "Emanuel Cejas",
+    monogram: "EC",
+    work: "Projects",
+    workHref: "/en/projects",
+    build: "Stack",
+    buildHref: "/en/#build",
+    contact: "Contact",
+    contactHref: "/en/#contact",
+    cta: "Let's talk",
+    ctaHref: "/en/#contact",
+    statusLabel: "Available",
+    timeline: "TIMELINE",
+  },
+  hero: {
+    status: "Available · Async · USD",
+    title: {
+      lead: "I build",
+      accent: "AI-native SaaS",
+      tail: "end-to-end — not demos.",
+    },
+    subtitle:
+      "Senior Product Engineer building vertical SaaS and AI agents, end-to-end.",
+    stackLine: "TypeScript · NestJS · Svelte · Rust + Tauri.",
+    bookCall: "Book a call",
+    github: "See work on GitHub",
+    linkedin: "LinkedIn",
+    eyebrow: "Senior Product Engineer · Kaszek × Anthropic 2025",
+    name: "Emanuel.",
+    statement: {
+      lead: "I build products end-to-end.",
+      tail: "From idea to paying customers.",
+    },
+    proofs: ["$0.14 / patient · measured in prod", "Sesión live", "Kaszek × Anthropic"],
+    scrollCue: "Start with the work",
+  },
+  kaszek: {
+    badge: "★ Selected",
+    text: {
+      prefix: "Selected for the ",
+      bold: "Kaszek × Anthropic Hackathon",
+      tail: " — 200 builders from ~3,000 applicants.",
+    },
+    cta: "See what I built →",
+    app: "Anthropic",
+    title: "Kaszek × Anthropic Hackathon",
+    body: "Selected from ~3,000 applicants (top 200). Built Sesión in 5 days.",
+    time: "now",
+    dismiss: "Dismiss notification",
+  },
+  work: {
+    eyebrow: "Selected work",
+    title: {
+      lead: "Three things",
+      accent: "live",
+      tail: " in production.",
+    },
+    fullRepo: "Read each one in depth →",
+    fullRepoHref: "/en/projects",
+    items: [
+      {
+        index: "01",
+        tag: "AI · HEALTHCARE",
+        filename: "sesion.app",
+        name: "Sesión",
+        description:
+          "Therapists can't be on-call 24/7. Sesión can. Clinical co-supervisor with Claude Opus 4.6 + Sonnet 4.6, Safe-Fail layer (41 keywords + Opus second pass) and Fast Lane protocol (<3s in crisis). $0.14 USD per patient/month.",
+        stack: [
+          "Claude Opus + Sonnet",
+          "NestJS",
+          "SvelteKit",
+          "LiveKit",
+          "Postgres",
+        ],
+        metrics: [
+          { label: "Cost / patient", value: "$0.14" },
+          { label: "Crisis latency", value: "< 3 s" },
+          { label: "Status", value: "Live" },
+        ],
+        link: { label: "app.sesion.com.ar", href: "https://app.sesion.com.ar" },
+        github: "https://github.com/emawritz/sesion",
+      },
+      {
+        index: "02",
+        tag: "DESKTOP · MULTI-AGENT",
+        filename: "jarvis.app",
+        name: "JARVIS",
+        description:
+          "Operating 4 machines with Claude Code agents was SSH hell. JARVIS turns it into a native dashboard. Tauri 2 + Rust + Svelte 5. Real-time, multi-host, via Tailscale/SSH.",
+        stack: ["Tauri 2", "Rust", "Svelte 5", "Tailscale", "MCP"],
+        metrics: [
+          { label: "Machines", value: "4" },
+          { label: "Stack", value: "Native" },
+          { label: "License", value: "MIT" },
+        ],
+        github: "https://github.com/emawritz/share-sharvis",
+      },
+      {
+        index: "03",
+        tag: "VERTICAL SAAS · PROD",
+        filename: "localcenter.app",
+        name: "LocalCenter",
+        description:
+          "Vertical SaaS for wholesale businesses in Argentina. 9 paying clients · 1 year in production · full AFIP integration (WSAA + WSFE). Solo build. NestJS + Angular + SQL Server. Weekly releases, direct support.",
+        stack: ["NestJS", "Angular", "SQL Server", "Docker", "Linux"],
+        metrics: [
+          { label: "Paying clients", value: "9" },
+          { label: "Time in prod", value: "1+ year" },
+          { label: "Status", value: "Live" },
+        ],
+        link: { label: "localcenter.com.ar", href: "https://localcenter.com.ar" },
+      },
+    ],
+  },
+  build: {
+    eyebrow: "What I build with",
+    title: {
+      lead: "The stack in production,",
+      accent: "not on the résumé.",
+      tail: "",
+    },
+    note: "Same tools as the products above. Everything below has shipped to production with paying users at least once.",
+    groups: [
+      {
+        title: "Frontend",
+        items: [
+          "TypeScript (strict)",
+          "Svelte 5 / SvelteKit",
+          "Next.js 15",
+          "Angular 17+",
+          "Tailwind v4",
+        ],
+      },
+      {
+        title: "Backend",
+        items: [
+          "NestJS",
+          "Node.js 22",
+          "Postgres + pgvector",
+          "SQL Server",
+          "Redis + BullMQ",
+        ],
+      },
+      {
+        title: "AI / Agents",
+        items: [
+          "Claude Opus + Sonnet",
+          "Multi-agent orchestration",
+          "MCP servers",
+          "RAG with pgvector",
+          "LLM cost modeling",
+        ],
+      },
+      {
+        title: "Native & Infra",
+        items: [
+          "Rust + Tauri 2",
+          "Docker",
+          "Linux VPS from scratch",
+          "Nginx + Caddy",
+          "LiveKit (self-hosted)",
+        ],
+      },
+      {
+        title: "Integrations",
+        items: [
+          "AFIP electronic invoicing",
+          "Mercado Pago + Stripe",
+          "WhatsApp (Baileys + WABA)",
+          "Industrial hardware (serial)",
+          "Tailscale mesh",
+        ],
+      },
+      {
+        title: "How I work",
+        items: [
+          "Full ownership end-to-end",
+          "Async / written-first",
+          "Production over demo",
+          "Ship weekly, iterate with users",
+          "USD remote",
+        ],
+      },
+    ],
+  },
+  contact: {
+    eyebrow: "Get in touch",
+    title: {
+      lead: "Hiring for a senior or founding engineer role?",
+      accent: "Let's talk.",
+    },
+    body: "Based in Buenos Aires, working async with USD clients across US and EU. Best at production AI agent systems, vertical SaaS, and small teams where shipping matters more than process.",
+    email: "Email me",
+    linkedin: "LinkedIn",
+    channels: {
+      heading: "Direct channels",
+      email: "EMAIL",
+      github: "GITHUB",
+      linkedin: "LINKEDIN",
+      studio: "STUDIO",
+      location: "LOCATION",
+      locationValue: "Buenos Aires, Argentina · UTC−3",
+    },
+    thread: {
+      status: "Active now · replies within hours",
+      incoming: [
+        "Hi Emanuel — we're hiring a senior fullstack engineer for our AI startup.",
+        "Saw Sesión and JARVIS. Available for a call this week?",
+      ],
+      outgoing: [
+        "Hi, thanks for reaching out. Available for FT remote USD.",
+        "Send me times that work this week and I'll confirm.",
+      ],
+      composerPlaceholder: "iMessage",
+      sendAria: "Send message",
+    },
+  },
+  spotlight: {
+    placeholder: "Search this profile…",
+    hint: "⌘K",
+    sections: {
+      projects: "Projects",
+      links: "Links",
+      actions: "Quick actions",
+    },
+    footer: {
+      navigate: "navigate",
+      open: "open",
+      close: "close",
+    },
+  },
+  numbers: {
+    eyebrow: "By the numbers",
+    title: "The track record, no rounding.",
+    items: [
+      { value: "6", label: "years building software" },
+      { value: "8", label: "SaaS products built" },
+      { value: "9", label: "paying clients on LocalCenter" },
+    ],
+  },
+  archive: {
+    eyebrow: "Archive",
+    title: {
+      lead: "More things",
+      accent: "I've built",
+      tail: ".",
+    },
+    note: "Shipped products, side projects in production, and R&D experiments that didn't make it above.",
+    items: [
+      {
+        name: "BoletoLive",
+        year: "2026",
+        tag: "TICKETING · PAYMENTS",
+        description:
+          "Self-service ticketing platform with payments, event management, and server-side burst-deduping.",
+        stack: ["NestJS", "PostgreSQL", "PL/pgSQL", "Mercado Pago"],
+        status: "Live",
+      },
+      {
+        name: "agentingk",
+        year: "2026",
+        tag: "WHATSAPP × LLM · MULTI-TENANT",
+        description:
+          "Multi-tenant conversational AI operators over WhatsApp. Anti-ban, human handover, failover to official WABA.",
+        stack: ["Fastify", "Next.js 15", "Baileys", "OpenRouter", "pgvector"],
+        status: "Internal R&D",
+      },
+      {
+        name: "marketing-engine",
+        year: "2026",
+        tag: "MULTI-PLATFORM",
+        description:
+          "Marketing platform with web UI, native mobile (Flutter + iOS + Android), and AI orchestration for brand audits.",
+        stack: ["TypeScript", "Flutter", "Swift", "Kotlin", "Python"],
+        status: "Internal R&D",
+      },
+      {
+        name: "aurus",
+        year: "2026",
+        tag: "VERTICAL SAAS",
+        description:
+          "Vertical management system with 3D visualization, premium UX, and real-time dashboards.",
+        stack: ["TypeScript", "Next.js", "Docker"],
+        status: "Closed beta",
+      },
+      {
+        name: "app-crossfit",
+        year: "2026",
+        tag: "FITNESS · COACHING",
+        description:
+          "CrossFit coaching platform with 25+ modules, 139 indexed exercises, nutrition, payments, and analytics.",
+        stack: ["TypeScript", "NestJS", "PostgreSQL"],
+        status: "Client",
+      },
+      {
+        name: "localcenter-balanza-agent",
+        year: "2026",
+        tag: "INDUSTRIAL · NATIVE",
+        description:
+          "Native agent that communicates with Kretz industrial scales over serial port, integrated into the LocalCenter SaaS for live weighing.",
+        stack: ["Rust", "Tauri 2", "Serial · CMD 1524"],
+        status: "Production",
+      },
+      {
+        name: "Mendr",
+        year: "2026",
+        tag: "AUTOPATCH · SENTRY",
+        description:
+          "Concept for an agent that fixes Sentry bugs automatically and delivers them as a pull request. Landing + architecture.",
+        stack: ["Concept", "Landing", "Mermaid"],
+        status: "Concept",
+      },
+    ],
+    cta: {
+      label: "Read all 11 projects in depth",
+      sub: "Why I built them, what I decided, what I learned.",
+      href: "/en/projects",
+    },
+  },
+  now: {
+    eyebrow: "Right now",
+    title: "What I'm doing this week.",
+    updated: "Updated " + new Date().toISOString().slice(0, 10),
+    items: [
+      {
+        tag: "MAINTAINING",
+        label: "LocalCenter — 9 clients who call me when AFIP goes down",
+        note: "A Friday at 7 PM. I fix it anyway. Weekly releases, direct WhatsApp support.",
+      },
+      {
+        tag: "LOOKING FOR",
+        label: "A team where 'ship it' actually means something",
+        note: "Senior Product Engineer. USD remote. Available now. Async. No pointless standups.",
+      },
+      {
+        tag: "R&D",
+        label: "Claude agents that don't blow up production costs",
+        note: "Applying what I learned in Sesión to other verticals. Spoiler: Sonnet does 92% of the work.",
+      },
+      {
+        tag: "READING",
+        label: "Anthropic Builder Guide + MCP spec",
+        note: "What you need to know to ship agents to production, not to demo day.",
+      },
+      {
+        tag: "BUILDING",
+        label: "JARVIS v0.2 — agent coordination across 4 machines",
+        note: "So a dev team can share Claude Code without stepping on each other. Open source.",
+      },
+    ],
+  },
+  process: {
+    eyebrow: "How I work",
+    title: {
+      lead: "Product over",
+      accent: "process.",
+      tail: "",
+    },
+    items: [
+      {
+        num: "01",
+        title: "I don't write tickets. I ship products.",
+        body: "When the client calls at 11 PM because something broke, I don't hand off to 'the other team'. I am the other team. Discovery, code, deploy, support — same brain.",
+      },
+      {
+        num: "02",
+        title: "If it's important and not written, it didn't happen.",
+        body: "Async-first. Calls only when they add value. A good doc beats 5 standups per week. My standup is my commit log.",
+      },
+      {
+        num: "03",
+        title: "Demos for investors. Code for customers.",
+        body: "Demos impress at pitch day. Code keeps 9 clients paying a year later. I measure latency, cost, real errors — not slides.",
+      },
+      {
+        num: "04",
+        title: "What you don't measure doesn't exist.",
+        body: "Sesión costs $0.14 USD per patient because I measured it, not because I estimated. Every AI feature has its economics validated before shipping. If you can't show me unit cost, it's not production.",
+      },
+      {
+        num: "05",
+        title: "Ship every week. No excuses.",
+        body: "Tight loop. Something changes in production every Monday. Customer feedback enters Tuesday's backlog. If you went 3 weeks without shipping, you lost the game.",
+      },
+      {
+        num: "06",
+        title: "AI is a layer, not the UI.",
+        body: "Sonnet executes, Opus advises when there's a crisis, Safe-Fail layer catches the critical. Orchestration patterns, not OpenAI wrappers. The chatbot is the most obvious feature and the least differentiated — AI should be product infrastructure.",
+      },
+    ],
+  },
+  about: {
+    eyebrow: "Who I am",
+    label: "ESSAY · ONE PAGE",
+    quote: "To fix something, first you have to take it apart.",
+    attribution: "— my grandfather, mechanic's shop, 1998",
+    paragraphs: [
+      "I was 11 and I worked with my grandfather at his mechanic's shop. He had me take apart everything: engines, carburetors, gearboxes. One day I asked him: «Grandpa, why do you make me take apart everything?» He looked at me and said the line above. It took me twenty years to understand what he was teaching me.",
+      "Code came late. Not until 2020, at 23, did I pick up JavaScript on my own. No bootcamp, no university, no mentor — just the same shop logic applied to a different thing: take it apart until you get it, then put it back together better. Six years coding every day, two getting paid for it.",
+      "Today I'm still taking things apart, but now they're ideas. I take them apart to understand how to build them. A team that wants to add AI to their product but doesn't know where to start, a vertical no one attacked yet, an idea that exists in someone's head but not in production — they're all pieces you can imagine, design and build from scratch. The shop logic still holds: if you understand it, you can make it.",
+      "I worked at companies. They taught me to write tickets, wait for specs, hand off deploys. I learned the craft there. Then I found I move faster solo, closing the full loop. For the past 6 years I've been building products that way, end-to-end. LocalCenter, Sesión, JARVIS — they're not features I maintain, they're products that exist because I thought them, designed them, and shipped them.",
+      "Now I'm looking for a team where that matters. I don't want to be the engineer who gets tickets. I want to be the one who closes the loop: idea, code, deploy, customer, feedback, iteration. If your AI product needs to leave the lab and start charging money, I'm probably who you're looking for.",
+    ],
+    sidemeta: [
+      { label: "Year", value: "2026" },
+      { label: "Place", value: "Buenos Aires" },
+      { label: "Edition", value: "v.6.0 — 6 yrs coding" },
+      { label: "Status", value: "Available" },
+    ],
+    pull: "No system is magic. Everything can be understood if you take the time to disassemble it.",
+  },
+  personal: {
+    eyebrow: "About",
+    portraitAlt: "Portrait of Emanuel Cejas",
+    tagline: "Buenos Aires · building vertical SaaS and AI agents.",
+    name: "Emanuel Cejas",
+    role: "Senior Product Engineer",
+    location: "Buenos Aires · UTC−3 · async-first",
+    availability: "Available this week",
+    timezones: "Any timezone with async overlap · LATAM, US, EU.",
+  },
+  recognition: {
+    eyebrow: "Recognition",
+    title: "What validated the work.",
+    items: [
+      {
+        year: "2025",
+        org: "Kaszek × Anthropic",
+        title: "AI-native LATAM Hackathon",
+        detail:
+          "Selected from ~3,000 applicants. Built Sesión in 5 days — still active since.",
+        tag: "BUILDERS · 200/3000",
+        link: { label: "See Sesión", href: "https://app.sesion.com.ar" },
+      },
+      {
+        year: "2024",
+        org: "LocalCenter",
+        title: "9 paying customers · 1 year in production",
+        detail:
+          "B2B vertical SaaS for Argentine wholesalers. Built solo, end-to-end. Full AFIP integration, self-hosted, direct client support.",
+        tag: "REVENUE · SOLO BUILD",
+        link: { label: "Case study", href: "#work" },
+      },
+    ],
+  },
+  pulse: {
+    eyebrow: "Activity",
+    title: { lead: "What's being", accent: "shipped." },
+    updated: "Auto-sync · last 30 days",
+    stats: [
+      { value: "47", label: "commits" },
+      { value: "12", label: "production deploys" },
+      { value: "3", label: "features shipped" },
+    ],
+    events: [
+      { time: "Today", label: "Sesión — onboarding flow refactor + new retention email", repo: "sesion-back" },
+      { time: "Yesterday", label: "LocalCenter v2.4 — batch AFIP invoicing", repo: "localcenter-back" },
+      { time: "2 days ago", label: "JARVIS — multi-host sync engine stable on ATLAS/NOVA/PIXEL", repo: "jarvis" },
+      { time: "This week", label: "Onboarded customer #9 to LocalCenter", repo: "internal" },
+      { time: "This month", label: "New AI agent architecture — orchestration layer with safe-fail", repo: "WIP" },
+    ],
+  },
+  engagement: {
+    eyebrow: "How we work",
+    title: { lead: "Three ways", accent: "to start." },
+    availability: {
+      status: "Available now",
+      detail: "Taking USD contracts · FT and freelance",
+      nextSlot: "30-min discovery · no commitment",
+    },
+    models: [
+      {
+        tag: "01 · SPRINT",
+        title: "2-week sprint",
+        pitch: "One idea, a working MVP or a critical feature. Discovery + build + deploy in 10 business days. No long contract.",
+        ideal: "Validate fast, try before committing to more.",
+        cta: "Book a sprint",
+      },
+      {
+        tag: "02 · RETAINER",
+        title: "Monthly retainer",
+        pitch: "I'm your in-house Senior Product Engineer. 4 sprints per month, weekly cadence, priorities shift with the business.",
+        ideal: "Teams that need sustained velocity and a technical owner.",
+        cta: "Request retainer",
+      },
+      {
+        tag: "03 · FIXED",
+        title: "End-to-end product",
+        pitch: "From idea to production. Discovery, architecture, build, deploy, plus 4 weeks of post-launch support.",
+        ideal: "6-12 week MVPs with clear scope and a committed founding team.",
+        cta: "Get an estimate",
+      },
+    ],
+    note: "All models include direct access to me — no PMs, no middlemen. Initial discovery always free (30 min).",
+  },
+  faq: {
+    eyebrow: "Before you write",
+    title: { lead: "Questions", accent: "you can skip." },
+    items: [
+      {
+        q: "Do you work solo or have a team?",
+        a: "Solo. If the project needs design, QA or a specialist, I can bring in collaborators I've worked with before. I'll flag it upfront during discovery — no surprises.",
+      },
+      {
+        q: "What timezone do you work in?",
+        a: "Buenos Aires (UTC-3). Async-first with clients in US East, US Pacific and EU. Daily standups via Slack/Linear. Calls in 1-2h blocks when needed.",
+      },
+      {
+        q: "Do you do post-launch maintenance?",
+        a: "Yes. First 4 weeks after going live are included in the contract. After that we decide together — monthly retainer, one-off sprints, or documented handoff.",
+      },
+      {
+        q: "Do you work with pre-seed startups?",
+        a: "Yes, but with care. I need problem clarity and founding-team commitment. If you're still searching for the problem, start with discovery, not build.",
+      },
+      {
+        q: "Do you sign NDAs?",
+        a: "Yes, before discovery. Send me yours or we draft one together.",
+      },
+      {
+        q: "What if the project needs to scale beyond just me?",
+        a: "I help you hire and onboard the next engineer. I can recommend people I've actually worked with.",
+      },
+    ],
+    dontDo: {
+      title: "What I DON'T do",
+      items: [
+        "WordPress, Drupal, no-code stacks",
+        "Pixel-pushing without product strategy",
+        "Fixed-bid +3 months without prior discovery",
+        "Build without direct access to the end client",
+        "Subcontract for intermediary agencies",
+        "Mockups without an implementation plan",
+      ],
+    },
+  },
+  projects: {
+    meta: {
+      title: "Projects — Emanuel Cejas",
+      description:
+        "Everything I built over the past few years, finished or not. Why I built it, what I decided, what I learned.",
+    },
+    hero: {
+      eyebrow: "Open archive",
+      title: { lead: "What I built,", accent: "and why." },
+      intro:
+        "This is everything I shipped, prototyped or killed over the past few years. Some are alive. Some died along the way. I'm leaving them all because each one taught me something. This isn't a sales portfolio — it's my working notebook.",
+      backLink: "← Back to home",
+    },
+    sectionHeaders: {
+      why: "Why I built it",
+      decisions: "Technical decisions",
+      lessons: "What I learned",
+    },
+    categories: [
+      {
+        key: "saas",
+        label: "Vertical SaaS",
+        description:
+          "Custom software for specific industries. Build → deploy → direct customer support.",
+        accent: "#6f93b8",
+        count: "03 products",
+      },
+      {
+        key: "ai",
+        label: "AI Systems / Agents",
+        description:
+          "Autonomous agents that get work done. Orchestration, RAG, multi-agent.",
+        accent: "#5ac8fa",
+        count: "04 systems",
+      },
+      {
+        key: "quant",
+        label: "Quantitative Trading",
+        description:
+          "Quant systems on prediction markets. Multi-strategy, defensive safeguards.",
+        accent: "#ffd60a",
+        count: "02 systems",
+      },
+      {
+        key: "rnd",
+        label: "R&D Tools",
+        description:
+          "Experiments, design tools, computer vision. What I prototype when there's no client.",
+        accent: "#bf95f9",
+        count: "02 experiments",
+      },
+    ],
+    items: [
+      {
+        slug: "sesion",
+        category: "saas",
+        size: "big",
+        year: "2025",
+        statuses: ["SHIPPED", "WIP"],
+        name: "Sesión",
+        tagline:
+          "Practice management SaaS for independent psychologists. Built in 5 days during the Kaszek × Anthropic hackathon 2025.",
+        highlight: "200/3000 builders · 5 days · $0.14 per patient",
+        stack: [
+          "SvelteKit",
+          "NestJS",
+          "PostgreSQL",
+          "Prisma",
+          "Tailwind",
+          "Claude Sonnet",
+          "Claude Opus",
+        ],
+        links: [
+          { label: "Live app", href: "https://app.sesion.com.ar" },
+          { label: "Landing", href: "https://sesion.com.ar" },
+        ],
+        why:
+          "My therapist told me she was spending 3 hours a week loading appointments, invoices and notes into four different tools. I saw a mature vertical with no decent Argentine SaaS — the ones that exist are expensive or rotten inside. When the Kaszek × Anthropic hackathon opened applications it was the excuse: 5 days, real deadline, now or never.",
+        decisions: [
+          {
+            heading: "SvelteKit over Next",
+            body:
+              "I needed to ship full UI in 48 hours without ceremonies. Svelte's learning curve is dramatically shorter than Next + React Server Components. For a single dev against the clock, the decision was obvious.",
+          },
+          {
+            heading: "PostgreSQL + Prisma",
+            body:
+              "I know this stack. I couldn't afford debugging Mongo aggregations at 3 AM on day 4. Prisma gave me versioned migrations and type-safety without thinking.",
+          },
+          {
+            heading: "Claude Sonnet to execute, Opus to advise",
+            body:
+              "Sonnet generates the automatic post-call session summary (~1500 tokens, $0.14 per patient/month). Opus only kicks in when the family requests a quarterly report or a clinically complex case shows up. Cheap-by-default, expensive-when-needed pattern.",
+          },
+          {
+            heading: "Magic link auth, no social OAuth",
+            body:
+              "Psychologists don't want cross-app Google/Facebook tracking inside the tool where they store clinical notes. Email + magic link was the right call even though it added onboarding friction.",
+          },
+        ],
+        lessons: [
+          "Building solo is 3x faster than working with a team when the problem fits in one head. Communication has non-trivial cost.",
+          "Hackathons are worth it: they give you deadline, social validation and a first customer (yourself) on the same plate.",
+          "The most-used feature (SMS appointment reminders to patients) I added the last night out of boredom. Lesson: throw in marginal ideas if you have 2 spare hours — sometimes they're the ones that move the product.",
+        ],
+      },
+      {
+        slug: "localcenter",
+        category: "saas",
+        size: "big",
+        year: "2024",
+        statuses: ["SHIPPED", "REVENUE"],
+        name: "LocalCenter",
+        tagline:
+          "B2B vertical SaaS for Argentine wholesale merchants. 9 paying customers, 1 year in production, full AFIP integration (WSAA + WSFE).",
+        highlight: "9 customers · 1 year in prod · AFIP WSAA + WSFE",
+        stack: [
+          "Angular 17",
+          "NestJS",
+          "SQL Server",
+          "AFIP WSAA",
+          "AFIP WSFE",
+          "Tailwind",
+          "Angular Material",
+        ],
+        links: [{ label: "Main app", href: "#" }],
+        why:
+          "My dad ran a wholesale business and every system he tried either charged $200k ARS/month or was rotten inside (2008 UI, no API, email support with three-day replies). I built him one. Then I told him «this can be sold» — and we started selling it by word of mouth. Today there are 9 paying customers and I'm the only developer, support and customer success.",
+        decisions: [
+          {
+            heading: "SQL Server over Postgres",
+            body:
+              "My dad's customers already used Excel + Office and lived in the Microsoft ecosystem. Reducing cultural friction mattered more than the «best stack». When a customer needs an export, it goes straight to .xlsx without conversion.",
+          },
+          {
+            heading: "Angular 17 with Material",
+            body:
+              "I had reusable Angular Material components from another project. Speed-to-start weighed more than framework purity. In 2 weeks I had product, customer, invoice and stock CRUD working.",
+          },
+          {
+            heading: "AFIP: Redis queue with exponential retry",
+            body:
+              "The AFIP integration (WSAA + WSFE) is the most painful part of the product. Access tokens that expire every 12 hours, aggressive rate limits (3 req/s), undocumented 8001 errors. Solution: Redis queue that stores each pending invoice and retries with exponential backoff. If AFIP is down, the customer invoices anyway and the system syncs when it's back.",
+          },
+          {
+            heading: "Self-hosted on an Argentine VPS",
+            body:
+              "AWS would have been more expensive and slower for my customers. The Buenos Aires VPS gives <30ms latency for everyone. Argentine compliance is also simpler (data doesn't leave the country).",
+          },
+          {
+            heading: "Direct support, I handle the tickets",
+            body:
+              "No tier 1, no chatbot. I get more insight from a 15-minute call with a real customer than from 100 surveys. 70% of last year's features came from problems I saw in support.",
+          },
+        ],
+        lessons: [
+          "Selling what you already built is 10x easier than selling what you're going to build. Having the first customer (my dad) locked in killed all the validation pressure.",
+          "Argentine customers want WhatsApp, not web chat. Learned after 6 months of total silence in my web chat support — the day I turned on WhatsApp Business, I got 12 messages in the first hour.",
+          "A boring vertical (electronics wholesale) with high margin and low churn beats a sexy vertical (B2C AI startup) with vanity metrics and 8% monthly churn. Wholesalers don't switch systems easily.",
+        ],
+      },
+      {
+        slug: "jarvis",
+        category: "ai",
+        size: "med",
+        year: "2024 — present",
+        statuses: ["WIP", "LAB"],
+        name: "JARVIS",
+        tagline:
+          "Multi-machine system to orchestrate Claude Code agents across my local setup. Four machines, four accounts, one brain.",
+        highlight: "4 machines · ATLAS · NOVA · PIXEL · NOMAD",
+        stack: [
+          "Bash",
+          "Node.js",
+          "tmux",
+          "SSH",
+          "Tailscale",
+          "Claude Code SDK",
+          "macOS · Pop!_OS · Windows 11",
+        ],
+        links: [],
+        why:
+          "When I started using Claude Code seriously I realized I filled the context window of a single account in a day. The obvious solution (pay more) didn't solve the real bottleneck: I couldn't think about four problems simultaneously. JARVIS is the system that spawns four parallel agents, each with its own account, attacking different parts of the same problem, and syncs them at the end of each round.",
+        decisions: [
+          {
+            heading: "Tailscale as mesh VPN",
+            body:
+              "The four machines live in different networks (home, office, mobile). Setting up OpenVPN or WireGuard manually was the first thing I tried — I lost 2 days. Tailscale solved everything in 15 minutes. Lesson: use the right tool when it exists.",
+          },
+          {
+            heading: "tmux as UI",
+            body:
+              "I didn't want to build a web frontend when a 4-pane tmux grid already does the job. Each pane = one machine + agent. tmux status bar shows load, latency and active account. No polish, full information density.",
+          },
+          {
+            heading: "Bash + Node for orchestration",
+            body:
+              "Python would have been cleaner but less portable (NOMAD is Windows with WSL). Bash + node is the lowest common denominator. All the parallelization logic lives in ~/jarvis-parallel.sh, 200 lines of bash I know by heart.",
+          },
+          {
+            heading: "Fixed roles per machine",
+            body:
+              "ATLAS (Mac Mini M4 Pro) = orchestrator. NOVA (i5 + RTX 3060, Windows) = Node backend. PIXEL (Ryzen + RTX 3070, Pop!_OS) = frontend + GPU heavy. NOMAD (Ryzen 7 laptop) = mobile + backup. Each machine contributes what it does best, the orchestrator does the matchmaking.",
+          },
+        ],
+        lessons: [
+          "Tools you build for yourself are the ones you understand best. If I ever productize JARVIS, it'll be with knowledge of real usage, not market specs.",
+          "SSH stdin keepalive is a world of its own. I learned more bash in two weeks of JARVIS than in five years of programming. When a system fails silently, that's where you learn the most.",
+          "The context window is a real bottleneck, not invented. People using Claude Code 10hrs/day will reach this conclusion on their own. A cleaned-up version of JARVIS could be a product, but it's still very mine.",
+        ],
+      },
+      {
+        slug: "atlas-fleet",
+        category: "quant",
+        size: "big",
+        year: "2026",
+        statuses: ["SHIPPED", "WIP"],
+        name: "atlas-fleet",
+        tagline:
+          "Fleet of 13 Marvel-named trading bots on Polymarket. Multi-strategy: weather ensemble, bonds, market making, whale-copy, contrarian, Polymarket vs Kalshi arbitrage. V2.0 with circuit breakers, atomic state and heartbeats.",
+        highlight: "13 bots · Avellaneda-Stoikov MM · circuit breakers · v2.0",
+        stack: ["Node.js", "Polymarket CLOB", "WebSocket", "Claude", "Telegram", "Docker", "PM2"],
+        links: [],
+        why:
+          "Prediction markets are one of the few places where a retail trader can build edge if they do the work. Polymarket in particular has liquid books, low fees and a huge information surface that big houses don't watch. What started as a 200-line script became a fleet of specialized bots — each with a clear role — because solving «prediction + execution + risk + arbitrage» with a single agent is bad engineering.",
+        decisions: [
+          {
+            heading: "Marvel naming + fixed roles",
+            body:
+              "Each bot has a Marvel name and a unique role. TONY orchestrates. JARVIS scans news (RSS, Reddit, Twitter, CoinGecko). FRIDAY watches WebSocket prices + whales. VISION learns and generates wisdom. XAVIER coaches each bot. STEVE runs weather ensemble (GFS/ICON/ECMWF). REED plays bonds (buys near-certain at 93-99c). QUILL does market making with Avellaneda-Stoikov. STRANGE arbitrages Polymarket vs Kalshi. The names aren't cosmetic — they force me to separate responsibilities.",
+          },
+          {
+            heading: "RiskManager with atomic state",
+            body:
+              "Drawdown limits, position correlation, per-domain circuit breakers (CLOSED → OPEN → HALF_OPEN like Hystrix). RiskManager is the only way to touch capital. If the machine dies mid-trade, write→verify→rename guarantees no inconsistent state.",
+          },
+          {
+            heading: "Heartbeat + preflight",
+            body:
+              "Each bot sends heartbeat to the orchestrator. If one dies, TONY restarts it. Before any launch, preflight validates env vars, disk space, network, dependencies. Lesson from building this: a system that doesn't self-kill dies dirty.",
+          },
+          {
+            heading: "Telegram for all monitoring",
+            body:
+              "Zero dashboard at first. Just a Telegram bot (@atlas_fleet_lauti_bot) that pings critical events: fills, drawdowns, circuit-breaks. Much more efficient than opening 5 tabs at 3 AM when something is on fire.",
+          },
+        ],
+        lessons: [
+          "Separating bots by unique role is 5x easier to reason about than a super-agent. The rule: if two bots talk to each other a lot, they're probably the same one.",
+          "Defensive programming isn't optional when real money is at stake. Atomic state, circuit breakers and preflight aren't overhead — they're the only reasons the system runs unsupervised.",
+          "Names matter. The day I renamed PEPPER (Arg stocks / MERVAL) I finally understood its role. Before, it was «the Argentine market bot» and never quite clicked.",
+        ],
+      },
+      {
+        slug: "atlas-fleet-nautilus",
+        category: "quant",
+        size: "small",
+        year: "2026",
+        statuses: ["WIP"],
+        name: "atlas-fleet-nautilus",
+        tagline:
+          "Port of atlas-fleet to NautilusTrader (Python). 1935 tests, 81.63% coverage, mypy clean, ruff clean. 3 active strategies, 5 production-grade safeguards.",
+        highlight: "1935 tests · 81% coverage · mypy + ruff clean",
+        stack: ["Python 3.13", "NautilusTrader", "uv", "pytest", "mypy", "ruff"],
+        links: [],
+        why:
+          "JS is fine for prototyping but NautilusTrader is the only serious open-source platform for event-driven trading. Full type safety, deterministic backtest, paper/live with the same codebase. Porting atlas-fleet to NautilusTrader is the next step to make the system defensible.",
+        decisions: [
+          {
+            heading: "5 defense-in-depth safeguards",
+            body:
+              "Wallet spend caps, circuit breaker, pre-submit simulation, deadline enforcement, isolated private-key handling. Live mode is behind a flag and dormant until the operator signs kernel-validation.",
+          },
+          {
+            heading: "Coverage as contract",
+            body:
+              "1935 tests aren't ego — they're the only way to migrate without destroying the legacy. Each JS strategy has a golden test that matches outputs before/after. If I break something, I know exactly what.",
+          },
+        ],
+        lessons: [
+          "Porting is 3x harder than building. Every old decision has a reason you discover mid-port.",
+          "The test suite is the most expensive and the most valuable thing. Without it, I wouldn't dare touch anything.",
+        ],
+      },
+      {
+        slug: "agentingk",
+        category: "ai",
+        size: "med",
+        year: "2026",
+        statuses: ["WIP"],
+        name: "Agentingk",
+        tagline:
+          "Multi-tenant conversational AI operators on WhatsApp. Multi-line, anti-ban, human handover, failover to official WABA. Replaces call-center operators.",
+        highlight: "Turborepo · Postgres+pgvector · Baileys / OpenWA / WABA",
+        stack: [
+          "TypeScript",
+          "Turborepo",
+          "Fastify 5",
+          "Next.js 15",
+          "Postgres + pgvector",
+          "Redis + BullMQ",
+          "Baileys",
+          "OpenWA",
+          "WABA",
+          "OpenRouter",
+        ],
+        links: [],
+        why:
+          "Most Argentine companies that sell through WhatsApp do it with human operators sitting in front of Chrome all day. Cost is high, turnover is brutal, quality is uneven. What AI does well today (standard queries, lead qualification, product info) covers a big chunk of the work. Agentingk targets that work and leaves the rest to the human via handover.",
+        decisions: [
+          {
+            heading: "Monorepo with strict apps + packages",
+            body:
+              "Turborepo with three apps (Next 15 dashboard, Fastify orchestrator, Node worker) and seven packages (ai-engine, rag, wa-providers, human-emulation, db, config, shared). Strict TypeScript with exactOptionalPropertyTypes and noUncheckedIndexedAccess. That's the rigor level required when the system has to run 24/7.",
+          },
+          {
+            heading: "Adapter pattern for WhatsApp providers",
+            body:
+              "BaileysProvider by default (free), OpenWAProvider as alternative, WhatsAppBusinessAPIProvider for official failover. If Meta kills a number, the system migrates itself to the official channel. It's the only way to operate with confidence next to a channel hostile to automation.",
+          },
+          {
+            heading: "LLM router cascade by cost",
+            body:
+              "Groq Llama 3.3 as default ($0.05/M tokens). Claude Haiku for queries that need longer context. Sonnet only on critical triggers (escalation, big leads, complaints). Cost-per-message matters when you handle thousands of simultaneous chats.",
+          },
+          {
+            heading: "Explicit human emulation",
+            body:
+              "Package human-emulation with gaussian delays, typing indicators, message splits and warm-up limits. WhatsApp bans accounts that behave «too well». The AI has to write like a tired human, not perfect GPT-4.",
+          },
+        ],
+        lessons: [
+          "Operating on hostile channels (Baileys + unofficial WhatsApp) is a constant war. The WABA failover isn't optional — it's the mandatory plan B.",
+          "Multi-tenant is 4x harder than single-tenant. Each customer has its own KB, lines, operators, prompts. Without good isolation, one bug breaks everything.",
+          "Hybrid RAG (vector + tsvector) beats pure vector for Argentine Spanish. Queries like «how much is the 1/2 chrome pipe» mix substring matching with embeddings.",
+        ],
+      },
+      {
+        slug: "mendr",
+        category: "ai",
+        size: "med",
+        year: "2026",
+        statuses: ["IDEA", "LAB"],
+        name: "Mendr",
+        tagline:
+          "The bug enters Sentry → leaves as a pull request. Production-bug auto-fix with Claude SDK. 5 autonomy levels: from comment to direct hotfix push.",
+        highlight: "5 autonomy levels · Claude SDK · Sentry webhook → PR",
+        stack: ["Claude Agent SDK", "Next.js", "Redis + BullMQ", "GitHub API", "Sentry webhook"],
+        links: [],
+        why:
+          "Every team has an on-call who wakes up at 3 AM for bugs that could be fixed with 10 lines of code. 70% are regression bugs that the agent can diagnose better than a sleepy human. Mendr is the idea: your on-call's first line of defense is an AI.",
+        decisions: [
+          {
+            heading: "5 autonomy levels as contract",
+            body:
+              "Level 0: comment on Sentry. Level 1: PR draft. Level 2: PR + green tests. Level 3: PR auto-merge if low risk. Level 4: direct push to hotfix branch. The team picks the level per repo. Trust is earned, not assumed.",
+          },
+          {
+            heading: "Claude Agent SDK as runtime",
+            body:
+              "The agent clones the repo, reads the stack trace, identifies the culprit file, proposes a fix and runs the tests. Sandbox per tenant. No output streamed to the client — the agent works silently and delivers the result.",
+          },
+        ],
+        lessons: [
+          "The idea was born watching recurring AFIP errors in LocalCenter — the same bug patterns happening overnight and resolving in 10 minutes the next morning. If an agent can see the pattern, it should be able to propose the fix.",
+          "Ideas you build for yourself are the ones you understand best. Mendr was born from my frustration operating products, not from a pitch deck.",
+        ],
+      },
+      {
+        slug: "lightrag-mcp",
+        category: "ai",
+        size: "small",
+        year: "2026",
+        statuses: ["LAB", "OPEN SOURCE"],
+        name: "lightrag-mcp",
+        tagline:
+          "MCP server for LightRAG. Connects Claude Code to a unified knowledge graph + vector store. Python 3.13, voyage AI embeddings, Anthropic API.",
+        highlight: "MCP server · LightRAG-HKU · voyage AI",
+        stack: ["Python 3.13", "LightRAG", "MCP", "voyageai", "Anthropic"],
+        links: [],
+        why:
+          "LightRAG is graph-based RAG that combines knowledge graph + dense retrieval. It beats pure-vector for multi-hop queries. I wanted to use it from Claude Code without standing up a custom HTTP server — MCP is the right channel.",
+        decisions: [
+          {
+            heading: "MCP as adapter layer",
+            body:
+              "MCP standardizes the contract between the agent and the data source. Any MCP client (Claude Code, Cline, Zed) can use this server. Reuse > custom.",
+          },
+        ],
+        lessons: [
+          "Open protocols like MCP cut work. If a protocol exists and works, the cost of adopting it is always worth it.",
+        ],
+      },
+      {
+        slug: "localcenter-balanza",
+        category: "saas",
+        size: "small",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "balanza-agent",
+        tagline:
+          "Desktop app (Tauri, Rust + JS) that connects Kretz scales to the LocalCenter system. v1.1.4 in production. Companion to the main product.",
+        highlight: "Tauri · Rust · Kretz protocol · v1.1.4 in prod",
+        stack: ["Tauri 2", "Rust", "TypeScript", "Kretz protocol"],
+        links: [],
+        why:
+          "My LocalCenter customers sell by weight (cables, rods, electrical materials). Each Kretz scale has its own serial protocol. Without integration, the operator reads the scale by eye and types the number by hand — guaranteed human error. balanza-agent reads the scale via USB and sends the weight to the system without touching the keyboard.",
+        decisions: [
+          {
+            heading: "Tauri over Electron",
+            body:
+              "Electron weighed 200MB and customers run old Windows machines. Tauri weighs 12MB and opens instantly. For a companion app that doesn't need a browser engine, it was obvious.",
+          },
+          {
+            heading: "Kretz protocol documented by hand",
+            body:
+              "Kretz doesn't publish specs. I reverse-engineered it with a USB oscilloscope and two hours of patience. I documented the protocol in kretz-protocol/ in case someone else needs it.",
+          },
+        ],
+        lessons: [
+          "Hardware integration is 80% patience + 20% code. The day the scale «didn't respond» it was a broken USB cable.",
+          "Companion apps are a wildly undervalued way to extend a SaaS. For customers, balanza-agent is worth as much as the entire main app.",
+        ],
+      },
+      {
+        slug: "lume",
+        category: "rnd",
+        size: "big",
+        year: "2026",
+        statuses: ["IDEA", "WIP"],
+        name: "Lume",
+        tagline:
+          "«Design websites like Canva. Ship code like a senior.» Multi-Modal Generative Web Design (MMGD). Conversation with AI + visual edit → clean Astro/Next + Tailwind code.",
+        highlight: "Full PRD · 7 docs · Next.js prototype",
+        stack: ["Next.js", "Astro", "Tailwind v4", "Claude / GPT", "TipTap-like editor"],
+        links: [],
+        why:
+          "Today the non-technical user who wants a website is stuck between two bad options: Webflow/Canva (limited output, lock-in) or hire a dev (slow, expensive). «No-code» tools never generate code a human wants to touch. Lume targets the middle: you describe in Spanish what you want, the AI proposes, you edit visually, and you walk away with a Git repo a dev can maintain.",
+        decisions: [
+          {
+            heading: "MMGD: custom methodology",
+            body:
+              "Multi-Modal Generative Web Design separates intent (what you want) from form (how it looks) and emits three outputs: design tokens, Astro/Next components, and a reusable PRD. That separation is what allows the code to be clean instead of LLM-generated gobbledygook.",
+          },
+          {
+            heading: "Output target: Astro/Next + Tailwind",
+            body:
+              "Not static HTML, not «export to Wix». Real repos with package.json, CI/CD ready, deploy to Vercel/Netlify. If the AI doesn't generate code you'd touch, it's noise.",
+          },
+          {
+            heading: "Visual editor over the AST, not the DOM",
+            body:
+              "When the user drags a component, it edits the Astro AST and regenerates the code. No inline CSS injected. The result is code that looks human-written.",
+          },
+        ],
+        lessons: [
+          "Writing the whole PRD before typing a single line of code hurts but saves months. I already know which problems are MVP and which are v2.",
+          "Custom methodologies (MMGD) are a thinking tool, not marketing. They help me defend decisions when the pressure to «do what Framer does» shows up.",
+        ],
+      },
+      {
+        slug: "fb-marketplace-search",
+        category: "rnd",
+        size: "small",
+        year: "2026",
+        statuses: ["LAB"],
+        name: "fb-marketplace-search",
+        tagline:
+          "FB Marketplace scraping + visual ranking with local CLIP embeddings (MPS / CUDA / CPU). You search «rubber membrane» and it sorts listings by visual similarity against an image of yours.",
+        highlight: "Local CLIP · MPS / CUDA / CPU · FastAPI + React",
+        stack: ["Python", "Apify", "CLIP", "FastAPI", "Vite", "React 19", "Tailwind v4"],
+        links: [],
+        why:
+          "Searching for specific materials on FB Marketplace is horrible: the algorithm shows you tangential stuff, titles lie, you can't filter by «looks like this». I built it because I needed to find exactly one rubber membrane and FB returned tires. Five hours later it worked.",
+        decisions: [
+          {
+            heading: "Local CLIP instead of API",
+            body:
+              "OpenAI embeddings cost money and are slow over the network. CLIP runs locally on Apple Silicon (MPS) in 200ms per image. Once embeddings are computed, ranking is pure cosine.",
+          },
+        ],
+        lessons: [
+          "Tools you build to solve your own problem are the ones you finish best. I had no client, just need.",
+          "CLIP is absurdly useful for almost any visual similarity task. If your product involves images, it should be in your stack.",
+        ],
+      },
+    ],
+    thinking: {
+      eyebrow: "How I think",
+      title: { lead: "Five principles", accent: "I apply." },
+      intro:
+        "These aren't axioms. They're things I learned by building, failing and killing projects. Each one came with a receipt.",
+      principles: [
+        {
+          title: "Start with real data before UI.",
+          body:
+            "I designed screens for a full day before checking whether the API gave me the data I needed. It didn't. I had to redesign everything. Now: data and endpoints first, UI after.",
+          learnedFrom: "sesion",
+        },
+        {
+          title: "Boring vertical > sexy vertical.",
+          body:
+            "Argentine wholesalers aren't pitch-deck material. But they pay on time, don't switch systems and a well-fixed bug earns you two years of loyalty. Learned with LocalCenter.",
+          learnedFrom: "localcenter",
+        },
+        {
+          title: "Build solo until you can't.",
+          body:
+            "When the problem fits in one head, the team is overhead. JARVIS works because it's just me deciding everything. I add people when the bottleneck is speed, not ego.",
+          learnedFrom: "jarvis",
+        },
+        {
+          title: "Killing is harder than building.",
+          body:
+            "Each dead project cost me months. The signal to kill is never loud — it's absence: customer silence, no urge to touch the code, metrics you lie about in conversation. When you see it, kill.",
+          learnedFrom: "",
+        },
+        {
+          title: "Customers don't want features, they want the problem to go away.",
+          body:
+            "I added 12 Excel reports to LocalCenter that nobody used while the customer just wanted it to «stop throwing error 8001 when I invoice». An hour fixing that error moved more than three months of new features.",
+          learnedFrom: "localcenter",
+        },
+      ],
+    },
+    footer: {
+      closingLine: "If any of this resonated, write to me.",
+      ctaLabel: "Let's talk →",
+    },
+    ui: {
+      readMore: "See detail",
+      readLess: "Close",
+      stackLabel: "STACK",
+    },
+  },
+  dock: {
+    label: "Dock",
+    items: [
+      { label: "GitHub", href: "https://github.com/emawritz" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/emanuel-cejas/" },
+      { label: "Email", href: "mailto:emanuel.cejas.ar@gmail.com" },
+      { label: "Duvaltech", href: "https://duvaltech.com.ar" },
+      { label: "Sesión", href: "https://app.sesion.com.ar" },
+    ],
+  },
+  footer: {
+    left: "© {year} Emanuel Cejas · Built solo with Astro + Tailwind",
+    right: "v0.1.0 · {date}",
+  },
+  windowFile: {
+    sesion: "sesion.app",
+    jarvis: "jarvis.app",
+    localcenter: "localcenter.app",
+  },
+};
+
+export const dictionaries: Record<Locale, Dict> = { es, en };
+
+export function getDict(locale: Locale): Dict {
+  return dictionaries[locale];
+}
+
+export function otherLocale(locale: Locale): Locale {
+  return locale === "es" ? "en" : "es";
+}
+
+export function localePath(locale: Locale): string {
+  return locale === "es" ? "/" : "/en/";
+}

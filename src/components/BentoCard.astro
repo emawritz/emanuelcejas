@@ -1,0 +1,326 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+type ProjectItem = Dict["projects"]["items"][number];
+
+interface Props {
+  item: ProjectItem;
+  ui: Dict["projects"]["ui"];
+  headers: Dict["projects"]["sectionHeaders"];
+  accent: string; // category accent color
+  /** Tailwind grid-area span class (e.g. "lg:col-span-4 lg:row-span-2") */
+  spanClass?: string;
+}
+
+const { item, ui, headers, accent, spanClass = "" } = Astro.props;
+
+const statusTint: Record<
+  string,
+  { bg: string; fg: string; border: string }
+> = {
+  SHIPPED: {
+    bg: "rgba(48,209,88,0.10)",
+    fg: "#7fe89c",
+    border: "rgba(48,209,88,0.45)",
+  },
+  REVENUE: {
+    bg: "rgba(255,215,10,0.10)",
+    fg: "#ffd60a",
+    border: "rgba(255,215,10,0.45)",
+  },
+  WIP: {
+    bg: "rgba(255,159,10,0.10)",
+    fg: "#ffb347",
+    border: "rgba(255,159,10,0.45)",
+  },
+  LAB: {
+    bg: "rgba(94,92,230,0.12)",
+    fg: "#a6a4f4",
+    border: "rgba(94,92,230,0.5)",
+  },
+  IDEA: {
+    bg: "rgba(176,122,85,0.12)",
+    fg: "#d4a17b",
+    border: "rgba(176,122,85,0.5)",
+  },
+  KILLED: {
+    bg: "rgba(255,255,255,0.04)",
+    fg: "rgba(255,255,255,0.55)",
+    border: "rgba(255,255,255,0.15)",
+  },
+  "OPEN SOURCE": {
+    bg: "rgba(10,132,255,0.10)",
+    fg: "#5ac8fa",
+    border: "rgba(10,132,255,0.45)",
+  },
+};
+
+const isBig = item.size === "big";
+const isMed = item.size === "med";
+const titleSize = isBig
+  ? "clamp(1.65rem, 2.4vw, 2.1rem)"
+  : isMed
+  ? "clamp(1.35rem, 1.9vw, 1.7rem)"
+  : "clamp(1.15rem, 1.6vw, 1.4rem)";
+const stackLimit = isBig ? 8 : isMed ? 6 : 5;
+const visibleStack = item.stack.slice(0, stackLimit);
+const stackOverflow = item.stack.length - visibleStack.length;
+---
+
+<article
+  id={item.slug}
+  class:list={[
+    "bento-card group relative scroll-mt-24 overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(20,20,22,0.78)] shadow-[var(--shadow-card)] backdrop-blur-2xl transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-[rgba(255,255,255,0.16)]",
+    spanClass,
+  ]}
+  data-glass
+  data-size={item.size}
+>
+  {/* Category accent hairline on top */}
+  <span
+    class="bento-hairline pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+    style={`background: linear-gradient(90deg, transparent 0%, ${accent} 18%, ${accent} 82%, transparent 100%);`}
+    aria-hidden="true"
+  ></span>
+
+  <details class="bento-details">
+    <summary
+      class={`flex cursor-pointer list-none flex-col gap-${isBig ? "5" : "4"} ${isBig ? "p-7 sm:p-8" : "p-6"}`}
+    >
+      {/* Header: year + status badges */}
+      <header class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[var(--color-text-faint)]">
+          {item.year}
+        </span>
+        <span class="text-[var(--color-text-faint)]" aria-hidden="true">·</span>
+        <ul class="flex flex-wrap gap-1.5">
+          {
+            item.statuses.map((s) => {
+              const tint = statusTint[s] ?? statusTint["LAB"];
+              return (
+                <li
+                  class="rounded-full border-[0.5px] px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.22em]"
+                  style={`background:${tint.bg}; color:${tint.fg}; border-color:${tint.border};`}
+                >
+                  {s}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </header>
+
+      {/* Name */}
+      <h3
+        class="font-semibold leading-[1.05] tracking-[-0.025em] text-[var(--color-text)]"
+        style={`font-size: ${titleSize};`}
+      >
+        {item.name}
+      </h3>
+
+      {/* Tagline */}
+      <p
+        class={`leading-[1.55] text-[var(--color-text-2)] ${
+          isBig
+            ? "text-[15px] sm:text-[15.5px]"
+            : isMed
+            ? "text-[14px]"
+            : "text-[13.5px]"
+        }`}
+      >
+        {item.tagline}
+      </p>
+
+      {/* Highlight (only big cards) */}
+      {
+        isBig && item.highlight && (
+          <p
+            class="mt-1 font-mono text-[11px] uppercase tracking-[0.16em]"
+            style={`color: ${accent};`}
+          >
+            ↳ {item.highlight}
+          </p>
+        )
+      }
+
+      {/* Stack chips */}
+      <ul class="flex flex-wrap gap-1.5">
+        {visibleStack.map((s) => <li class="chip">{s}</li>)}
+        {
+          stackOverflow > 0 && (
+            <li class="chip text-[var(--color-text-faint)]">+{stackOverflow}</li>
+          )
+        }
+      </ul>
+
+      {/* Read more pseudo-button */}
+      <footer class="mt-auto flex items-center justify-between pt-2 text-[12.5px]">
+        <span
+          class="inline-flex items-center gap-1.5 font-medium text-[var(--color-text-3)] transition-colors group-hover:text-[var(--color-text)]"
+        >
+          <span class="bento-toggle-label" data-open={ui.readLess} data-closed={ui.readMore}>
+            {ui.readMore}
+          </span>
+          <span
+            class="inline-flex size-5 items-center justify-center rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] font-mono text-[12px] transition-transform duration-300"
+            aria-hidden="true"
+            style={`color: ${accent};`}
+          >
+            +
+          </span>
+        </span>
+        {
+          item.links && item.links.length > 0 && item.links[0] && (
+            <a
+              href={item.links[0]?.href}
+              target={item.links[0]?.href.startsWith("http") ? "_blank" : undefined}
+              rel={item.links[0]?.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              class="link-underline shrink-0 text-[12px] text-[var(--color-text-3)] transition-colors hover:text-[var(--color-text)]"
+              onclick="event.stopPropagation()"
+            >
+              ↗ {item.links[0]?.label}
+            </a>
+          )
+        }
+      </footer>
+    </summary>
+
+    {/* Expanded content */}
+    <div
+      class={`bento-body border-t-[0.5px] border-[var(--color-divider)] ${isBig ? "p-7 sm:p-8" : "p-6"} flex flex-col gap-7 bg-[rgba(0,0,0,0.18)]`}
+    >
+      {/* Why */}
+      <section>
+        <h4
+          class="mb-3 font-mono text-[10.5px] uppercase tracking-[0.22em]"
+          style={`color: ${accent};`}
+        >
+          / {headers.why}
+        </h4>
+        <p class="max-w-[64ch] text-[14.5px] leading-[1.65] text-[var(--color-text-2)]">
+          {item.why}
+        </p>
+      </section>
+
+      {/* Decisions */}
+      <section>
+        <h4
+          class="mb-4 font-mono text-[10.5px] uppercase tracking-[0.22em]"
+          style={`color: ${accent};`}
+        >
+          / {headers.decisions}
+        </h4>
+        <ol class="flex flex-col gap-5">
+          {
+            item.decisions.map((d, i) => (
+              <li class="grid grid-cols-[1.75rem_1fr] gap-x-3">
+                <span class="pt-0.5 font-mono text-[10.5px] tabular-nums text-[var(--color-text-faint)]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div class="flex flex-col gap-1.5">
+                  <h5 class="text-[14.5px] font-semibold leading-snug tracking-[-0.005em] text-[var(--color-text)]">
+                    {d.heading}
+                  </h5>
+                  <p class="text-[13.5px] leading-[1.6] text-[var(--color-text-2)]">
+                    {d.body}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      {/* Lessons */}
+      <section>
+        <h4
+          class="mb-3 font-mono text-[10.5px] uppercase tracking-[0.22em]"
+          style={`color: ${accent};`}
+        >
+          / {headers.lessons}
+        </h4>
+        <ul class="flex flex-col gap-2.5">
+          {
+            item.lessons.map((l) => (
+              <li class="grid grid-cols-[1.25rem_1fr] items-start gap-2 text-[13.5px] leading-[1.6] text-[var(--color-text-2)]">
+                <span class="pt-1.5 font-mono" style={`color: ${accent};`} aria-hidden="true">
+                  →
+                </span>
+                <span>{l}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      {/* Extra links */}
+      {
+        item.links && item.links.length > 1 && (
+          <footer class="border-t-[0.5px] border-[var(--color-divider)] pt-4">
+            <ul class="flex flex-wrap gap-x-5 gap-y-2 text-[12.5px]">
+              {item.links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    target={l.href.startsWith("http") ? "_blank" : undefined}
+                    rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    class="link-underline text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+                  >
+                    ↗ {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </footer>
+        )
+      }
+    </div>
+  </details>
+</article>
+
+<style>
+  /* Remove default <details> arrow */
+  .bento-details summary::-webkit-details-marker { display: none; }
+  .bento-details summary { user-select: none; }
+
+  /* Toggle plus → minus */
+  .bento-details[open] .bento-toggle-label::before {
+    content: attr(data-open);
+  }
+  .bento-details:not([open]) .bento-toggle-label::before {
+    content: attr(data-closed);
+  }
+  .bento-toggle-label { display: inline; }
+  .bento-toggle-label { color: inherit; }
+  /* Hide the inner text node, show only the pseudo-element */
+  .bento-toggle-label { font-size: 0; }
+  .bento-toggle-label::before { font-size: 12.5px; }
+
+  /* Rotate the + into × when open */
+  .bento-details[open] summary footer .inline-flex span {
+    /* fallback for non-supported targets */
+  }
+  .bento-details[open] summary footer > span > span:last-child {
+    transform: rotate(45deg);
+  }
+
+  /* Subtle reveal when expanding */
+  .bento-body {
+    animation: bento-expand 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes bento-expand {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bento-body { animation: none; }
+  }
+
+  /* When expanded: lift, sustain hairline, emphasize border */
+  article:has(.bento-details[open]) {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  article:has(.bento-details[open]) .bento-hairline {
+    transform: scaleX(1);
+  }
+</style>

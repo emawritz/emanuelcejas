@@ -1,0 +1,102 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MenuBar from "../components/MenuBar.astro";
+import CategorySection from "../components/CategorySection.astro";
+import ProjectsThinking from "../components/ProjectsThinking.astro";
+import { getDict, type Locale } from "../i18n/dictionary";
+
+const locale: Locale = "es";
+const dict = getDict(locale);
+const p = dict.projects;
+const totalItems = p.items.length;
+---
+
+<Layout locale={locale} dict={dict}>
+  <MenuBar locale={locale} dict={dict} />
+
+  <main class="pt-16">
+    {/* Hero / intro */}
+    <section
+      id="projects-hero"
+      class="container-wide pb-12 pt-[var(--space-section)]"
+      aria-labelledby="projects-title"
+    >
+      <a
+        href="/"
+        class="reveal mb-12 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-3)] transition-colors hover:text-[var(--color-amber)]"
+        data-reveal
+      >
+        {p.hero.backLink}
+      </a>
+      <header class="flex flex-col gap-6">
+        <span class="rule-hairline w-24" aria-hidden="true"></span>
+        <p class="section-eyebrow">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>{p.hero.eyebrow}</span>
+          <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">
+            / {String(totalItems).padStart(2, "0")} PROYECTOS · 04 CATEGORÍAS
+          </span>
+        </p>
+        <h1
+          id="projects-title"
+          class="font-semibold leading-[0.94] tracking-[-0.04em] text-[var(--color-text)]"
+          style="font-size: clamp(3rem, 7vw, 5.5rem);"
+        >
+          {p.hero.title.lead}{" "}
+          <span class="section-h2-soft">{p.hero.title.accent}</span>
+        </h1>
+        <p class="max-w-[60ch] text-[17px] leading-[1.7] text-[var(--color-text-2)]">
+          {p.hero.intro}
+        </p>
+
+        {/* Category quick-jump chips */}
+        <nav class="mt-4 flex flex-wrap gap-2" aria-label="Categorías">
+          {
+            p.categories.map((c) => (
+              <a
+                href={`#category-${c.key}`}
+                class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] px-3 py-1.5 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+                style={`--cat-accent: ${c.accent};`}
+              >
+                <span
+                  class="inline-flex size-1.5 rounded-full"
+                  style={`background:${c.accent};`}
+                  aria-hidden="true"
+                ></span>
+                {c.label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+    </section>
+
+    {/* Sections by category */}
+    <CategorySection dict={dict} categoryKey="saas" />
+    <CategorySection dict={dict} categoryKey="ai" />
+    <CategorySection dict={dict} categoryKey="quant" />
+    <CategorySection dict={dict} categoryKey="rnd" />
+
+    {/* Cómo pienso */}
+    <ProjectsThinking dict={dict} />
+
+    {/* Closing CTA */}
+    <section class="container-wide pb-[var(--space-section)]">
+      <div
+        class="reveal mx-auto flex max-w-2xl flex-col items-center gap-6 text-center"
+        data-reveal
+      >
+        <span class="rule-hairline w-16" aria-hidden="true"></span>
+        <p class="text-[20px] font-medium leading-snug tracking-[-0.01em] text-[var(--color-text)]">
+          {p.footer.closingLine}
+        </p>
+        <a
+          href="/#contact"
+          class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-amber)] hover:bg-[var(--color-amber-soft)] hover:text-[var(--color-amber)]"
+        >
+          {p.footer.ctaLabel}
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,107 @@
+---
+import TrafficLights from "./TrafficLights.astro";
+
+interface Metric {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  index: string;
+  tag: string;
+  filename: string;
+  name: string;
+  description: string;
+  stack: string[];
+  metrics: Metric[];
+  link?: { label: string; href: string };
+  github?: string;
+}
+
+const {
+  index,
+  tag,
+  filename,
+  name,
+  description,
+  stack,
+  metrics,
+  link,
+  github,
+} = Astro.props;
+---
+
+<article class="window group transition-transform duration-300 hover:-translate-y-1">
+  <!-- Titlebar with traffic lights -->
+  <div class="titlebar">
+    <TrafficLights />
+    <span class="ml-2 flex-1 truncate text-center font-mono text-[11px] text-[var(--color-text-3)]">
+      {filename} — {tag}
+    </span>
+    <span class="font-mono text-[11px] text-[var(--color-text-faint)]">
+      {index}
+    </span>
+  </div>
+
+  <!-- Content -->
+  <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+    <!-- Title + description -->
+    <div class="lg:col-span-8 flex flex-col gap-4">
+      <h3
+        class="font-semibold text-[length:var(--text-2xl)] leading-[1.05] tracking-tight"
+      >
+        {name}
+      </h3>
+      <p class="text-[14.5px] leading-relaxed text-[var(--color-text-2)] max-w-2xl">
+        {description}
+      </p>
+
+      <ul class="flex flex-wrap gap-1.5 pt-1">
+        {stack.map((s) => <li class="chip">{s}</li>)}
+      </ul>
+
+      {
+        (link || github) && (
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-[13px]">
+            {link && (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
+              >
+                {link.label} ↗
+              </a>
+            )}
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-underline text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+              >
+                GitHub ↗
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+
+    <!-- Metrics sidebar -->
+    <dl class="lg:col-span-4 grid grid-cols-3 gap-5 lg:flex lg:flex-col lg:gap-5 border-t border-[var(--color-divider)] pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+      {
+        metrics.map((m) => (
+          <div class="flex flex-col gap-1">
+            <dt class="label-eyebrow text-[var(--color-text-faint)]">
+              {m.label}
+            </dt>
+            <dd class="font-serif text-[length:var(--text-xl)] leading-none text-[var(--color-text)]">
+              {m.value}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</article>

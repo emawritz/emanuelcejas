@@ -1,0 +1,96 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  github?: string;
+}
+
+const { name, description, github } = Astro.props;
+
+const cpuBars = [42, 78, 56, 92, 71, 88, 63, 81, 49, 95, 67, 84];
+const procs = [
+  { name: "claude-sonnet", pct: 38 },
+  { name: "claude-opus", pct: 12 },
+  { name: "tauri-host", pct: 22 },
+  { name: "tailscale-mesh", pct: 8 },
+];
+---
+
+<article
+  class="group relative flex h-full flex-col gap-5 rounded-[20px] border-[0.5px] border-[rgba(255,255,255,0.08)] bg-[rgba(20,20,22,0.7)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-1"
+  data-glass
+>
+  <header class="flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <span
+        class="flex size-9 items-center justify-center rounded-[10px] bg-[var(--color-activity-soft)] text-[var(--color-activity-cpu)]"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="size-4">
+          <path d="M3 13h2v6H3v-6zm4-4h2v10H7V9zm4 6h2v4h-2v-4zm4-9h2v13h-2V6zm4 5h2v8h-2v-8z" />
+        </svg>
+      </span>
+      <div class="flex flex-col">
+        <span class="text-[11px] tracking-tight text-[var(--color-text-3)]">
+          Activity Monitor
+        </span>
+        <h3 class="text-[16px] font-semibold tracking-[-0.01em] text-[var(--color-text)]">
+          {name}
+        </h3>
+      </div>
+    </div>
+    <span class="text-[11px] font-medium text-[var(--color-activity-cpu)]">
+      4 procs
+    </span>
+  </header>
+
+  <div
+    class="flex h-24 items-end gap-1 rounded-[12px] border-[0.5px] border-[var(--color-divider)] bg-[rgba(0,0,0,0.4)] p-3"
+    aria-hidden="true"
+  >
+    {
+      cpuBars.map((h, i) => (
+        <span
+          class="flex-1 rounded-sm motion-safe:[animation:bar-rise_900ms_var(--ease-spring)_both] bg-gradient-to-t from-[var(--color-activity-cpu)] to-[#8c8aff]"
+          style={`height:${h}%; animation-delay:${i * 60}ms; transform-origin: bottom;`}
+        />
+      ))
+    }
+  </div>
+
+  <ul class="flex flex-col gap-2.5 border-t border-[var(--color-divider)] pt-4">
+    {
+      procs.map((p) => (
+        <li class="flex items-center justify-between gap-3 text-[12.5px]">
+          <span class="flex items-center gap-2 text-[var(--color-text-2)]">
+            <span class="size-1.5 rounded-full bg-[var(--color-activity-cpu)]" />
+            <span class="font-mono">{p.name}</span>
+          </span>
+          <span class="font-mono tabular-nums text-[var(--color-text-3)]">
+            {p.pct}%
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="text-[13.5px] leading-relaxed text-[var(--color-text-2)]">
+    {description}
+  </p>
+
+  {
+    github && (
+      <footer class="mt-auto flex items-center justify-between gap-4 text-[13px]">
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-underline text-[var(--color-text)] transition-colors hover:text-[var(--color-activity-cpu)]"
+        >
+          GitHub ↗
+        </a>
+        <span class="chip">MIT · 2★</span>
+      </footer>
+    )
+  }
+</article>

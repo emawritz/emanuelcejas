@@ -1,0 +1,27 @@
+---
+interface Props {
+  size?: "sm" | "md";
+}
+
+const { size = "md" } = Astro.props;
+const dim = size === "sm" ? 9 : 12;
+---
+
+<div
+  class="inline-flex items-center gap-1.5"
+  aria-hidden="true"
+  data-traffic-lights
+>
+  <span
+    class="block rounded-full"
+    style={`width:${dim}px;height:${dim}px;background:var(--tl-red);box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.2);`}
+  ></span>
+  <span
+    class="block rounded-full"
+    style={`width:${dim}px;height:${dim}px;background:var(--tl-yellow);box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.2);`}
+  ></span>
+  <span
+    class="block rounded-full"
+    style={`width:${dim}px;height:${dim}px;background:var(--tl-green);box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.2);`}
+  ></span>
+</div>

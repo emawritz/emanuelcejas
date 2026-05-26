@@ -1,0 +1,80 @@
+---
+import type { Dict } from "../i18n/dictionary";
+import TrafficLights from "./TrafficLights.astro";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+
+// Per-item tint
+const tints = ["#ffb347", "#30d158", "#5e5ce6", "#5ac8fa", "#ff9f0a"];
+---
+
+<section
+  id="now"
+  class="container-wide pb-12 pt-[var(--space-section)]"
+  aria-labelledby="now-title"
+>
+  <header class="reveal mb-10 flex flex-col gap-6" data-reveal>
+    <span class="rule-hairline w-24" aria-hidden="true"></span>
+    <p class="section-eyebrow">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.now.eyebrow}</span>
+      <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">/ NOW</span>
+    </p>
+    <h2 id="now-title" class="section-h2 max-w-3xl">
+      {dict.now.title}
+    </h2>
+  </header>
+
+  <article
+    class="reveal window"
+    data-reveal
+    data-glass
+  >
+    <div class="titlebar">
+      <TrafficLights />
+      <span class="ml-2 flex-1 truncate text-center font-mono text-[11px] text-[var(--color-text-3)]">
+        Notes — ~/now.md
+      </span>
+      <span class="font-mono text-[10.5px] text-[var(--color-text-faint)]">
+        {dict.now.updated}
+      </span>
+    </div>
+
+    <ol class="divide-y-[0.5px] divide-[var(--color-divider)]">
+      {
+        dict.now.items.map((item, idx) => {
+          const tint = tints[idx % tints.length];
+          return (
+            <li class="group grid grid-cols-[auto_1fr] items-start gap-5 px-6 py-5 transition-colors duration-300 hover:bg-[rgba(255,255,255,0.03)] sm:grid-cols-[10rem_1fr] sm:gap-8 sm:px-8">
+              <div class="flex items-center gap-2">
+                <span
+                  class="size-1.5 shrink-0 rounded-full"
+                  style={`background:${tint}; box-shadow: 0 0 10px ${tint}80;`}
+                  aria-hidden="true"
+                />
+                <span
+                  class="font-mono text-[10.5px] font-medium uppercase tracking-[0.18em]"
+                  style={`color:${tint};`}
+                >
+                  {item.tag}
+                </span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <p class="text-[15px] font-medium leading-snug text-[var(--color-text)]">
+                  {item.label}
+                </p>
+                <p class="text-[13px] leading-relaxed text-[var(--color-text-2)]">
+                  {item.note}
+                </p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </article>
+</section>

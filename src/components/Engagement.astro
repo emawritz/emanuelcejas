@@ -1,0 +1,112 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section
+  id="engagement"
+  class="container-wide pb-12 pt-[var(--space-section)]"
+  aria-labelledby="engagement-title"
+>
+  <header class="reveal mb-12 flex flex-col gap-6" data-reveal>
+    <span class="rule-hairline w-24" aria-hidden="true"></span>
+    <p class="section-eyebrow">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.engagement.eyebrow}</span>
+      <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">
+        / RATES
+      </span>
+    </p>
+    <h2 id="engagement-title" class="section-h2 max-w-3xl">
+      {dict.engagement.title.lead}{" "}
+      <span class="section-h2-soft">{dict.engagement.title.accent}</span>
+    </h2>
+  </header>
+
+  {/* Availability strip — feels like an iOS status / live capacity badge */}
+  <div
+    class="reveal mb-10 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-[14px] border-[0.5px] border-[var(--color-green)] bg-[rgba(48,209,88,0.06)] px-5 py-3"
+    data-reveal
+  >
+    <div class="flex items-center gap-3">
+      <span
+        class="inline-flex size-2 shrink-0 rounded-full bg-[var(--color-green)] shadow-[0_0_12px_rgba(48,209,88,0.65)] motion-safe:animate-pulse"
+        aria-hidden="true"
+      ></span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-green)]">
+        {dict.engagement.availability.status}
+      </span>
+      <span class="text-[13.5px] font-medium text-[var(--color-text)]">
+        {dict.engagement.availability.detail}
+      </span>
+    </div>
+    <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-3)]">
+      → {dict.engagement.availability.nextSlot}
+    </span>
+  </div>
+
+  {/* 3 engagement model cards */}
+  <ul class="grid gap-4 md:grid-cols-3">
+    {
+      dict.engagement.models.map((model, idx) => (
+        <li
+          class="reveal float-on-hover group relative flex flex-col gap-5 overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(20,20,22,0.78)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl"
+          data-reveal
+          data-glass
+          style={`--reveal-delay: ${idx * 100}ms;`}
+        >
+          {/* Top accent bar — amber, fills on hover */}
+          <span
+            class="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[var(--color-amber)] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+            aria-hidden="true"
+          />
+
+          <header class="flex items-baseline justify-between gap-3">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[var(--color-amber)]">
+              {model.tag}
+            </span>
+          </header>
+
+          <h3 class="text-[20px] font-semibold leading-snug tracking-[-0.015em] text-[var(--color-text)]">
+            {model.title}
+          </h3>
+
+          <p class="text-[13.5px] leading-relaxed text-[var(--color-text-2)]">
+            {model.pitch}
+          </p>
+
+          <span
+            class="block h-px w-12 bg-[var(--color-amber)]"
+            aria-hidden="true"
+          ></span>
+
+          <p class="text-[12.5px] italic leading-relaxed text-[var(--color-text-3)]">
+            {model.ideal}
+          </p>
+
+          <footer class="mt-auto">
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] px-4 py-2 text-[12.5px] font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-amber)] hover:bg-[var(--color-amber-soft)] hover:text-[var(--color-amber)]"
+            >
+              <span>{model.cta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </footer>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p
+    class="reveal mt-8 max-w-[60ch] text-[13px] leading-relaxed text-[var(--color-text-3)]"
+    data-reveal
+  >
+    {dict.engagement.note}
+  </p>
+</section>

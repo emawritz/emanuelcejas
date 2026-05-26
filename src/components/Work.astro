@@ -1,0 +1,113 @@
+---
+import type { Dict } from "../i18n/dictionary";
+import WorkHealth from "./WorkHealth.astro";
+import WorkActivity from "./WorkActivity.astro";
+import WorkStocks from "./WorkStocks.astro";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+const [sesion, jarvis, localcenter] = dict.work.items;
+---
+
+<section id="work" class="container-wide pb-12 pt-[var(--space-section)]">
+  <header
+    class="reveal mb-16 flex flex-col gap-6"
+    data-reveal
+  >
+    <span class="rule-hairline w-24" aria-hidden="true"></span>
+    <p class="section-eyebrow">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.work.eyebrow}</span>
+      <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">/ 03</span>
+    </p>
+    <h2 class="section-h2 max-w-3xl">
+      {dict.work.title.lead}{" "}
+      <span class="section-h2-soft">{dict.work.title.accent}</span>{" "}
+      {dict.work.title.tail}
+    </h2>
+    <a
+      href={dict.work.fullRepoHref}
+      class="link-underline w-fit text-[14px] text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+    >
+      {dict.work.fullRepo}
+    </a>
+  </header>
+
+  <div class="grid gap-5 lg:grid-cols-3">
+    <div class="reveal tilt-card" data-reveal data-tilt style="--reveal-delay: 0ms;">
+      <WorkHealth
+        name={sesion.name}
+        description={sesion.description}
+        metrics={sesion.metrics}
+        link={sesion.link}
+        github={sesion.github}
+      />
+    </div>
+    <div class="reveal tilt-card" data-reveal data-tilt style="--reveal-delay: 120ms;">
+      <WorkActivity
+        name={jarvis.name}
+        description={jarvis.description}
+        github={jarvis.github}
+      />
+    </div>
+    <div class="reveal tilt-card" data-reveal data-tilt style="--reveal-delay: 240ms;">
+      <WorkStocks
+        name={localcenter.name}
+        description={localcenter.description}
+        metrics={localcenter.metrics}
+        link={localcenter.link}
+      />
+    </div>
+  </div>
+
+  <script>
+    // 3D tilt on work cards — bounded by 6deg max
+    const cards = document.querySelectorAll<HTMLElement>("[data-tilt]");
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    if (!rm && !coarse) {
+      cards.forEach((card) => {
+        let raf = 0;
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            card.style.transform = `perspective(900px) rotateY(${px * 6}deg) rotateX(${-py * 6}deg) translateY(-2px)`;
+          });
+        });
+        card.addEventListener("mouseleave", () => {
+          if (raf) cancelAnimationFrame(raf);
+          card.style.transform = "perspective(900px) rotateY(0) rotateX(0) translateY(0)";
+        });
+      });
+    }
+  </script>
+
+  <!-- Stack rail — infinite marquee -->
+  <div
+    class="reveal mt-12 overflow-hidden"
+    data-reveal
+    style="--reveal-delay: 360ms; mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);"
+  >
+    <ul
+      class="flex w-max items-center gap-2 text-[12px] text-[var(--color-text-3)] motion-safe:[animation:marquee-slow_32s_linear_infinite]"
+      aria-hidden="true"
+    >
+      {
+        [
+          ...[...sesion.stack, ...jarvis.stack, ...localcenter.stack].filter(
+            (v, i, a) => a.indexOf(v) === i
+          ),
+          ...[...sesion.stack, ...jarvis.stack, ...localcenter.stack].filter(
+            (v, i, a) => a.indexOf(v) === i
+          ),
+        ].map((s) => <li class="chip shrink-0">{s}</li>)
+      }
+    </ul>
+  </div>
+</section>

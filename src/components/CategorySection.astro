@@ -1,0 +1,93 @@
+---
+import type { Dict } from "../i18n/dictionary";
+import BentoCard from "./BentoCard.astro";
+
+interface Props {
+  dict: Dict;
+  categoryKey: Dict["projects"]["categories"][number]["key"];
+}
+
+const { dict, categoryKey } = Astro.props;
+const p = dict.projects;
+const category = p.categories.find((c) => c.key === categoryKey)!;
+const items = p.items.filter((i) => i.category === categoryKey);
+
+// Bento spans per category (12-col grid)
+// Each value is the lg: col-span class for that slot index.
+const spans: Record<string, string[]> = {
+  saas: [
+    // LocalCenter, Sesión, balanza
+    "lg:col-span-7",
+    "lg:col-span-5",
+    "lg:col-span-12",
+  ],
+  ai: [
+    // Agentingk, Mendr, JARVIS, lightrag-mcp
+    "lg:col-span-8",
+    "lg:col-span-4",
+    "lg:col-span-7",
+    "lg:col-span-5",
+  ],
+  quant: [
+    // atlas-fleet, atlas-fleet-nautilus
+    "lg:col-span-8",
+    "lg:col-span-4",
+  ],
+  rnd: [
+    // Lume, fb-marketplace-search
+    "lg:col-span-8",
+    "lg:col-span-4",
+  ],
+};
+
+const itemSpans = spans[categoryKey] ?? [];
+---
+
+<section
+  id={`category-${category.key}`}
+  class="container-wide scroll-mt-16 pb-12 pt-[var(--space-section)]"
+  aria-labelledby={`${category.key}-title`}
+  data-category={category.key}
+>
+  <header class="reveal mb-10 flex flex-col gap-6" data-reveal>
+    <div class="flex flex-wrap items-center gap-3">
+      <span
+        class="inline-flex size-2 rounded-full"
+        style={`background:${category.accent}; box-shadow: 0 0 12px ${category.accent}99;`}
+        aria-hidden="true"
+      ></span>
+      <p
+        class="font-mono text-[11px] uppercase tracking-[0.24em]"
+        style={`color:${category.accent};`}
+      >
+        / {category.label}
+      </p>
+      <span class="text-[var(--color-text-faint)]" aria-hidden="true">·</span>
+      <span class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[var(--color-text-faint)]">
+        {category.count}
+      </span>
+    </div>
+
+    <h2
+      id={`${category.key}-title`}
+      class="max-w-[40ch] font-semibold leading-[1.05] tracking-[-0.025em] text-[var(--color-text)]"
+      style="font-size: clamp(1.5rem, 2.5vw, 2rem);"
+    >
+      {category.description}
+    </h2>
+  </header>
+
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    {
+      items.map((item, idx) => (
+        <BentoCard
+          item={item}
+          ui={p.ui}
+          headers={p.sectionHeaders}
+          accent={category.accent}
+          spanClass={itemSpans[idx] ?? "lg:col-span-6"}
+        />
+      ))
+    }
+  </div>
+</section>

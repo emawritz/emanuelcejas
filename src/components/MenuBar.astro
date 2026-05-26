@@ -1,0 +1,153 @@
+---
+import type { Locale, Dict } from "../i18n/dictionary";
+import LangSwitch from "./LangSwitch.astro";
+
+interface Props {
+  locale: Locale;
+  dict: Dict;
+}
+
+const { locale, dict } = Astro.props;
+const m = dict.menubar;
+
+const pathname = Astro.url.pathname;
+const isOnProjects = pathname.includes("/proyectos") || pathname.includes("/projects");
+
+const navLinks = [
+  { href: m.workHref, label: m.work, key: "work", active: isOnProjects },
+  { href: m.buildHref, label: m.build, key: "build", active: false },
+  { href: m.contactHref, label: m.contact, key: "contact", active: false },
+];
+---
+
+<header
+  class="menubar fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[rgba(12,12,14,0.7)] backdrop-blur-xl"
+  role="banner"
+  data-menubar
+>
+  <div class="container-wide flex h-16 items-center justify-between gap-6">
+    {/* LEFT — brand */}
+    <a
+      href={locale === "es" ? "/" : "/en/"}
+      class="shrink-0 text-[16px] font-medium tracking-[-0.005em] text-white transition-colors hover:text-white/85"
+      aria-label="Home"
+    >
+      {m.name}
+    </a>
+
+    {/* CENTER — nav links with mid-dot separators */}
+    <nav
+      class="hidden items-center gap-1 text-[14.5px] text-white/55 md:flex"
+      data-nav-links
+      aria-label="Main navigation"
+    >
+      {
+        navLinks.map((l, idx) => (
+          <Fragment>
+            <a
+              href={l.href}
+              data-nav-link={l.key}
+              aria-current={l.active ? "page" : undefined}
+              class="nav-link rounded-md px-2.5 py-1.5 transition-colors hover:text-white aria-[current=page]:text-white"
+            >
+              {l.label}
+            </a>
+            {idx < navLinks.length - 1 && (
+              <span class="text-white/25" aria-hidden="true">·</span>
+            )}
+          </Fragment>
+        ))
+      }
+    </nav>
+
+    {/* RIGHT — actions */}
+    <div class="flex shrink-0 items-center gap-5">
+      <a
+        href={m.ctaHref}
+        class="group hidden items-center gap-1.5 text-[14px] text-white/70 transition-colors hover:text-white sm:inline-flex"
+      >
+        <span>{m.cta}</span>
+        <span
+          class="inline-block transition-transform duration-300 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        >→</span>
+      </a>
+      <LangSwitch locale={locale} />
+    </div>
+  </div>
+</header>
+
+<script>
+  // Active section indicator — when on landing, mark the section in view
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
+  if (links.length > 0) {
+    const sectionMap: Record<string, string> = {
+      work: "work",
+      build: "build",
+      contact: "contact",
+    };
+
+    const sections: HTMLElement[] = [];
+    Object.keys(sectionMap).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) sections.push(el);
+    });
+
+    if (sections.length > 0) {
+      const setActive = (key: string | null) => {
+        links.forEach((link) => {
+          if (link.hasAttribute("aria-current")) return;
+          if (link.dataset.navLink === key) {
+            link.classList.add("is-active");
+          } else {
+            link.classList.remove("is-active");
+          }
+        });
+      };
+
+      let lastKey: string | null = null;
+      const io = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible[0]) {
+            const id = visible[0].target.id;
+            const key = sectionMap[id];
+            if (key && key !== lastKey) {
+              lastKey = key;
+              setActive(key);
+            }
+          }
+        },
+        { rootMargin: "-45% 0px -50% 0px", threshold: [0, 0.25, 0.5, 1] }
+      );
+      sections.forEach((s) => io.observe(s));
+    }
+  }
+
+  // Subtle scroll elevation
+  const menubar = document.querySelector<HTMLElement>("[data-menubar]");
+  if (menubar) {
+    let lastY = 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > 16 && lastY <= 16) menubar.classList.add("is-scrolled");
+      else if (y <= 16 && lastY > 16) menubar.classList.remove("is-scrolled");
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+</script>
+
+<style>
+  .nav-link.is-active {
+    color: white;
+  }
+  .menubar.is-scrolled {
+    background: rgba(10, 10, 12, 0.82);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.7);
+  }
+</style>

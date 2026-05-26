@@ -1,0 +1,108 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section
+  id="about"
+  class="relative px-6 pb-12 pt-[var(--space-section)]"
+  aria-labelledby="about-title"
+>
+  <!-- Centered narrow column — Apple manifesto -->
+  <div class="mx-auto flex max-w-[44rem] flex-col items-center text-center">
+    <!-- Eyebrow -->
+    <p
+      class="reveal section-eyebrow mb-12 inline-flex items-center gap-2.5"
+      data-reveal
+    >
+      <span class="led-dot" aria-hidden="true"></span>
+      <span>{dict.about.eyebrow}</span>
+    </p>
+
+    <!-- Hero quote, no quote marks, no italic — Apple-style declaration -->
+    <h2
+      id="about-title"
+      class="reveal font-semibold leading-[1.04] tracking-[-0.035em] text-[var(--color-text)]"
+      style="font-size: clamp(2.25rem, 5.5vw, 4.25rem); animation-delay: 100ms;"
+      data-reveal
+    >
+      {dict.about.quote}
+    </h2>
+
+    <p
+      class="reveal mt-6 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-3)]"
+      data-reveal
+      style="--reveal-delay: 200ms;"
+    >
+      {dict.about.attribution}
+    </p>
+
+    <!-- Hairline divider -->
+    <span
+      class="reveal my-16 block h-px w-12 bg-gradient-to-r from-transparent via-[var(--color-divider-strong)] to-transparent"
+      data-reveal
+      style="--reveal-delay: 280ms;"
+      aria-hidden="true"
+    ></span>
+
+    <!-- Body paragraphs — left-aligned, narrow, breathing -->
+    <div
+      class="reveal flex flex-col gap-7 text-left"
+      data-reveal
+      style="--reveal-delay: 320ms;"
+    >
+      {
+        dict.about.paragraphs.map((p) => (
+          <p class="text-[17px] leading-[1.7] text-[var(--color-text-2)]">
+            {p}
+          </p>
+        ))
+      }
+    </div>
+
+    <!-- Closing statement — Apple emphasis bar -->
+    <div
+      class="reveal mt-20 flex flex-col items-center gap-5"
+      data-reveal
+      style="--reveal-delay: 480ms;"
+    >
+      <span
+        class="block h-px w-8 bg-[var(--color-amber)]"
+        aria-hidden="true"
+      ></span>
+      <p
+        class="font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--color-text)]"
+        style="font-size: clamp(1.5rem, 3vw, 2.25rem);"
+      >
+        {dict.about.pull}
+      </p>
+    </div>
+
+    <!-- Bottom meta strip — minimal, inline, mono -->
+    <ul
+      class="reveal mt-16 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[11.5px] font-mono uppercase tracking-[0.18em] text-[var(--color-text-3)]"
+      data-reveal
+      style="--reveal-delay: 580ms;"
+      aria-label="Document metadata"
+    >
+      {
+        dict.about.sidemeta.map((m, idx) => (
+          <>
+            <li class="flex items-center gap-2">
+              <span class="text-[var(--color-text-faint)]">/ {m.label}</span>
+              <span class="text-[var(--color-text)]">{m.value}</span>
+            </li>
+            {idx < dict.about.sidemeta.length - 1 && (
+              <li class="text-[var(--color-text-faint)]" aria-hidden="true">·</li>
+            )}
+          </>
+        ))
+      }
+    </ul>
+  </div>
+</section>
