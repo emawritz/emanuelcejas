@@ -3,15 +3,58 @@ import Layout from "../../layouts/Layout.astro";
 import MenuBar from "../../components/MenuBar.astro";
 import CategorySection from "../../components/CategorySection.astro";
 import ProjectsThinking from "../../components/ProjectsThinking.astro";
+import JsonLd from "../../components/JsonLd.astro";
 import { getDict, type Locale } from "../../i18n/dictionary";
 
 const locale: Locale = "en";
 const dict = getDict(locale);
 const p = dict.projects;
 const totalItems = p.items.length;
+
+const siteUrl = "https://emanuelcejas.vercel.app";
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/en/` },
+    { "@type": "ListItem", position: 2, name: "Projects", item: `${siteUrl}/en/projects` },
+  ],
+};
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  url: `${siteUrl}/en/projects`,
+  name: "Projects — Emanuel Cejas",
+  description:
+    "11 projects across 4 categories: vertical SaaS, AI systems, quant trading, R&D tools.",
+  author: { "@type": "Person", name: "Emanuel Cejas", url: siteUrl },
+  hasPart: p.items.map((item) => ({
+    "@type": "CreativeWork",
+    name: item.name,
+    description: item.tagline,
+    datePublished: item.year,
+    creator: { "@type": "Person", name: "Emanuel Cejas" },
+    keywords: item.stack.join(", "),
+    url: item.links?.[0]?.href ?? `${siteUrl}/en/projects#${item.slug}`,
+  })),
+};
 ---
 
-<Layout locale={locale} dict={dict}>
+<Layout
+  locale={locale}
+  dict={dict}
+  title="Projects · 11 builds in production — Emanuel Cejas"
+  description="11 projects built solo: vertical SaaS (LocalCenter, Sesión), AI systems (Agentingk, JARVIS, Mendr), quant trading (atlas-fleet on Polymarket), R&D tools (Lume, fb-marketplace-search). Why I built them, what I decided, what I learned."
+  pathEs="/proyectos"
+  pathEn="/en/projects"
+  keywords="LATAM software engineer projects, portfolio, LocalCenter, Sesión psychologists, JARVIS Claude Code, atlas-fleet Polymarket, Agentingk WhatsApp AI, Lume MMGD, NestJS portfolio, SvelteKit projects"
+>
+  <Fragment slot="head">
+    <JsonLd schema={breadcrumbSchema} />
+    <JsonLd schema={collectionSchema} />
+  </Fragment>
   <MenuBar locale={locale} dict={dict} />
 
   <main class="pt-16">

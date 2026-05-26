@@ -15,13 +15,77 @@ import Faq from "../components/Faq.astro";
 import Contact from "../components/Contact.astro";
 import Dock from "../components/Dock.astro";
 import SpotlightOverlay from "../components/SpotlightOverlay.astro";
+import JsonLd from "../components/JsonLd.astro";
 import { getDict, type Locale } from "../i18n/dictionary";
 
 const locale: Locale = "es";
 const dict = getDict(locale);
+
+const siteUrl = "https://emanuelcejas.vercel.app";
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Emanuel Cejas",
+  url: siteUrl,
+  image: `${siteUrl}/portrait-800.jpg`,
+  jobTitle: "Senior Product Engineer",
+  description:
+    "Senior Product Engineer construyendo SaaS verticales y agentes IA, end-to-end.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Buenos Aires",
+    addressCountry: "AR",
+  },
+  knowsLanguage: ["es-AR", "en-US"],
+  knowsAbout: [
+    "Software Engineering",
+    "AI Agents",
+    "Claude API",
+    "Anthropic",
+    "Vertical SaaS",
+    "TypeScript",
+    "NestJS",
+    "SvelteKit",
+    "Astro",
+    "Rust",
+    "Tauri",
+    "Polymarket Trading",
+    "AFIP Integration",
+  ],
+  sameAs: [
+    "https://github.com/emawritz",
+    "https://www.linkedin.com/in/emanuel-cejas/",
+  ],
+  award: "Top 200/3000 builders — Kaszek × Anthropic Hackathon 2025",
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  url: siteUrl,
+  name: "Emanuel Cejas — Senior Product Engineer",
+  description:
+    "Senior Product Engineer LATAM construyendo SaaS verticales y agentes IA end-to-end. USD remoto, async-first.",
+  inLanguage: ["es-AR", "en-US"],
+  author: { "@type": "Person", name: "Emanuel Cejas" },
+};
 ---
 
-<Layout locale={locale} dict={dict}>
+<Layout
+  locale={locale}
+  dict={dict}
+  title="Emanuel Cejas — Senior Product Engineer · SaaS verticales y agentes IA"
+  description="Senior Product Engineer LATAM. Construyo SaaS verticales y agentes IA end-to-end con Claude, TypeScript, NestJS y Svelte. Top 200/3000 builders en el hackathon Kaszek × Anthropic 2025. USD remoto, async-first."
+  pathEs="/"
+  pathEn="/en/"
+  keywords="Senior Product Engineer, Argentina, LATAM, AI agents, Claude, Anthropic, vertical SaaS, NestJS, TypeScript, SvelteKit, freelance, USD remoto, Kaszek hackathon, Buenos Aires"
+>
+  <Fragment slot="head">
+    <JsonLd schema={personSchema} />
+    <JsonLd schema={websiteSchema} />
+  </Fragment>
+
   <MenuBar locale={locale} dict={dict} />
   <main class="pt-16">
     <Hero dict={dict} />
@@ -42,7 +106,6 @@ const dict = getDict(locale);
 </Layout>
 
 <script>
-  // Wire menubar Spotlight button to the same trigger as Cmd+K
   document.querySelectorAll("[data-spotlight-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const event = new KeyboardEvent("keydown", {

@@ -5,11 +5,43 @@ import type { Locale, Dict } from "../i18n/dictionary";
 interface Props {
   locale: Locale;
   dict: Dict;
+  /** Override the default page title (from dict.meta.title) */
+  title?: string;
+  /** Override the default page description (from dict.meta.description) */
+  description?: string;
+  /** Path of this page's ES + EN equivalent for canonical/hreflang.
+   *  Pass the ES path (e.g. "/proyectos"). EN is derived. */
+  pathEs?: string;
+  pathEn?: string;
+  /** Page-specific keywords (comma-separated) for the meta keywords tag */
+  keywords?: string;
 }
 
-const { locale, dict } = Astro.props;
+const {
+  locale,
+  dict,
+  title,
+  description,
+  pathEs = "/",
+  pathEn = "/en/",
+  keywords,
+} = Astro.props;
+
 const langAttr = locale;
 const ogLocale = locale === "es" ? "es_AR" : "en_US";
+
+const pageTitle = title ?? dict.meta.title;
+const pageDesc = description ?? dict.meta.description;
+
+const siteOrigin = Astro.site?.origin ?? "https://emanuelcejas.vercel.app";
+const ensureSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+const currentPath = ensureSlash(locale === "es" ? pathEs : pathEn);
+const canonical = new URL(currentPath, siteOrigin).href;
+const esUrl = new URL(ensureSlash(pathEs), siteOrigin).href;
+const enUrl = new URL(ensureSlash(pathEn), siteOrigin).href;
+
+// OG image — for now uses the portrait (until a dedicated banner is designed)
+const ogImage = new URL("/portrait-1200.jpg", siteOrigin).href;
 ---
 
 <!doctype html>
@@ -17,31 +49,47 @@ const ogLocale = locale === "es" ? "es_AR" : "en_US";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={dict.meta.description} />
+    <meta name="description" content={pageDesc} />
+    {keywords && <meta name="keywords" content={keywords} />}
     <meta name="theme-color" content="#16161a" />
     <meta name="color-scheme" content="dark" />
+    <meta name="author" content="Emanuel Cejas" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="generator" content={Astro.generator} />
 
-    <title>{dict.meta.title}</title>
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:title" content={dict.meta.title} />
-    <meta property="og:description" content={dict.meta.description} />
-    <meta property="og:url" content={Astro.site} />
+    <meta property="og:locale:alternate" content={locale === "es" ? "en_US" : "es_AR"} />
+    <meta property="og:site_name" content="Emanuel Cejas" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Emanuel Cejas — Senior Product Engineer" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="1024" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={dict.meta.title} />
-    <meta name="twitter:description" content={dict.meta.description} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Emanuel Cejas — Senior Product Engineer" />
 
     <!-- hreflang -->
-    <link rel="alternate" hreflang="es" href={Astro.site + ""} />
-    <link rel="alternate" hreflang="en" href={Astro.site + "en/"} />
-    <link rel="alternate" hreflang="x-default" href={Astro.site + ""} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Page-specific head additions (JSON-LD, extra meta, etc.) -->
+    <slot name="head" />
 
     <!-- Force-clear any previously-saved era so default styling applies -->
     <script is:inline>
