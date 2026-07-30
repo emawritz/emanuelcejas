@@ -111,6 +111,14 @@ const ogImage = new URL("/og/default.png", siteOrigin).href;
       )
     }
 
+    <!-- Feed discovery — one per locale, so readers and aggregators find it -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={locale === "es" ? "Notas técnicas" : "Technical notes"}
+      href={locale === "es" ? "/rss.xml" : "/en/rss.xml"}
+    />
+
     <!-- Identity links — help engines resolve "Emanuel Cejas" to one entity -->
     <link rel="me" href="https://github.com/emawritz" />
     <link rel="me" href="https://www.linkedin.com/in/emanuel-cejas/" />

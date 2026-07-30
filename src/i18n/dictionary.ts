@@ -589,7 +589,7 @@ export const es: Dict = {
       },
     ],
     cta: {
-      label: "Ver los 19 proyectos con detalle",
+      label: "Ver los 23 proyectos con detalle",
       sub: "Por qué los hice, qué decidí, qué aprendí.",
       href: "/proyectos",
     },
@@ -836,7 +836,7 @@ export const es: Dict = {
         description:
           "Software a medida para industrias específicas. Build → deploy → soporte directo al cliente.",
         accent: "#6f93b8",
-        count: "05 productos",
+        count: "08 productos",
       },
       {
         key: "ai",
@@ -844,7 +844,7 @@ export const es: Dict = {
         description:
           "Agentes autónomos que ejecutan trabajo. Orchestration, RAG, multi-agent.",
         accent: "#5ac8fa",
-        count: "07 sistemas",
+        count: "08 sistemas",
       },
       {
         key: "quant",
@@ -864,6 +864,168 @@ export const es: Dict = {
       },
     ],
     items: [
+      {
+        slug: "boletolive",
+        category: "saas",
+        size: "med",
+        year: "2026",
+        statuses: ["SHIPPED", "REVENUE"],
+        name: "BoletoLive",
+        tagline:
+          "Plataforma self-service de venta de tickets: gestión de eventos, cobros con Mercado Pago y deduplicación de ráfagas del lado del servidor.",
+        highlight: "Burst-deduping en PL/pgSQL · soporte por WhatsApp con agente IA",
+        stack: [
+          "NestJS",
+          "PostgreSQL",
+          "PL/pgSQL",
+          "Mercado Pago",
+          "Docker",
+        ],
+        why:
+          "Vender entradas online en Argentina es un problema de picos: no pasa nada durante días y de golpe entran cientos de compras en el minuto que el organizador publica el link. Las plataformas que probé cobraban comisión alta y se caían justo en ese minuto.",
+        decisions: [
+          {
+            heading: "Deduplicación de ráfagas en la base, no en la app",
+            body:
+              "Cuando el usuario tocá dos veces el botón de pagar o el webhook de Mercado Pago llega duplicado, la protección vive en PL/pgSQL. Si la lógica anti-duplicado está en el código de la app, dos instancias en paralelo la esquivan; en la base, la restricción es una sola y no hay carrera que valga.",
+          },
+          {
+            heading: "Mercado Pago en lugar de Stripe",
+            body:
+              "El comprador argentino paga con tarjeta local, transferencia o dinero en cuenta de Mercado Pago. Stripe es mejor API y peor conversión: acá gana el medio de pago que la gente ya tiene.",
+          },
+          {
+            heading: "El soporte es un servicio aparte, no un módulo",
+            body:
+              "El bot de WhatsApp que atiende consultas corre como servicio externo y habla con BoletoLive por API acotada: buscar solicitud, hacer match de usuario, proponer acción, listar pendientes. Nunca escribe directo en la base del producto.",
+          },
+        ],
+        lessons: [
+          "En productos con picos, el cuello de botella no es el promedio: es el minuto en que todos entran a la vez. Diseñar para el promedio es diseñar para el día que no importa.",
+        ],
+      },
+      {
+        slug: "marketing-engine",
+        category: "ai",
+        size: "big",
+        year: "2026",
+        statuses: ["WIP", "LAB"],
+        name: "marketing-engine",
+        tagline:
+          "Plataforma que reemplaza al community manager con IA: analiza la marca, genera el contenido visual, publica y aprende. El cliente aprueba desde WhatsApp con un tap.",
+        highlight: "Sonnet estrategia + Haiku ejecución · ~$3.60 USD/mes de IA para 20 clientes",
+        stack: [
+          "Flutter + Riverpod",
+          "TypeScript",
+          "Claude Sonnet + Haiku",
+          "WhatsApp",
+          "Python",
+          "Docker",
+        ],
+        why:
+          "Coaches, nutricionistas, gastronómicos y emprendedores argentinos necesitan presencia en redes y no pueden pagar un community manager. Tampoco quieren aprender marketing ni abrir otra app. La propuesta es que abran WhatsApp a la mañana, aprueben su post con un tap, y a la noche reciban las métricas.",
+        decisions: [
+          {
+            heading: "WhatsApp como frontend principal, no como notificación",
+            body:
+              "El 80% del uso diario ocurre sin abrir la app. La app Flutter existe para onboarding y configuración; la operación cotidiana vive donde el cliente ya está. Pedirle a un gastronómico que entre a un dashboard todos los días es pedirle que no use el producto.",
+          },
+          {
+            heading: "IA dual: Sonnet piensa, Haiku ejecuta",
+            body:
+              "Sonnet define estrategia de contenido, que es baja frecuencia y alto valor. Haiku genera las variantes diarias, que es alto volumen y bajo riesgo. Resultado medido: alrededor de $3.60 USD por mes de inferencia para 20 clientes.",
+          },
+          {
+            heading: "Contexto persistente por cliente",
+            body:
+              "La IA guarda marca, audiencia, historial y métricas de cada cliente. Sin eso cada generación arranca de cero y el contenido se nota genérico — que es exactamente por lo que nadie paga.",
+          },
+          {
+            heading: "Ecosistema argentino de entrada",
+            body:
+              "Calendario de feriados locales, pesos, Mercado Pago. Un motor de marketing que sugiere publicar en Thanksgiving no lo usa nadie acá.",
+          },
+        ],
+        lessons: [
+          "El costo de IA por cliente decide si el producto puede tener precio de mercado local. A $3.60 por mes para 20 clientes, la inferencia deja de ser la restricción del negocio.",
+          "Lo que funciona para 50 nutricionistas mejora el servicio del cliente 51. El efecto de red vive en el contexto acumulado, no en la cantidad de usuarios.",
+        ],
+      },
+      {
+        slug: "app-crossfit",
+        category: "saas",
+        size: "med",
+        year: "2026",
+        statuses: ["SHIPPED", "REVENUE"],
+        name: "app-crossfit",
+        tagline:
+          "Plataforma de coaching CrossFit con portal de coach y de alumno, generador de WODs, motor de recomendaciones, nutrición, pagos y analítica. 139 ejercicios indexados.",
+        highlight: "Monorepo Turborepo · 139 ejercicios · portal doble coach/alumno",
+        stack: [
+          "Next.js 15 + React 19",
+          "NestJS",
+          "PostgreSQL 16 + Prisma",
+          "Redis 7",
+          "Turborepo + pnpm",
+          "Docker + Nginx",
+        ],
+        why:
+          "Los coaches de CrossFit arman los WODs en una planilla y los mandan por WhatsApp. El seguimiento de progreso de cada alumno vive en la cabeza del coach. Escala hasta unos veinte alumnos y ahí se rompe.",
+        decisions: [
+          {
+            heading: "Dos portales, no roles sobre la misma interfaz",
+            body:
+              "El coach y el alumno hacen cosas distintas: uno programa y mide, el otro ejecuta y registra. Una sola interfaz con permisos termina siendo mala para los dos.",
+          },
+          {
+            heading: "Catálogo de ejercicios indexado antes que el generador",
+            body:
+              "Los 139 ejercicios con sus atributos son la base del motor de recomendaciones. Un generador de WODs sobre un catálogo pobre produce rutinas que el coach corrige a mano, y ahí el producto perdió el sentido.",
+          },
+          {
+            heading: "JWT con blacklist en Redis",
+            body:
+              "Cuando un alumno deja de pagar hay que cortarle el acceso ya, no cuando expire el token. La blacklist en Redis da revocación inmediata sin consultar la base en cada request.",
+          },
+          {
+            heading: "Monorepo con Turborepo",
+            body:
+              "El esquema de Prisma y los tipos compartidos viven en paquetes propios. API y web consumen los mismos tipos, así que un cambio de modelo rompe en compilación y no en producción.",
+          },
+        ],
+        lessons: [
+          "En productos de coaching, el dato que importa no es el ejercicio: es la progresión del alumno en el tiempo. Modelar eso primero cambió todo el esquema.",
+        ],
+      },
+      {
+        slug: "aurus",
+        category: "saas",
+        size: "small",
+        year: "2026",
+        statuses: ["WIP"],
+        name: "aurus",
+        tagline:
+          "Sistema de gestión vertical con visualización 3D del espacio y dashboards en tiempo real. En beta cerrada.",
+        highlight: "Visualización 3D + dashboards en vivo · beta cerrada",
+        stack: ["TypeScript", "Next.js", "Docker"],
+        why:
+          "Los sistemas de gestión de este vertical muestran el estado en tablas. Pero el operador piensa en el espacio físico, no en filas: quiere ver dónde está cada cosa, no leer una lista ordenada por identificador.",
+        decisions: [
+          {
+            heading: "Visualización 3D como interfaz principal, no como extra",
+            body:
+              "El 3D no es decoración: es la forma en que el usuario ya entiende su operación. Poner una tabla como pantalla principal y el 3D en una solapa habría sido volver al problema original.",
+          },
+          {
+            heading: "Dashboards en tiempo real",
+            body:
+              "El estado que se ve tiene que ser el estado que es. En una operación que cambia durante el día, un dashboard que se refresca al recargar la página se vuelve ficción a los diez minutos.",
+          },
+        ],
+        lessons: [
+          "Cuando el usuario piensa en el espacio, la tabla es la abstracción equivocada por más completa que sea.",
+        ],
+      },
       {
         slug: "autopay",
         category: "saas",
@@ -1994,7 +2156,7 @@ export const en: Dict = {
       },
     ],
     cta: {
-      label: "Read all 19 projects in depth",
+      label: "Read all 23 projects in depth",
       sub: "Why I built them, what I decided, what I learned.",
       href: "/en/projects",
     },
@@ -2241,7 +2403,7 @@ export const en: Dict = {
         description:
           "Custom software for specific industries. Build → deploy → direct customer support.",
         accent: "#6f93b8",
-        count: "05 products",
+        count: "08 products",
       },
       {
         key: "ai",
@@ -2249,7 +2411,7 @@ export const en: Dict = {
         description:
           "Autonomous agents that get work done. Orchestration, RAG, multi-agent.",
         accent: "#5ac8fa",
-        count: "07 systems",
+        count: "08 systems",
       },
       {
         key: "quant",
@@ -2269,6 +2431,168 @@ export const en: Dict = {
       },
     ],
     items: [
+      {
+        slug: "boletolive",
+        category: "saas",
+        size: "med",
+        year: "2026",
+        statuses: ["SHIPPED", "REVENUE"],
+        name: "BoletoLive",
+        tagline:
+          "Self-service ticketing platform: event management, Mercado Pago checkout and server-side burst deduplication.",
+        highlight: "Burst-deduping in PL/pgSQL · WhatsApp support with an AI agent",
+        stack: [
+          "NestJS",
+          "PostgreSQL",
+          "PL/pgSQL",
+          "Mercado Pago",
+          "Docker",
+        ],
+        why:
+          "Selling tickets online in Argentina is a spike problem: nothing happens for days and then hundreds of purchases land in the minute the organiser posts the link. The platforms I tried charged a high commission and fell over in exactly that minute.",
+        decisions: [
+          {
+            heading: "Burst deduplication in the database, not the app",
+            body:
+              "When the user double-taps pay or the Mercado Pago webhook arrives twice, the protection lives in PL/pgSQL. If the anti-duplicate logic sits in application code, two parallel instances walk straight past it; in the database the constraint is singular and no race beats it.",
+          },
+          {
+            heading: "Mercado Pago instead of Stripe",
+            body:
+              "The Argentine buyer pays with a local card, a transfer or their Mercado Pago balance. Stripe is the better API and the worse conversion: here the payment method people already have wins.",
+          },
+          {
+            heading: "Support is a separate service, not a module",
+            body:
+              "The WhatsApp bot handling enquiries runs as an external service and talks to BoletoLive over a narrow API: look up a request, match a user, propose an action, list pending ones. It never writes directly to the product's database.",
+          },
+        ],
+        lessons: [
+          "In spiky products the bottleneck isn't the average: it's the minute everyone arrives at once. Designing for the average is designing for the day that doesn't matter.",
+        ],
+      },
+      {
+        slug: "marketing-engine",
+        category: "ai",
+        size: "big",
+        year: "2026",
+        statuses: ["WIP", "LAB"],
+        name: "marketing-engine",
+        tagline:
+          "Platform that replaces the community manager with AI: it analyses the brand, generates the visual content, publishes and learns. The client approves from WhatsApp with one tap.",
+        highlight: "Sonnet for strategy + Haiku for execution · ~$3.60 USD/month of AI for 20 clients",
+        stack: [
+          "Flutter + Riverpod",
+          "TypeScript",
+          "Claude Sonnet + Haiku",
+          "WhatsApp",
+          "Python",
+          "Docker",
+        ],
+        why:
+          "Coaches, nutritionists, restaurant owners and small business owners in Argentina need a social presence and can't afford a community manager. They also don't want to learn marketing or open another app. The pitch is that they open WhatsApp in the morning, approve their post with one tap, and get the metrics that night.",
+        decisions: [
+          {
+            heading: "WhatsApp as the primary frontend, not as a notification",
+            body:
+              "80% of daily usage happens without opening the app. The Flutter app exists for onboarding and configuration; day-to-day operation lives where the client already is. Asking a restaurant owner to log into a dashboard every day is asking them not to use the product.",
+          },
+          {
+            heading: "Dual AI: Sonnet thinks, Haiku executes",
+            body:
+              "Sonnet sets the content strategy, which is low frequency and high value. Haiku generates the daily variants, which is high volume and low risk. Measured result: roughly $3.60 USD per month of inference for 20 clients.",
+          },
+          {
+            heading: "Persistent per-client context",
+            body:
+              "The AI keeps each client's brand, audience, history and metrics. Without it every generation starts from zero and the content reads generic — which is exactly what nobody pays for.",
+          },
+          {
+            heading: "Argentine ecosystem from the start",
+            body:
+              "Local holiday calendar, pesos, Mercado Pago. A marketing engine that suggests posting on Thanksgiving gets used by nobody here.",
+          },
+        ],
+        lessons: [
+          "AI cost per client decides whether the product can carry a local market price. At $3.60 a month for 20 clients, inference stops being the business constraint.",
+          "What works for 50 nutritionists improves the service for client 51. The network effect lives in accumulated context, not in user count.",
+        ],
+      },
+      {
+        slug: "app-crossfit",
+        category: "saas",
+        size: "med",
+        year: "2026",
+        statuses: ["SHIPPED", "REVENUE"],
+        name: "app-crossfit",
+        tagline:
+          "CrossFit coaching platform with coach and athlete portals, a WOD generator, a recommendation engine, nutrition, payments and analytics. 139 indexed exercises.",
+        highlight: "Turborepo monorepo · 139 exercises · dual coach/athlete portal",
+        stack: [
+          "Next.js 15 + React 19",
+          "NestJS",
+          "PostgreSQL 16 + Prisma",
+          "Redis 7",
+          "Turborepo + pnpm",
+          "Docker + Nginx",
+        ],
+        why:
+          "CrossFit coaches build WODs in a spreadsheet and send them over WhatsApp. Each athlete's progress tracking lives in the coach's head. That scales to about twenty athletes and then breaks.",
+        decisions: [
+          {
+            heading: "Two portals, not roles over one interface",
+            body:
+              "Coach and athlete do different things: one programs and measures, the other executes and logs. A single interface with permissions ends up bad for both.",
+          },
+          {
+            heading: "Indexed exercise catalogue before the generator",
+            body:
+              "The 139 exercises and their attributes are the base of the recommendation engine. A WOD generator on top of a poor catalogue produces routines the coach fixes by hand — and there the product lost its point.",
+          },
+          {
+            heading: "JWT with a Redis blacklist",
+            body:
+              "When an athlete stops paying, access has to be cut now, not when the token expires. A Redis blacklist gives immediate revocation without hitting the database on every request.",
+          },
+          {
+            heading: "Turborepo monorepo",
+            body:
+              "The Prisma schema and shared types live in their own packages. API and web consume the same types, so a model change breaks at compile time instead of in production.",
+          },
+        ],
+        lessons: [
+          "In coaching products the data that matters isn't the exercise: it's the athlete's progression over time. Modelling that first changed the whole schema.",
+        ],
+      },
+      {
+        slug: "aurus",
+        category: "saas",
+        size: "small",
+        year: "2026",
+        statuses: ["WIP"],
+        name: "aurus",
+        tagline:
+          "Vertical management system with 3D visualisation of the space and real-time dashboards. In closed beta.",
+        highlight: "3D visualisation + live dashboards · closed beta",
+        stack: ["TypeScript", "Next.js", "Docker"],
+        why:
+          "Management systems in this vertical show state as tables. But the operator thinks in physical space, not rows: they want to see where each thing is, not read a list sorted by identifier.",
+        decisions: [
+          {
+            heading: "3D visualisation as the primary interface, not an extra",
+            body:
+              "The 3D isn't decoration: it's how the user already understands their operation. Making a table the main screen and putting the 3D in a tab would have been a return to the original problem.",
+          },
+          {
+            heading: "Real-time dashboards",
+            body:
+              "The state you see has to be the state that is. In an operation that changes through the day, a dashboard that refreshes on page reload becomes fiction within ten minutes.",
+          },
+        ],
+        lessons: [
+          "When the user thinks in space, the table is the wrong abstraction no matter how complete it is.",
+        ],
+      },
       {
         slug: "autopay",
         category: "saas",
