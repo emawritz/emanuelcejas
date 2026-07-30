@@ -117,8 +117,11 @@ const letters = Array.from(dict.hero.name);
         class="ink-press flex items-baseline justify-center overflow-hidden leading-[0.86] tracking-[-0.05em] text-white will-change-transform lg:justify-start"
         style="font-size: clamp(4rem, 11.5vw, 11rem); font-weight: 900;"
         data-hero-name
-        aria-label={dict.hero.name}
       >
+        {/* Real text node so crawlers and AT get "Emanuel Cejas" instead of the
+            per-letter animated spans, which extract as "E m a n u e l .".
+            Replaces the old aria-label: real text beats an ARIA override. */}
+        <span class="sr-only">Emanuel Cejas — Senior Product Engineer</span>
         <span class="inline-flex" aria-hidden="true">
           {
             letters.map((ch, i) => (

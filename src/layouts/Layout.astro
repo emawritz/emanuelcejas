@@ -15,6 +15,8 @@ interface Props {
   pathEn?: string;
   /** Page-specific keywords (comma-separated) for the meta keywords tag */
   keywords?: string;
+  /** Keep this page out of the index (404, drafts) */
+  noindex?: boolean;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   pathEs = "/",
   pathEn = "/en/",
   keywords,
+  noindex = false,
 } = Astro.props;
 
 const langAttr = locale;
@@ -54,7 +57,14 @@ const ogImage = new URL("/og/default.png", siteOrigin).href;
     <meta name="theme-color" content="#16161a" />
     <meta name="color-scheme" content="dark" />
     <meta name="author" content="Emanuel Cejas" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta
+      name="robots"
+      content={
+        noindex
+          ? "noindex, follow"
+          : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      }
+    />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Google Search Console verification -->
@@ -64,7 +74,9 @@ const ogImage = new URL("/og/default.png", siteOrigin).href;
     />
 
     <title>{pageTitle}</title>
-    <link rel="canonical" href={canonical} />
+    {/* No canonical on noindex pages: a 404 claiming to be the home page is a
+        contradictory signal Google may resolve in favour of the canonical. */}
+    {!noindex && <link rel="canonical" href={canonical} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -87,10 +99,21 @@ const ogImage = new URL("/og/default.png", siteOrigin).href;
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content="Emanuel Cejas — Senior Product Engineer" />
 
-    <!-- hreflang -->
-    <link rel="alternate" hreflang="es" href={esUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <!-- hreflang — language-only codes, matching the sitemap annotations.
+         Region codes (es-AR) would narrow targeting to Argentina. -->
+    {
+      !noindex && (
+        <Fragment>
+          <link rel="alternate" hreflang="es" href={esUrl} />
+          <link rel="alternate" hreflang="en" href={enUrl} />
+          <link rel="alternate" hreflang="x-default" href={esUrl} />
+        </Fragment>
+      )
+    }
+
+    <!-- Identity links — help engines resolve "Emanuel Cejas" to one entity -->
+    <link rel="me" href="https://github.com/emawritz" />
+    <link rel="me" href="https://www.linkedin.com/in/emanuel-cejas/" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
