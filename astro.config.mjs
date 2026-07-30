@@ -7,11 +7,16 @@ export default defineConfig({
   site: "https://emanuelcejas.vercel.app",
   integrations: [
     sitemap({
+      changefreq: "weekly",
+      priority: 0.8,
+      lastmod: new Date(),
       i18n: {
         defaultLocale: "es",
+        // Must match the <link rel="alternate" hreflang> codes in Layout.astro.
+        // Disagreeing annotations make Google drop the pair.
         locales: {
-          es: "es-AR",
-          en: "en-US",
+          es: "es",
+          en: "en",
         },
       },
       filter: (page) =>
