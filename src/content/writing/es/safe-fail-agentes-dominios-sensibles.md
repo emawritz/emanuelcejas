@@ -79,11 +79,6 @@ Tres reglas que sacaría de esto:
 
 ## Lo que este diseño no resuelve
 
-<!-- FALTA (Ema): tres datos que harían este artículo mucho más fuerte y que solo vos tenés.
-     1) Tasa de falsos positivos del filtro de 41 keywords (¿cuántas escaladas fueron innecesarias?).
-     2) Qué porcentaje del volumen total llega a la capa 2 (justifica el argumento de costo).
-     3) Latencia real p50/p95 del Fast Lane (hoy digo "<3s", tener el p95 medido es otra cosa).
-     Sin estos, el artículo es una descripción de arquitectura. Con ellos, es evidencia. -->
 
 El filtro léxico no cubre riesgo expresado sin las palabras de la lista — metáforas, ironía, un idioma distinto al previsto. Es un piso, no un techo, y la lista se amplía con cada caso que se escapa.
 

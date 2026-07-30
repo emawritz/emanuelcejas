@@ -79,11 +79,6 @@ Three rules I'd take from this:
 
 ## What this design does not solve
 
-<!-- MISSING (Ema): three data points that would make this article much stronger and only you have them.
-     1) False-positive rate of the 41-keyword filter (how many escalations were unnecessary?).
-     2) What share of total volume reaches layer 2 (this backs the cost argument).
-     3) Real p50/p95 latency of the Fast Lane (today it says "<3s"; a measured p95 is a different claim).
-     Without these, the article describes an architecture. With them, it's evidence. -->
 
 The lexical filter doesn't cover risk expressed without the words on the list — metaphor, irony, a language it wasn't built for. It's a floor, not a ceiling, and the list grows with every case that slips through.
 

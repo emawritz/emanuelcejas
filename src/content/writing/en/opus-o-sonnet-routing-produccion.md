@@ -67,14 +67,6 @@ Moving a task down from Opus to Sonnet isn't an act of faith. You verify it:
 3. Measure the delta in cost per unit, not cost per request.
 4. If the person using it can't tell the quality difference, the task stays on the cheap model.
 
-<!-- MISSING (Ema): the measured Sonnet vs Opus comparison on your summary task.
-     To complete the table that belongs here I need from you:
-       - p50 / p95 latency of each model on the post-session summary
-       - cost per run for each
-       - your (or the professional's) quality assessment of both outputs
-     This table is what turns the article into citable original research instead of an
-     opinion framework. Comparison articles are the format AI engines cite most —
-     it's worth the hour it takes to measure. -->
 
 ## The summary
 

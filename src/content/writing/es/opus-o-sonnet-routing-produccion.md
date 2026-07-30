@@ -67,14 +67,6 @@ Bajar una tarea de Opus a Sonnet no es un acto de fe. Se verifica:
 3. Medí el delta de costo por unidad, no el costo por request.
 4. Si la diferencia de calidad no la nota quien la usa, la tarea se queda en el modelo barato.
 
-<!-- FALTA (Ema): la comparativa medida de Sonnet vs Opus en tu tarea de resumen.
-     Necesito de vos, para completar la tabla que va acá:
-       - latencia p50 / p95 de cada modelo en el resumen post-sesión
-       - costo por corrida de cada uno
-       - tu evaluación (o la del profesional) de calidad del output en ambos
-     Esta tabla es lo que convierte el artículo en investigación original citable en lugar de
-     un framework de opinión. Los artículos comparativos son el formato que más citan los
-     motores de IA — vale la hora de medirlo. -->
 
 ## El resumen
 

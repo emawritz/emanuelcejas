@@ -58,10 +58,6 @@ Tres pasos. Ninguno necesita herramientas especiales.
 
 **3. Multiplicar por la frecuencia real de uso.** Acá se rompen la mayoría de las proyecciones. No es "tokens × precio": es tokens × precio × **cuántas veces al mes lo usa un usuario típico**. Un psicólogo con 4 pacientes semanales genera un volumen distinto a uno con 20. El $0.14 es el costo del paciente promedio, derivado del uso observado.
 
-<!-- FALTA (Ema): el desglose numérico exacto. Tenés ~1500 tokens/resumen y $0.14/paciente/mes.
-     Para cerrar la aritmética hace falta: sesiones promedio por paciente por mes, y el precio
-     por millón de tokens de input/output que usaste al calcular. Con esos dos datos la tabla
-     de abajo se completa y el artículo pasa de "creíble" a "verificable". -->
 
 ## Lo que el número te habilita a decidir
 

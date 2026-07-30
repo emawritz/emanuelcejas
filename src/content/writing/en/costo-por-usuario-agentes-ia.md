@@ -58,10 +58,6 @@ Three steps. None of them needs special tooling.
 
 **3. Multiply by real usage frequency.** This is where most projections break. It isn't "tokens × price": it's tokens × price × **how many times a typical user does this per month**. A psychologist with 4 weekly patients generates different volume than one with 20. The $0.14 is the cost of the average patient, derived from observed usage.
 
-<!-- MISSING (Ema): the exact numeric breakdown. You have ~1500 tokens/summary and $0.14/patient/month.
-     To close the arithmetic we need: average sessions per patient per month, and the input/output
-     price per million tokens you used in the calculation. With those two, the table below completes
-     and the article moves from "credible" to "verifiable". -->
 
 ## What the number lets you decide
 
