@@ -10,6 +10,8 @@ export interface Dict {
     monogram: string;
     work: string;
     workHref: string;
+    writing: string;
+    writingHref: string;
     build: string;
     buildHref: string;
     contact: string;
@@ -276,6 +278,8 @@ export const es: Dict = {
     monogram: "EC",
     work: "Proyectos",
     workHref: "/proyectos",
+    writing: "Notas",
+    writingHref: "/escribiendo",
     build: "Stack",
     buildHref: "/#build",
     contact: "Contacto",
@@ -585,7 +589,7 @@ export const es: Dict = {
       },
     ],
     cta: {
-      label: "Ver los 11 proyectos con detalle",
+      label: "Ver los 19 proyectos con detalle",
       sub: "Por qué los hice, qué decidí, qué aprendí.",
       href: "/proyectos",
     },
@@ -832,7 +836,7 @@ export const es: Dict = {
         description:
           "Software a medida para industrias específicas. Build → deploy → soporte directo al cliente.",
         accent: "#6f93b8",
-        count: "03 productos",
+        count: "05 productos",
       },
       {
         key: "ai",
@@ -840,7 +844,7 @@ export const es: Dict = {
         description:
           "Agentes autónomos que ejecutan trabajo. Orchestration, RAG, multi-agent.",
         accent: "#5ac8fa",
-        count: "04 sistemas",
+        count: "07 sistemas",
       },
       {
         key: "quant",
@@ -848,7 +852,7 @@ export const es: Dict = {
         description:
           "Sistemas quant en mercados de predicción. Multi-strategy, defensive safeguards.",
         accent: "#ffd60a",
-        count: "02 sistemas",
+        count: "03 sistemas",
       },
       {
         key: "rnd",
@@ -856,10 +860,307 @@ export const es: Dict = {
         description:
           "Experimentos, design tools, visión computacional. Lo que pruebo cuando no tengo cliente.",
         accent: "#bf95f9",
-        count: "02 experimentos",
+        count: "04 experimentos",
       },
     ],
     items: [
+      {
+        slug: "autopay",
+        category: "saas",
+        size: "big",
+        year: "2026",
+        statuses: ["WIP"],
+        name: "autopay",
+        tagline:
+          "Conciliación automática de cobros por transferencia bancaria. Menos de 1% de costo contra 4–7% que cobran las pasarelas. Multi-tenant, con dashboard y API.",
+        highlight: "<1% vs 4–7% de pasarelas · 0 comprobantes revisados a mano",
+        stack: [
+          "Postgres 18 + Drizzle",
+          "BullMQ + Redis",
+          "Claude SDK",
+          "Baileys",
+          "Docker",
+          "argon2 + secretbox",
+        ],
+        why:
+          "Para no perder la comisión de las pasarelas, miles de negocios argentinos cobran por transferencia. Pero cada venta se vuelve un trámite: pasar el CBU, recibir la foto del comprobante por WhatsApp, verificar a mano si el monto está bien, si es de quien dice ser, si no es trucho, si no lo usó antes. Y lo peor: nadie chequea si la plata realmente entró. 50 ventas son 50 verificaciones manuales todos los días.",
+        decisions: [
+          {
+            heading: "Monto único como identificador",
+            body:
+              "En lugar de leer el comprobante, cada cobro recibe un monto único con centavos irrepetibles. La conciliación deja de depender de una imagen que se puede photoshopear y pasa a depender del movimiento bancario real. El comprobante se vuelve innecesario.",
+          },
+          {
+            heading: "Multi-tenant con RLS desde el día uno",
+            body:
+              "Auth, sesiones, API keys y aislamiento por tenant en Postgres con row-level security. Meter multi-tenancy después es una migración de datos con downtime; hacerlo primero cuesta una semana.",
+          },
+          {
+            heading: "Cola con BullMQ para todo lo que toca plata",
+            body:
+              "Ninguna verificación corre en el request. Todo entra a una cola con reintentos. Si el banco o WhatsApp se caen, el cobro no se pierde: queda pendiente y se resuelve cuando vuelven.",
+          },
+          {
+            heading: "Secretos cifrados con secretbox, no en texto plano",
+            body:
+              "Las credenciales de cada tenant van cifradas en la base. Un dump de la DB no es un incidente de seguridad total. Tests unitarios sobre el módulo de cripto, porque es el que no puede fallar en silencio.",
+          },
+        ],
+        lessons: [
+          "Escribí el documento de validación comercial antes de terminar el producto. El objetivo de esta etapa no es vender ni construir más: es aprender si el problema duele lo suficiente como para pagar.",
+          "La desconfianza con las pasarelas es un problema de negocio, no técnico. La solución técnica solo importa si resuelve la desconfianza también.",
+        ],
+      },
+      {
+        slug: "whatsapp-mcp",
+        category: "ai",
+        size: "med",
+        year: "2026",
+        statuses: ["SHIPPED", "LAB"],
+        name: "whatsapp-mcp",
+        tagline:
+          "Servidor MCP que conecta WhatsApp a Claude Code. Leer mensajes, transcribir audios, analizar imágenes — desde la terminal, con el contexto del codebase adentro.",
+        highlight: "MCP server · Baileys + SQLite · contexto de código + cliente juntos",
+        stack: [
+          "MCP SDK",
+          "Baileys",
+          "better-sqlite3",
+          "TypeScript",
+          "Express",
+        ],
+        links: [{ label: "GitHub", href: "https://github.com/emawritz/whatsapp-mcp" }],
+        why:
+          "El desbloqueo real no es leer mensajes. Es que Claude Code ya conoce tu proyecto — la arquitectura, las decisiones, la deuda — y ahora también sabe qué te acaba de escribir el cliente. Podés pedirle que diagnostique el bug que el cliente describió en WhatsApp sin traducir nada entre las dos ventanas.",
+        decisions: [
+          {
+            heading: "MCP en lugar de un bot más",
+            body:
+              "Un bot de WhatsApp vive aparte del trabajo. Un servidor MCP vive adentro del agente que ya tiene el contexto del código. Es la diferencia entre otra bandeja de entrada y una herramienta.",
+          },
+          {
+            heading: "Baileys, no la Cloud API oficial",
+            body:
+              "La sesión personal ve todos los chats reales, no solo los de un número de negocio verificado. Para soporte a clientes propios es lo que hace falta. El costo es que hay que manejar la sesión con cuidado.",
+          },
+          {
+            heading: "SQLite local, nada en la nube",
+            body:
+              "Los mensajes quedan en la máquina. Es la única opción defendible cuando la herramienta lee conversaciones privadas de clientes.",
+          },
+        ],
+        lessons: [
+          "Los servidores MCP son el formato correcto para conectar sistemas al agente que ya tiene tu contexto, en lugar de construir una integración más que vive aislada.",
+        ],
+      },
+      {
+        slug: "jobs-pipeline",
+        category: "ai",
+        size: "big",
+        year: "2026",
+        statuses: ["SHIPPED", "LAB"],
+        name: "jobs-pipeline",
+        tagline:
+          "Agente local que corre una búsqueda de trabajo senior end-to-end: scrapea 16 fuentes, puntúa con Claude, redacta cover letters, completa formularios de ATS y trackea respuestas y bounces.",
+        highlight: "16 fuentes · Sonnet + Haiku · MIT · corre local",
+        stack: [
+          "TypeScript",
+          "Node 22",
+          "Playwright",
+          "Claude Sonnet + Haiku",
+          "cheerio",
+          "Google APIs",
+        ],
+        links: [{ label: "GitHub", href: "https://github.com/emawritz/jobs-pipeline" }],
+        why:
+          "Una aplicación senior remota, hecha bien, cuesta unos 22 minutos: leer el job description, escribir la cover letter, completar el formulario del ATS, registrarlo. Cincuenta aplicaciones por semana son 18 horas antes de escribir una línea de código real. Si buscaste trabajo más de dos semanas ya sabés cómo termina: cover letters copiadas, follow-ups olvidados, dos tercios de los envíos a inboxes que rebotaron, y aplicar dos veces al mismo puesto sin darte cuenta.",
+        decisions: [
+          {
+            heading: "Corre local, no como servicio",
+            body:
+              "Los datos son el historial completo de tu búsqueda de trabajo. Nada de eso sale de la máquina. Además evita el problema de los rate limits compartidos y de que un servicio de terceros vea a qué empresas estás aplicando.",
+          },
+          {
+            heading: "Haiku para clasificar, Sonnet para escribir",
+            body:
+              "Puntuar cientos de avisos es tarea de volumen: va al modelo barato. Redactar una cover letter que alguien va a leer es tarea de calidad: va al mejor. Mismo patrón de routing que uso en producción.",
+          },
+          {
+            heading: "Playwright para los ATS, no APIs",
+            body:
+              "Los ATS no tienen API pública. Automatizar el formulario real es más frágil pero es lo único que existe. La alternativa era no automatizar el paso que más tiempo come.",
+          },
+          {
+            heading: "Trackear bounces, no solo envíos",
+            body:
+              "Un envío a un inbox muerto se ve idéntico a un envío exitoso en cualquier planilla. Medir bounces fue lo que reveló que dos tercios del esfuerzo no llegaba a ninguna parte.",
+          },
+        ],
+        lessons: [
+          "El agente hace el 80% aburrido para que las horas vayan al 20% que decide: preparar la call, afinar el pitch, escribir el código que cierra el contrato.",
+          "Automatizar un proceso propio antes de venderlo a alguien es la forma más rápida de descubrir dónde estaba el trabajo real.",
+        ],
+      },
+      {
+        slug: "siena-abastecimiento",
+        category: "saas",
+        size: "small",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "Siena · Abastecimiento",
+        tagline:
+          "Reportes de centros de acopio en Venezuela que se publican automáticamente a un canal de WhatsApp de vía única. PWA con login para los responsables, bot para la distribución.",
+        highlight: "PWA + canal WhatsApp de vía única · Fastify + SQLite",
+        stack: ["Fastify", "SQLite", "Baileys", "PWA", "pino"],
+        why:
+          "Los responsables de cada centro de acopio necesitaban reportar y los suscriptores necesitaban enterarse, pero nadie iba a instalar una app. WhatsApp ya estaba en todos los teléfonos: el canal de vía única es el medio, no el producto.",
+        decisions: [
+          {
+            heading: "Canal de vía única, no grupo",
+            body:
+              "Un grupo con cientos de personas se vuelve ruido en un día. El canal deja que solo el sistema publique. Los suscriptores reciben, no discuten.",
+          },
+          {
+            heading: "SQLite en lugar de Postgres",
+            body:
+              "Un archivo, cero administración, backup con un cp. Para el volumen de este sistema, poner Postgres es infraestructura que alguien va a tener que mantener sin razón.",
+          },
+          {
+            heading: "PWA en lugar de app nativa",
+            body:
+              "Los responsables entran desde el navegador del teléfono con un login. Sin store, sin instalación, sin proceso de aprobación entre un fix y el usuario.",
+          },
+        ],
+        lessons: [
+          "En contextos de conectividad y hardware limitados, el canal que ya usa la gente vence a la interfaz mejor diseñada.",
+        ],
+      },
+      {
+        slug: "auditoria-ia-retail",
+        category: "ai",
+        size: "med",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "Auditoría IA — grupo retail",
+        tagline:
+          "Paquete de auditoría IA para un grupo retail argentino: tres marcas, 60 puntos de venta. Reducir tiempo operativo, escalar e-commerce y desplegar agentes con supervisión humana.",
+        highlight: "60 locales · 10 documentos · portfolio de agentes + governance HITL",
+        stack: [
+          "Typst",
+          "Mapeo de procesos",
+          "Portfolio de agentes",
+          "HITL governance",
+          "Modelo de ROI",
+        ],
+        why:
+          "Un grupo con tres marcas y sesenta locales no necesita que alguien le instale un chatbot. Necesita saber qué procesos consumen tiempo, cuáles se pueden delegar a un agente, cuáles no se pueden delegar nunca, y cómo se supervisa lo que sí. Ese diagnóstico es el trabajo previo a escribir una línea de código.",
+        decisions: [
+          {
+            heading: "Mapa de procesos antes que portfolio de agentes",
+            body:
+              "Primero se mapea dónde se va el tiempo operativo real. El portfolio de agentes sale de ese mapa, no de una lista de casos de uso genéricos de IA.",
+          },
+          {
+            heading: "Governance de human-in-the-loop como capítulo propio",
+            body:
+              "Cada agente propuesto viene con su nivel de supervisión definido y quién aprueba qué. Sin eso, el despliegue se frena en la primera decisión incómoda o pasa por arriba de ella.",
+          },
+          {
+            heading: "Modelo de ROI, riesgos y compliance en el mismo paquete",
+            body:
+              "El entregable incluye ROI, roadmap por fases, riesgos y compliance. Una auditoría que solo dice qué se puede automatizar no es accionable para quien firma.",
+          },
+        ],
+        lessons: [
+          "El diagnóstico es un entregable en sí mismo. Cobrar por entender el problema antes de construir hace que la construcción arranque en el lugar correcto.",
+        ],
+      },
+      {
+        slug: "btc-signals",
+        category: "quant",
+        size: "small",
+        year: "2026",
+        statuses: ["LAB"],
+        name: "btc-signals",
+        tagline:
+          "Investigación de señales sobre BTC: funding rate, perpetuos y spot en velas de 1 hora. Backtest, barrido de parámetros y reporte de equity.",
+        highlight: "funding + perp + spot 1h · backtest y sweep en Python",
+        stack: ["Python", "pandas", "Parquet", "backtesting propio"],
+        why:
+          "Antes de poner un bot a operar quería saber si la señal existía. El funding rate de los perpetuos contra el precio spot es la relación más citada y la menos verificada con datos propios. Backtest primero, bot después — o nunca.",
+        decisions: [
+          {
+            heading: "Parquet local en lugar de consultar la API cada vez",
+            body:
+              "Los datos históricos de funding, perp y spot quedan en Parquet. Un barrido de parámetros que pega a la API es lento, rate-limiteado y no reproducible.",
+          },
+          {
+            heading: "Sweep de parámetros, no un solo backtest",
+            body:
+              "Un backtest con los parámetros que te gustaron es una anécdota. El barrido muestra si el resultado sobrevive a variaciones o si estabas mirando overfitting.",
+          },
+        ],
+        lessons: [
+          "La mayoría de las señales que se comentan como obvias no sobreviven a un barrido de parámetros con datos propios. Medir es más barato que operar.",
+        ],
+      },
+      {
+        slug: "reelforge",
+        category: "rnd",
+        size: "small",
+        year: "2026",
+        statuses: ["WIP", "LAB"],
+        name: "ReelForge",
+        tagline:
+          "Aprende el patrón de diseño de un short de referencia y genera nuevos que replican su estilo. Stack de media local y gratuito, Claude Code como cerebro, render con HyperFrames.",
+        highlight: "stack de media 100% local · Claude Code + HyperFrames",
+        stack: ["Python", "Node", "HyperFrames", "ffmpeg", "Claude Code"],
+        why:
+          "El formato short tiene un patrón de diseño repetible — ritmo de cortes, tipografía, timing de los textos — y replicarlo a mano es trabajo mecánico. Quería ver si un agente podía extraer ese patrón de un video de referencia y aplicarlo a contenido nuevo.",
+        decisions: [
+          {
+            heading: "Stack de media local y gratuito",
+            body:
+              "Todo el procesamiento corre en la máquina. Las APIs de video generativo cobran por segundo y no dejan iterar: acá el costo marginal de probar otra variante es cero.",
+          },
+          {
+            heading: "HyperFrames para el render, no edición manual",
+            body:
+              "El render es código, así que el patrón aprendido se aplica como parámetros en lugar de rehacer el montaje. Un cambio de estilo es un diff, no una sesión de edición.",
+          },
+        ],
+        lessons: [
+          "Separar «aprender el patrón» de «renderizar» hace que cada parte se pueda probar sola. Un pipeline que hace las dos cosas juntas no se puede debuggear.",
+        ],
+      },
+      {
+        slug: "mini-state-machine",
+        category: "rnd",
+        size: "small",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "mini-state-machine",
+        tagline:
+          "Máquina de estados finita, pura y minimalista para TypeScript. Estados y transiciones en un objeto plano, sin dependencias de runtime. Incluye CLI para correr definiciones desde JSON.",
+        highlight: "0 dependencias de runtime · send / getState / can / onTransition",
+        stack: ["TypeScript", "vitest", "tsx", "CLI"],
+        why:
+          "Necesitaba una máquina de estados para orquestar un flujo y las opciones eran librerías con más API de la que iba a usar. Cuatro métodos y un hook cubren el caso completo; el resto era peso que alguien iba a tener que entender a las 3 AM.",
+        decisions: [
+          {
+            heading: "Cero dependencias de runtime",
+            body:
+              "Una máquina de estados es lógica pura. Cualquier dependencia acá es superficie de ataque y de mantenimiento por nada.",
+          },
+          {
+            heading: "Definición como objeto plano, no builder",
+            body:
+              "Estados y transiciones en un objeto serializable. Eso es lo que permite el CLI: correr una definición desde JSON sin compilar nada.",
+          },
+        ],
+        lessons: [
+          "Cuando la librería que existe es diez veces más grande que tu caso de uso, escribir las cincuenta líneas propias suele ser la decisión perezosa correcta.",
+        ],
+      },
       {
         slug: "sesion",
         category: "saas",
@@ -1382,6 +1683,8 @@ export const en: Dict = {
     monogram: "EC",
     work: "Projects",
     workHref: "/en/projects",
+    writing: "Notes",
+    writingHref: "/en/writing",
     build: "Stack",
     buildHref: "/en/#build",
     contact: "Contact",
@@ -1691,7 +1994,7 @@ export const en: Dict = {
       },
     ],
     cta: {
-      label: "Read all 11 projects in depth",
+      label: "Read all 19 projects in depth",
       sub: "Why I built them, what I decided, what I learned.",
       href: "/en/projects",
     },
@@ -1938,7 +2241,7 @@ export const en: Dict = {
         description:
           "Custom software for specific industries. Build → deploy → direct customer support.",
         accent: "#6f93b8",
-        count: "03 products",
+        count: "05 products",
       },
       {
         key: "ai",
@@ -1946,7 +2249,7 @@ export const en: Dict = {
         description:
           "Autonomous agents that get work done. Orchestration, RAG, multi-agent.",
         accent: "#5ac8fa",
-        count: "04 systems",
+        count: "07 systems",
       },
       {
         key: "quant",
@@ -1954,7 +2257,7 @@ export const en: Dict = {
         description:
           "Quant systems on prediction markets. Multi-strategy, defensive safeguards.",
         accent: "#ffd60a",
-        count: "02 systems",
+        count: "03 systems",
       },
       {
         key: "rnd",
@@ -1962,10 +2265,307 @@ export const en: Dict = {
         description:
           "Experiments, design tools, computer vision. What I prototype when there's no client.",
         accent: "#bf95f9",
-        count: "02 experiments",
+        count: "04 experiments",
       },
     ],
     items: [
+      {
+        slug: "autopay",
+        category: "saas",
+        size: "big",
+        year: "2026",
+        statuses: ["WIP"],
+        name: "autopay",
+        tagline:
+          "Automatic reconciliation of bank-transfer payments. Under 1% cost versus the 4–7% payment gateways charge. Multi-tenant, with a dashboard and an API.",
+        highlight: "<1% vs 4–7% gateway fees · 0 receipts checked by hand",
+        stack: [
+          "Postgres 18 + Drizzle",
+          "BullMQ + Redis",
+          "Claude SDK",
+          "Baileys",
+          "Docker",
+          "argon2 + secretbox",
+        ],
+        why:
+          "To avoid gateway fees, thousands of Argentine businesses take payment by bank transfer. But every sale turns into paperwork: send the account number, get a photo of the receipt over WhatsApp, check by hand whether the amount is right, whether it's from who they claim, whether it's forged, whether it was used before. And worst of all: nobody verifies the money actually landed. 50 sales means 50 manual checks, every day.",
+        decisions: [
+          {
+            heading: "A unique amount as the identifier",
+            body:
+              "Instead of reading the receipt, every charge gets a unique amount with non-repeating cents. Reconciliation stops depending on an image that can be photoshopped and starts depending on the real bank movement. The receipt becomes unnecessary.",
+          },
+          {
+            heading: "Multi-tenant with RLS from day one",
+            body:
+              "Auth, sessions, API keys and per-tenant isolation in Postgres with row-level security. Retrofitting multi-tenancy is a data migration with downtime; doing it first costs a week.",
+          },
+          {
+            heading: "A queue for everything that touches money",
+            body:
+              "No verification runs inside the request. Everything goes through a queue with retries. If the bank or WhatsApp go down the charge isn't lost: it stays pending and resolves when they come back.",
+          },
+          {
+            heading: "Secrets encrypted with secretbox, never plaintext",
+            body:
+              "Each tenant's credentials are encrypted at rest. A database dump is not a total security incident. Unit tests cover the crypto module, because it's the one that must not fail silently.",
+          },
+        ],
+        lessons: [
+          "I wrote the commercial validation doc before finishing the product. The goal at this stage isn't to sell or build more: it's to learn whether the problem hurts enough to pay for.",
+          "Distrust of payment gateways is a business problem, not a technical one. The technical solution only matters if it addresses the distrust too.",
+        ],
+      },
+      {
+        slug: "whatsapp-mcp",
+        category: "ai",
+        size: "med",
+        year: "2026",
+        statuses: ["SHIPPED", "LAB"],
+        name: "whatsapp-mcp",
+        tagline:
+          "MCP server that connects WhatsApp to Claude Code. Read messages, transcribe audio, analyze images — from the terminal, with your codebase context already loaded.",
+        highlight: "MCP server · Baileys + SQLite · code context and client in one place",
+        stack: [
+          "MCP SDK",
+          "Baileys",
+          "better-sqlite3",
+          "TypeScript",
+          "Express",
+        ],
+        links: [{ label: "GitHub", href: "https://github.com/emawritz/whatsapp-mcp" }],
+        why:
+          "The real unlock isn't reading messages. It's that Claude Code already knows your project — the architecture, the decisions, the debt — and now it also knows what your client just said. You can ask it to diagnose the bug the client described on WhatsApp without translating anything between two windows.",
+        decisions: [
+          {
+            heading: "MCP instead of one more bot",
+            body:
+              "A WhatsApp bot lives beside the work. An MCP server lives inside the agent that already holds the code context. That's the difference between another inbox and a tool.",
+          },
+          {
+            heading: "Baileys, not the official Cloud API",
+            body:
+              "A personal session sees all the real chats, not only those of a verified business number. For supporting your own clients that's what's needed. The cost is handling the session carefully.",
+          },
+          {
+            heading: "Local SQLite, nothing in the cloud",
+            body:
+              "Messages stay on the machine. It's the only defensible option for a tool that reads private client conversations.",
+          },
+        ],
+        lessons: [
+          "MCP servers are the right shape for connecting systems to the agent that already has your context, instead of building one more integration that lives isolated.",
+        ],
+      },
+      {
+        slug: "jobs-pipeline",
+        category: "ai",
+        size: "big",
+        year: "2026",
+        statuses: ["SHIPPED", "LAB"],
+        name: "jobs-pipeline",
+        tagline:
+          "Local agent that runs a senior job hunt end-to-end: scrapes 16 sources, scores with Claude, drafts cover letters, fills ATS forms and tracks replies and bounces.",
+        highlight: "16 sources · Sonnet + Haiku · MIT · runs locally",
+        stack: [
+          "TypeScript",
+          "Node 22",
+          "Playwright",
+          "Claude Sonnet + Haiku",
+          "cheerio",
+          "Google APIs",
+        ],
+        links: [{ label: "GitHub", href: "https://github.com/emawritz/jobs-pipeline" }],
+        why:
+          "A senior remote application, done right, costs about 22 minutes: read the job description, write the cover letter, fill the ATS form, log it. Fifty applications a week is 18 hours gone before you write a single line of real code. If you've been hunting for more than two weeks you already know how it ends: copy-pasted cover letters, forgotten follow-ups, two thirds of your sends going to bounced inboxes, and applying twice to the same role without noticing.",
+        decisions: [
+          {
+            heading: "Runs locally, not as a service",
+            body:
+              "The data is the complete history of your job hunt. None of it leaves the machine. It also avoids shared rate limits and a third-party service knowing which companies you're applying to.",
+          },
+          {
+            heading: "Haiku to classify, Sonnet to write",
+            body:
+              "Scoring hundreds of listings is a volume task: it goes to the cheap model. Drafting a cover letter a human will read is a quality task: it goes to the best one. Same routing pattern I use in production.",
+          },
+          {
+            heading: "Playwright for ATS forms, not APIs",
+            body:
+              "ATS platforms have no public API. Automating the real form is more fragile but it's the only thing that exists. The alternative was not automating the step that eats the most time.",
+          },
+          {
+            heading: "Track bounces, not just sends",
+            body:
+              "A send to a dead inbox looks identical to a successful one in any spreadsheet. Measuring bounces is what revealed that two thirds of the effort was going nowhere.",
+          },
+        ],
+        lessons: [
+          "The agent does the boring 80% so the hours go to the 20% that decides: prepping the call, refining the pitch, writing the code that closes the contract.",
+          "Automating your own process before selling it to anyone is the fastest way to find out where the real work was.",
+        ],
+      },
+      {
+        slug: "siena-abastecimiento",
+        category: "saas",
+        size: "small",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "Siena · Supply Network",
+        tagline:
+          "Reports from supply centers in Venezuela published automatically to a one-way WhatsApp channel. A PWA with login for the people in charge, a bot for distribution.",
+        highlight: "PWA + one-way WhatsApp channel · Fastify + SQLite",
+        stack: ["Fastify", "SQLite", "Baileys", "PWA", "pino"],
+        why:
+          "The people running each supply center needed to report, and subscribers needed to find out, but nobody was going to install an app. WhatsApp was already on every phone: the one-way channel is the medium, not the product.",
+        decisions: [
+          {
+            heading: "A one-way channel, not a group",
+            body:
+              "A group with hundreds of people becomes noise in a day. The channel lets only the system publish. Subscribers receive; they don't argue.",
+          },
+          {
+            heading: "SQLite instead of Postgres",
+            body:
+              "One file, zero administration, backup with a cp. At this system's volume, adding Postgres is infrastructure someone will have to maintain for no reason.",
+          },
+          {
+            heading: "PWA instead of a native app",
+            body:
+              "The people in charge log in from their phone browser. No store, no install, no approval process between a fix and the user.",
+          },
+        ],
+        lessons: [
+          "In contexts with limited connectivity and hardware, the channel people already use beats the better-designed interface.",
+        ],
+      },
+      {
+        slug: "auditoria-ia-retail",
+        category: "ai",
+        size: "med",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "AI Audit — retail group",
+        tagline:
+          "AI audit package for an Argentine retail group: three brands, 60 retail locations. Cut operational time, scale e-commerce and deploy agents under human supervision.",
+        highlight: "60 stores · 10 documents · agent portfolio + HITL governance",
+        stack: [
+          "Typst",
+          "Process mapping",
+          "Agent portfolio",
+          "HITL governance",
+          "ROI model",
+        ],
+        why:
+          "A group with three brands and sixty stores doesn't need someone to install a chatbot. It needs to know which processes consume time, which ones can be delegated to an agent, which ones can never be delegated, and how the delegated ones get supervised. That diagnosis is the work that precedes writing a line of code.",
+        decisions: [
+          {
+            heading: "Process map before agent portfolio",
+            body:
+              "First you map where the real operational time goes. The agent portfolio comes out of that map, not out of a generic list of AI use cases.",
+          },
+          {
+            heading: "Human-in-the-loop governance as its own chapter",
+            body:
+              "Every proposed agent ships with its supervision level defined and who approves what. Without that, the rollout stalls at the first uncomfortable decision — or steamrolls it.",
+          },
+          {
+            heading: "ROI, risk and compliance in the same package",
+            body:
+              "The deliverable includes ROI, a phased roadmap, risks and compliance. An audit that only says what can be automated isn't actionable for whoever signs.",
+          },
+        ],
+        lessons: [
+          "The diagnosis is a deliverable in itself. Charging for understanding the problem before building makes the building start in the right place.",
+        ],
+      },
+      {
+        slug: "btc-signals",
+        category: "quant",
+        size: "small",
+        year: "2026",
+        statuses: ["LAB"],
+        name: "btc-signals",
+        tagline:
+          "Signal research on BTC: funding rate, perpetuals and spot on 1-hour candles. Backtest, parameter sweep and equity report.",
+        highlight: "funding + perp + spot 1h · backtest and sweep in Python",
+        stack: ["Python", "pandas", "Parquet", "custom backtester"],
+        why:
+          "Before putting a bot to trade I wanted to know whether the signal existed. Perpetual funding rate against spot price is the most-cited relationship and the least verified with your own data. Backtest first, bot later — or never.",
+        decisions: [
+          {
+            heading: "Local Parquet instead of hitting the API every time",
+            body:
+              "Historical funding, perp and spot data lives in Parquet. A parameter sweep that hits the API is slow, rate-limited and not reproducible.",
+          },
+          {
+            heading: "Parameter sweep, not a single backtest",
+            body:
+              "A backtest with the parameters you liked is an anecdote. The sweep shows whether the result survives variation or whether you were looking at overfitting.",
+          },
+        ],
+        lessons: [
+          "Most signals discussed as obvious don't survive a parameter sweep on your own data. Measuring is cheaper than trading.",
+        ],
+      },
+      {
+        slug: "reelforge",
+        category: "rnd",
+        size: "small",
+        year: "2026",
+        statuses: ["WIP", "LAB"],
+        name: "ReelForge",
+        tagline:
+          "Learns the design pattern of a reference short-form video and generates new ones that replicate its style. Free local media stack, Claude Code as the brain, HyperFrames render.",
+        highlight: "100% local media stack · Claude Code + HyperFrames",
+        stack: ["Python", "Node", "HyperFrames", "ffmpeg", "Claude Code"],
+        why:
+          "Short-form video has a repeatable design pattern — cut rhythm, typography, text timing — and replicating it by hand is mechanical work. I wanted to see whether an agent could extract that pattern from a reference video and apply it to new content.",
+        decisions: [
+          {
+            heading: "Free, local media stack",
+            body:
+              "All processing runs on the machine. Generative video APIs charge per second and don't let you iterate: here the marginal cost of trying another variant is zero.",
+          },
+          {
+            heading: "HyperFrames for rendering, not manual editing",
+            body:
+              "The render is code, so the learned pattern applies as parameters instead of redoing the edit. A style change is a diff, not an editing session.",
+          },
+        ],
+        lessons: [
+          "Separating «learn the pattern» from «render it» makes each part testable on its own. A pipeline doing both at once can't be debugged.",
+        ],
+      },
+      {
+        slug: "mini-state-machine",
+        category: "rnd",
+        size: "small",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "mini-state-machine",
+        tagline:
+          "Pure, minimal finite state machine for TypeScript. States and transitions in a plain object, zero runtime dependencies. Includes a CLI to run definitions from JSON.",
+        highlight: "0 runtime dependencies · send / getState / can / onTransition",
+        stack: ["TypeScript", "vitest", "tsx", "CLI"],
+        why:
+          "I needed a state machine to orchestrate a flow and the options were libraries with far more API than I was going to use. Four methods and one hook cover the whole case; the rest was weight somebody would have to understand at 3 AM.",
+        decisions: [
+          {
+            heading: "Zero runtime dependencies",
+            body:
+              "A state machine is pure logic. Any dependency here is attack and maintenance surface for nothing.",
+          },
+          {
+            heading: "Definition as a plain object, not a builder",
+            body:
+              "States and transitions in a serializable object. That's what makes the CLI possible: run a definition from JSON without compiling anything.",
+          },
+        ],
+        lessons: [
+          "When the library that exists is ten times bigger than your use case, writing your own fifty lines is usually the correct lazy decision.",
+        ],
+      },
       {
         slug: "sesion",
         category: "saas",
