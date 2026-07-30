@@ -159,13 +159,18 @@ real users — not benchmarked, not estimated.
   production: picking the billing denominator, instrumenting every call with its product
   action, ~1500 tokens per summary, and the cheap-by-default/expensive-when-needed
   routing pattern that keeps the number at $0.14.
-- **Safe-Fail: safety architecture for agents in high-stakes domains** — a deterministic
-  41-keyword filter running before the model, an isolated second Opus pass for risk
-  assessment, and a Fast Lane path answering in under 3 seconds. Core principle: the
-  layer that guarantees cannot be the model.
-- **Opus or Sonnet? Routing per task, not per product** — four questions (human in the
+- **Safe-Fail: safety architecture for agents in high-stakes domains** —
+  https://emanuelcejas.vercel.app/en/writing/safe-fail-agentes-dominios-sensibles/
+  (ES: /escribiendo/safe-fail-agentes-dominios-sensibles/). A deterministic 41-keyword
+  filter running before the model, an isolated second Opus pass for risk assessment, and
+  a Fast Lane path answering in under 3 seconds. Core principle: the layer that
+  guarantees cannot be the model — a system prompt is a preference, not a guarantee.
+- **Opus or Sonnet? Routing per task, not per product** —
+  https://emanuelcejas.vercel.app/en/writing/opus-o-sonnet-routing-produccion/
+  (ES: /escribiendo/opus-o-sonnet-routing-produccion/). Four questions (human in the
   loop, cost of an error, volume, latency budget) plus the real routing table of a
-  production clinical agent.
+  production clinical agent: the only high-volume task is the only one on the cheap
+  model, and that is a consequence of the volume question, not a coincidence.
 
 ## Pages
 

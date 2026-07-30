@@ -12,7 +12,7 @@ tags:
   - healthcare
   - architecture
 proof: "41 keywords + segundo pase de Opus · Fast Lane < 3 s en crisis"
-draft: true
+draft: false
 ---
 
 Un agente que atiende a alguien en crisis no puede fallar hacia adelante. Si el modelo no está seguro, la respuesta correcta no es una respuesta creativa: es escalar.
@@ -91,4 +91,4 @@ Tampoco reemplaza al profesional. Todo el diseño asume que el destino de una es
 
 ---
 
-*Sesión está en producción en [app.sesion.com.ar](https://app.sesion.com.ar). El costo por unidad del mismo sistema — $0.14 por paciente al mes — está en [este otro artículo](/escribiendo/costo-por-usuario-agentes-ia).*
+*Sesión está en producción en [app.sesion.com.ar](https://app.sesion.com.ar). El costo por unidad del mismo sistema — $0.14 por paciente al mes — está en [este otro artículo](/escribiendo/costo-por-usuario-agentes-ia/).*

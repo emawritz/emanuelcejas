@@ -12,7 +12,7 @@ tags:
   - model routing
   - LLM cost
 proof: "Routing real de un agente en producción con costo medido de $0.14/paciente/mes"
-draft: true
+draft: false
 ---
 
 "¿Qué modelo uso?" es la pregunta mal formulada. La pregunta correcta es "¿qué modelo uso **para esta tarea**".
@@ -84,4 +84,4 @@ Un sistema donde todas las tareas usan el mismo modelo es un sistema donde nadie
 
 ---
 
-*Sesión está en producción en [app.sesion.com.ar](https://app.sesion.com.ar). Cómo medí el costo por unidad está en [este artículo](/escribiendo/costo-por-usuario-agentes-ia); la capa de seguridad, en [este otro](/escribiendo/safe-fail-agentes-dominios-sensibles).*
+*Sesión está en producción en [app.sesion.com.ar](https://app.sesion.com.ar). Cómo medí el costo por unidad está en [este artículo](/escribiendo/costo-por-usuario-agentes-ia/); la capa de seguridad, en [este otro](/escribiendo/safe-fail-agentes-dominios-sensibles/).*

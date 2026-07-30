@@ -12,7 +12,7 @@ tags:
   - healthcare
   - architecture
 proof: "41 keywords + second Opus pass · Fast Lane < 3 s in crisis"
-draft: true
+draft: false
 ---
 
 An agent talking to someone in crisis cannot fail forward. If the model isn't sure, the correct response isn't a creative one — it's escalation.
@@ -91,4 +91,4 @@ It also doesn't replace the professional. The entire design assumes the destinat
 
 ---
 
-*Sesión runs in production at [app.sesion.com.ar](https://app.sesion.com.ar). The unit economics of the same system — $0.14 per patient per month — are covered in [this article](/en/writing/costo-por-usuario-agentes-ia).*
+*Sesión runs in production at [app.sesion.com.ar](https://app.sesion.com.ar). The unit economics of the same system — $0.14 per patient per month — are covered in [this article](/en/writing/costo-por-usuario-agentes-ia/).*

@@ -12,7 +12,7 @@ tags:
   - model routing
   - LLM cost
 proof: "Real routing of a production agent with a measured cost of $0.14/patient/month"
-draft: true
+draft: false
 ---
 
 "Which model should I use?" is the wrong question. The right one is "which model for **this task**".
@@ -84,4 +84,4 @@ A system where every task uses the same model is a system where nobody asked the
 
 ---
 
-*Sesión runs in production at [app.sesion.com.ar](https://app.sesion.com.ar). How I measured unit cost is in [this article](/en/writing/costo-por-usuario-agentes-ia); the safety layer is in [this one](/en/writing/safe-fail-agentes-dominios-sensibles).*
+*Sesión runs in production at [app.sesion.com.ar](https://app.sesion.com.ar). How I measured unit cost is in [this article](/en/writing/costo-por-usuario-agentes-ia/); the safety layer is in [this one](/en/writing/safe-fail-agentes-dominios-sensibles/).*
