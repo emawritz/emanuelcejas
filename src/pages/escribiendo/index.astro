@@ -1,0 +1,109 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import MenuBar from "../../components/MenuBar.astro";
+import JsonLd from "../../components/JsonLd.astro";
+import { getDict, type Locale } from "../../i18n/dictionary";
+import { writingIndexGraph } from "../../lib/schema";
+
+const locale: Locale = "es";
+const dict = getDict(locale);
+
+const posts = (
+  await getCollection("writing", (p) => p.id.startsWith("es/") && !p.data.draft)
+)
+  .map((p) => ({ ...p, slug: p.id.replace(/^es\//, "") }))
+  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+---
+
+<Layout
+  locale={locale}
+  dict={dict}
+  title="Notas técnicas · agentes IA en producción — Emanuel Cejas"
+  description="Notas técnicas con datos medidos en producción: costo por unidad de agentes IA, arquitectura de seguridad con Claude, routing entre modelos."
+  pathEs="/escribiendo"
+  pathEn="/en/writing"
+  keywords="costo LLM producción, agentes IA, Claude Opus Sonnet, arquitectura agentes, unit economics IA"
+>
+  <Fragment slot="head">
+    <JsonLd
+      schema={writingIndexGraph(
+        locale,
+        posts.map((p) => ({
+          title: p.data.title,
+          description: p.data.description,
+          published: p.data.published,
+          slug: p.slug,
+        }))
+      )}
+    />
+  </Fragment>
+  <MenuBar locale={locale} dict={dict} />
+
+  <main class="pt-16">
+    <section
+      class="container-wide pb-[var(--space-section)] pt-[var(--space-section)]"
+      aria-labelledby="writing-title"
+    >
+      <header class="flex flex-col gap-6">
+        <span class="rule-hairline w-24" aria-hidden="true"></span>
+        <p class="section-eyebrow">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>Notas técnicas</span>
+        </p>
+        <h1
+          id="writing-title"
+          class="font-semibold leading-[0.98] tracking-[-0.04em] text-[var(--color-text)]"
+          style="font-size: clamp(2.5rem, 6vw, 4.5rem);"
+        >
+          Lo que medí, no lo que opino.
+        </h1>
+        <p class="max-w-[60ch] text-[17px] leading-[1.7] text-[var(--color-text-2)]">
+          Notas sobre sistemas con LLM en producción. Cada una sale de un número
+          que medí en un producto con usuarios reales, no de un benchmark.
+        </p>
+      </header>
+
+      {
+        posts.length === 0 ? (
+          <p class="mt-16 font-mono text-[13px] text-[var(--color-text-faint)]">
+            Nada publicado todavía.
+          </p>
+        ) : (
+          <ul class="mt-16 flex flex-col">
+            {posts.map((p) => (
+              <li class="border-t-[0.5px] border-[var(--color-divider)] last:border-b-[0.5px]">
+                <a
+                  href={`/escribiendo/${p.slug}`}
+                  class="group flex flex-col gap-3 py-8 transition-colors hover:bg-[rgba(255,255,255,0.02)] md:flex-row md:items-baseline md:gap-10"
+                >
+                  <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-faint)] md:w-32 md:shrink-0">
+                    <time datetime={p.data.published.toISOString()}>
+                      {p.data.published.toISOString().slice(0, 10)}
+                    </time>
+                  </span>
+                  <span class="flex flex-col gap-2">
+                    <h2 class="text-[21px] font-medium leading-snug tracking-[-0.02em] text-[var(--color-text)] transition-colors group-hover:text-[var(--color-amber)]">
+                      {p.data.headline ?? p.data.title}
+                    </h2>
+                    <span class="max-w-[62ch] text-[15px] leading-[1.65] text-[var(--color-text-2)]">
+                      {p.data.description}
+                    </span>
+                    {p.data.proof && (
+                      <span class="mt-1 font-mono text-[11.5px] text-[var(--color-amber)]">
+                        {p.data.proof}
+                      </span>
+                    )}
+                  </span>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-faint)] md:ml-auto md:shrink-0">
+                    {p.data.readingTime}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+  </main>
+</Layout>

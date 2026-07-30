@@ -1,0 +1,145 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import MenuBar from "../../components/MenuBar.astro";
+import JsonLd from "../../components/JsonLd.astro";
+import { getDict, type Locale } from "../../i18n/dictionary";
+import { articleGraph } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    "writing",
+    (p) => p.id.startsWith("es/") && !p.data.draft
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/^es\//, "") },
+    props: { post },
+  }));
+}
+
+const locale: Locale = "es";
+const dict = getDict(locale);
+const { post } = Astro.props;
+const { Content } = await render(post);
+const slug = post.id.replace(/^es\//, "");
+const d = post.data;
+
+const fmt = (date: Date) =>
+  date.toLocaleDateString("es-AR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+---
+
+<Layout
+  locale={locale}
+  dict={dict}
+  title={`${d.seoTitle ?? d.headline ?? d.title} — Emanuel Cejas`}
+  description={d.description}
+  pathEs={`/escribiendo/${slug}`}
+  pathEn={`/en/writing/${slug}`}
+  keywords={d.tags.join(", ")}
+>
+  <Fragment slot="head">
+    <JsonLd
+      schema={articleGraph(locale, {
+        title: d.title,
+        description: d.description,
+        published: d.published,
+        updated: d.updated,
+        tags: d.tags,
+        slug,
+      })}
+    />
+  </Fragment>
+  <MenuBar locale={locale} dict={dict} />
+
+  <main class="pt-16">
+    <article class="container-wide pb-[var(--space-section)] pt-[var(--space-section)]">
+      <a
+        href="/escribiendo"
+        class="mb-12 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-3)] transition-colors hover:text-[var(--color-amber)]"
+      >
+        ← Todas las notas
+      </a>
+
+      <header class="mx-auto flex max-w-[68ch] flex-col gap-6">
+        <span class="rule-hairline w-24" aria-hidden="true"></span>
+        <p class="section-eyebrow">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>Nota técnica</span>
+          <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">
+            / {d.readingTime}
+          </span>
+        </p>
+        <h1
+          class="font-semibold leading-[1.02] tracking-[-0.035em] text-[var(--color-text)]"
+          style="font-size: clamp(2rem, 4.6vw, 3.5rem);"
+        >
+          {d.headline ?? d.title}
+        </h1>
+        <p class="text-[18px] leading-[1.65] text-[var(--color-text-2)]">
+          {d.description}
+        </p>
+
+        {
+          d.proof && (
+            <p class="border-l-2 border-[var(--color-amber)] bg-[var(--color-amber-soft)] px-4 py-3 font-mono text-[12.5px] leading-relaxed text-[var(--color-text)]">
+              {d.proof}
+            </p>
+          )
+        }
+
+        <dl class="flex flex-wrap gap-x-8 gap-y-2 border-t-[0.5px] border-[var(--color-divider)] pt-5 font-mono text-[11px] uppercase tracking-[0.16em]">
+          <div class="flex gap-2">
+            <dt class="text-[var(--color-text-faint)]">/ Autor</dt>
+            <dd class="text-[var(--color-text-2)]">Emanuel Cejas</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="text-[var(--color-text-faint)]">/ Publicado</dt>
+            <dd class="text-[var(--color-text-2)]">
+              <time datetime={d.published.toISOString()}>{fmt(d.published)}</time>
+            </dd>
+          </div>
+          {
+            d.updated && (
+              <div class="flex gap-2">
+                <dt class="text-[var(--color-text-faint)]">/ Actualizado</dt>
+                <dd class="text-[var(--color-text-2)]">
+                  <time datetime={d.updated.toISOString()}>{fmt(d.updated)}</time>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </header>
+
+      <div class="article-body mx-auto mt-14 max-w-[68ch]">
+        <Content />
+      </div>
+
+      <footer class="mx-auto mt-16 flex max-w-[68ch] flex-col gap-5 border-t-[0.5px] border-[var(--color-divider)] pt-8">
+        <p class="text-[15px] leading-[1.7] text-[var(--color-text-2)]">
+          Escrito por <strong class="text-[var(--color-text)]">Emanuel Cejas</strong>,
+          Senior Product Engineer en Buenos Aires. Construyo SaaS verticales y
+          agentes IA end-to-end — 9 clientes pagos en producción.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/#contact"
+            class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-amber)] hover:bg-[var(--color-amber-soft)] hover:text-[var(--color-amber)]"
+          >
+            Hablemos
+          </a>
+          <a
+            href="/proyectos"
+            class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-amber)] hover:bg-[var(--color-amber-soft)] hover:text-[var(--color-amber)]"
+          >
+            Ver los 19 proyectos
+          </a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</Layout>

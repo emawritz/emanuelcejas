@@ -12,9 +12,11 @@ const m = dict.menubar;
 
 const pathname = Astro.url.pathname;
 const isOnProjects = pathname.includes("/proyectos") || pathname.includes("/projects");
+const isOnWriting = pathname.includes("/escribiendo") || pathname.includes("/writing");
 
 const navLinks = [
   { href: m.workHref, label: m.work, key: "work", active: isOnProjects },
+  { href: m.writingHref, label: m.writing, key: "writing", active: isOnWriting },
   { href: m.buildHref, label: m.build, key: "build", active: false },
   { href: m.contactHref, label: m.contact, key: "contact", active: false },
 ];

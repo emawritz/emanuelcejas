@@ -2376,3 +2376,128 @@ html[data-era="2020"] .e20-chat-icon {
     animation: none;
   }
 }
+
+/* ── Article body (markdown from the writing collection) ──────────── */
+/* ponytail: hand-rolled instead of @tailwindcss/typography — the plugin ships
+   a whole light/dark theme system for what is ~50 lines of selectors here. */
+@utility article-body {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--color-text-2);
+
+  & > * + * {
+    margin-top: 1.35em;
+  }
+
+  & h2 {
+    margin-top: 2.6em;
+    margin-bottom: 0.6em;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--color-text);
+  }
+
+  & h3 {
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    font-size: 1.185rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  & strong {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  & a {
+    color: var(--color-amber);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: opacity 200ms;
+  }
+  & a:hover { opacity: 0.75; }
+
+  & ul, & ol {
+    padding-left: 1.4em;
+  }
+  & ul { list-style: disc; }
+  & ol { list-style: decimal; }
+  & li + li { margin-top: 0.5em; }
+  & li::marker { color: var(--color-text-faint); }
+
+  & blockquote {
+    padding-left: 1.2em;
+    border-left: 2px solid var(--color-divider-strong);
+    color: var(--color-text-3);
+    font-style: italic;
+  }
+
+  & code {
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    background: var(--color-bg-3);
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--color-text);
+  }
+
+  & pre {
+    overflow-x: auto;
+    padding: 1.1em 1.25em;
+    border: 0.5px solid var(--color-divider);
+    border-radius: 10px;
+    background: var(--color-bg-2);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  & pre code {
+    padding: 0;
+    background: none;
+  }
+
+  /* Tables carry the comparison content AI engines extract most often —
+     they must stay readable and scroll on their own on narrow screens. */
+  & > .table-scroll, & table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+  }
+  & table {
+    margin-top: 2em;
+    margin-bottom: 2em;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  & th, & td {
+    padding: 0.7em 1em;
+    border-bottom: 0.5px solid var(--color-divider);
+    text-align: left;
+    vertical-align: top;
+  }
+  & th {
+    border-bottom-color: var(--color-divider-strong);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-text-faint);
+    white-space: nowrap;
+  }
+  & td { color: var(--color-text-2); }
+  & tbody tr:last-child td { border-bottom: none; }
+
+  & hr {
+    margin-top: 3em;
+    margin-bottom: 3em;
+    border: none;
+    border-top: 0.5px solid var(--color-divider);
+  }
+
+  & em { font-style: italic; }
+}
