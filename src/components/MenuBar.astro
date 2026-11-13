@@ -23,7 +23,7 @@ const navLinks = [
 ---
 
 <header
-  class="menubar fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[rgba(12,12,14,0.7)] backdrop-blur-xl"
+  class="menubar fixed inset-x-0 top-0 z-50 border-b border-[rgb(var(--ink)/0.06)] bg-[rgb(var(--glass)/0.7)] backdrop-blur-xl"
   role="banner"
   data-menubar
 >
@@ -31,7 +31,7 @@ const navLinks = [
     {/* LEFT — brand */}
     <a
       href={locale === "es" ? "/" : "/en/"}
-      class="shrink-0 text-[16px] font-medium tracking-[-0.005em] text-white transition-colors hover:text-white/85"
+      class="shrink-0 text-[16px] font-medium tracking-[-0.005em] text-[var(--color-text)] transition-colors hover:text-[rgb(var(--ink)/0.85)]"
       aria-label="Home"
     >
       {m.name}
@@ -39,7 +39,7 @@ const navLinks = [
 
     {/* CENTER — nav links with mid-dot separators */}
     <nav
-      class="hidden items-center gap-1 text-[14.5px] text-white/55 md:flex"
+      class="hidden items-center gap-1 text-[14.5px] text-[rgb(var(--ink)/0.55)] md:flex"
       data-nav-links
       aria-label="Main navigation"
     >
@@ -50,12 +50,12 @@ const navLinks = [
               href={l.href}
               data-nav-link={l.key}
               aria-current={l.active ? "page" : undefined}
-              class="nav-link rounded-md px-2.5 py-1.5 transition-colors hover:text-white aria-[current=page]:text-white"
+              class="nav-link rounded-md px-2.5 py-1.5 transition-colors hover:text-[var(--color-text)] aria-[current=page]:text-[var(--color-text)]"
             >
               {l.label}
             </a>
             {idx < navLinks.length - 1 && (
-              <span class="text-white/25" aria-hidden="true">·</span>
+              <span class="text-[rgb(var(--ink)/0.25)]" aria-hidden="true">·</span>
             )}
           </Fragment>
         ))
@@ -66,7 +66,7 @@ const navLinks = [
     <div class="flex shrink-0 items-center gap-5">
       <a
         href={m.ctaHref}
-        class="group hidden items-center gap-1.5 text-[14px] text-white/70 transition-colors hover:text-white sm:inline-flex"
+        class="group hidden items-center gap-1.5 text-[14px] text-[rgb(var(--ink)/0.70)] transition-colors hover:text-[var(--color-text)] sm:inline-flex"
       >
         <span>{m.cta}</span>
         <span
@@ -145,11 +145,11 @@ const navLinks = [
 
 <style>
   .nav-link.is-active {
-    color: white;
+    color: var(--color-text);
   }
   .menubar.is-scrolled {
-    background: rgba(10, 10, 12, 0.82);
-    border-bottom-color: rgba(255, 255, 255, 0.08);
+    background: rgb(var(--glass)/0.86);
+    border-bottom-color: rgb(var(--ink)/0.08);
     box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.7);
   }
 </style>

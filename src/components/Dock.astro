@@ -21,7 +21,7 @@ const tints: Record<string, string> = {
 <footer class="container-wide pb-10 pt-6">
   <nav
     aria-label={dict.dock.label}
-    class="mx-auto flex w-fit max-w-full items-end gap-2 overflow-x-auto rounded-[22px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(22,22,24,0.65)] p-2 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+    class="mx-auto flex w-fit max-w-full items-end gap-2 overflow-x-auto rounded-[22px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--glass)/0.65)] p-2 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
     data-glass
   >
     {
@@ -38,7 +38,7 @@ const tints: Record<string, string> = {
           >
             <span
               class="flex size-12 items-center justify-center rounded-[12px] border-[0.5px] border-white/10 transition-all duration-200 will-change-transform"
-              style={`background:linear-gradient(180deg, ${tint}33 0%, ${tint}14 100%);color:${tint};box-shadow:0 1px 0 rgba(255,255,255,0.12) inset, 0 6px 14px -6px rgba(0,0,0,0.5);`}
+              style={`background:linear-gradient(180deg, ${tint}33 0%, ${tint}14 100%);color:${tint};box-shadow:0 1px 0 rgb(var(--ink)/0.12) inset, 0 6px 14px -6px rgba(0,0,0,0.5);`}
             >
               {key === "GitHub" && (
                 <svg

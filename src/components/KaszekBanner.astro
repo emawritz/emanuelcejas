@@ -14,11 +14,11 @@ const { dict } = Astro.props;
     role="status"
     aria-live="polite"
     data-glass
-    class="group relative mx-auto flex w-full max-w-[480px] items-start gap-3 rounded-[18px] border-[0.5px] border-[rgba(255,255,255,0.14)] bg-[rgba(50,50,55,0.72)] p-3 pr-4 shadow-[var(--shadow-notification)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-0.5 sm:max-w-[520px]"
+    class="group relative mx-auto flex w-full max-w-[480px] items-start gap-3 rounded-[18px] border-[0.5px] border-[rgb(var(--ink)/0.14)] bg-[rgb(var(--glass)/0.72)] p-3 pr-4 shadow-[var(--shadow-notification)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-0.5 sm:max-w-[520px]"
   >
     <!-- App icon -->
     <div
-      class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#d97706] to-[#7c2d12] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)]"
+      class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#d97706] to-[#7c2d12] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.5),inset_0_1px_0_rgb(var(--ink)/0.18)]"
       aria-hidden="true"
     >
       <!-- Anthropic-inspired mark (stylized A) -->
@@ -57,7 +57,7 @@ const { dict } = Astro.props;
       type="button"
       aria-label={dict.kaszek.dismiss}
       data-dismiss-notification
-      class="absolute right-2 top-2 inline-flex size-5 items-center justify-center rounded-full bg-[rgba(255,255,255,0.12)] text-[var(--color-text-2)] opacity-0 transition-opacity duration-200 hover:bg-[rgba(255,255,255,0.2)] hover:text-[var(--color-text)] focus-visible:opacity-100 group-hover:opacity-100"
+      class="absolute right-2 top-2 inline-flex size-5 items-center justify-center rounded-full bg-[rgb(var(--ink)/0.12)] text-[var(--color-text-2)] opacity-0 transition-opacity duration-200 hover:bg-[rgb(var(--ink)/0.2)] hover:text-[var(--color-text)] focus-visible:opacity-100 group-hover:opacity-100"
     >
       <svg viewBox="0 0 10 10" class="size-2.5" fill="none" aria-hidden="true">
         <path

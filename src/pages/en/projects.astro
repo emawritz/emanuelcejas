@@ -17,10 +17,10 @@ const totalItems = p.items.length;
   locale={locale}
   dict={dict}
   title="Projects · 23 builds — Emanuel Cejas"
-  description="23 projects built solo: LocalCenter, Sesión, autopay, jobs-pipeline. Vertical SaaS, AI agents and quant trading. Why I built them and what I learned."
+  description="22 projects, my own and for clients: LocalCenter, Sesión, BoletoLive, Core Agencia. Vertical SaaS, AI agents and open-source tools. Why I built them and what I learned."
   pathEs="/proyectos"
   pathEn="/en/projects"
-  keywords="LATAM software engineer projects, portfolio, LocalCenter, Sesión psychologists, JARVIS Claude Code, atlas-fleet Polymarket, Agentingk WhatsApp AI, Lume MMGD, NestJS portfolio, SvelteKit projects"
+  keywords="LATAM software engineer projects, portfolio, LocalCenter, Sesión psychologists, JARVIS Claude Code, Agentingk WhatsApp AI, Lume MMGD, NestJS portfolio, SvelteKit projects"
 >
   <Fragment slot="head">
     <JsonLd schema={projectsGraph(locale, dict)} />
@@ -66,7 +66,7 @@ const totalItems = p.items.length;
             p.categories.map((c) => (
               <a
                 href={`#category-${c.key}`}
-                class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] px-3 py-1.5 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+                class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.04)] px-3 py-1.5 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
               >
                 <span
                   class="inline-flex size-1.5 rounded-full"
@@ -99,7 +99,7 @@ const totalItems = p.items.length;
         </p>
         <a
           href="/en/#contact"
-          class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-amber)] hover:bg-[var(--color-amber-soft)] hover:text-[var(--color-amber)]"
+          class="inline-flex items-center gap-2 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.04)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-amber)] hover:bg-[var(--color-amber-soft)] hover:text-[var(--color-amber)]"
         >
           {p.footer.ctaLabel}
         </a>

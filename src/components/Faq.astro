@@ -31,7 +31,7 @@ const { dict } = Astro.props;
   <div class="grid gap-6 lg:grid-cols-[1fr_22rem]">
     {/* Q&A list — native HTML details/summary, no JS */}
     <ul
-      class="reveal flex flex-col overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(20,20,22,0.78)] backdrop-blur-2xl"
+      class="reveal flex flex-col overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--glass)/0.78)] backdrop-blur-2xl"
       data-reveal
       data-glass
     >
@@ -46,7 +46,7 @@ const { dict } = Astro.props;
                   {item.q}
                 </span>
                 <span
-                  class="inline-flex size-7 shrink-0 items-center justify-center rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] font-mono text-[14px] text-[var(--color-text-2)] transition-transform duration-300 group-open:rotate-45 group-open:border-[var(--color-amber)] group-open:text-[var(--color-amber)]"
+                  class="inline-flex size-7 shrink-0 items-center justify-center rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.04)] font-mono text-[14px] text-[var(--color-text-2)] transition-transform duration-300 group-open:rotate-45 group-open:border-[var(--color-amber)] group-open:text-[var(--color-amber)]"
                   aria-hidden="true"
                 >
                   +

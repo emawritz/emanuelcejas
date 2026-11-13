@@ -50,7 +50,7 @@ const results = [
         class="flex-1 bg-transparent text-[18px] font-light tracking-tight text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:outline-none"
       />
       <kbd
-        class="rounded-md border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.05)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-3)]"
+        class="rounded-md border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-3)]"
       >
         esc
       </kbd>
@@ -72,7 +72,7 @@ const results = [
               class="flex items-center gap-3 rounded-[8px] px-3 py-2 transition-colors focus:bg-[var(--color-blue)] focus:text-white focus:outline-none aria-selected:bg-[var(--color-blue)] aria-selected:text-white"
             >
               <span
-                class="flex size-7 items-center justify-center rounded-[6px] bg-[rgba(255,255,255,0.06)] font-mono text-[12px] text-[var(--color-text-2)] group-focus-within:bg-white/20 group-focus-within:text-white"
+                class="flex size-7 items-center justify-center rounded-[6px] bg-[rgb(var(--ink)/0.06)] font-mono text-[12px] text-[var(--color-text-2)] group-focus-within:bg-white/20 group-focus-within:text-white"
                 aria-hidden="true"
               >
                 {r.icon}
@@ -104,15 +104,15 @@ const results = [
       class="flex items-center justify-between border-t-[0.5px] border-[var(--color-divider)] bg-[rgba(40,40,44,0.4)] px-3 py-2 font-mono text-[10.5px] text-[var(--color-text-3)]"
     >
       <span class="flex items-center gap-2">
-        <kbd class="rounded border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.05)] px-1 py-0.5">↑↓</kbd>
+        <kbd class="rounded border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-1 py-0.5">↑↓</kbd>
         {dict.spotlight.footer.navigate}
       </span>
       <span class="flex items-center gap-2">
-        <kbd class="rounded border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.05)] px-1 py-0.5">↵</kbd>
+        <kbd class="rounded border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-1 py-0.5">↵</kbd>
         {dict.spotlight.footer.open}
       </span>
       <span class="flex items-center gap-2">
-        <kbd class="rounded border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.05)] px-1 py-0.5">esc</kbd>
+        <kbd class="rounded border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-1 py-0.5">esc</kbd>
         {dict.spotlight.footer.close}
       </span>
     </div>

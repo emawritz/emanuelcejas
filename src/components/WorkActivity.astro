@@ -17,7 +17,7 @@ const procs = [
 ---
 
 <article
-  class="group relative flex h-full flex-col gap-5 rounded-[20px] border-[0.5px] border-[rgba(255,255,255,0.08)] bg-[rgba(20,20,22,0.7)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-1"
+  class="group relative flex h-full flex-col gap-5 rounded-[20px] border-[0.5px] border-[rgb(var(--ink)/0.08)] bg-[rgb(var(--glass)/0.7)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-1"
   data-glass
 >
   <header class="flex items-center justify-between">
@@ -45,14 +45,14 @@ const procs = [
   </header>
 
   <div
-    class="flex h-24 items-end gap-1 rounded-[12px] border-[0.5px] border-[var(--color-divider)] bg-[rgba(0,0,0,0.4)] p-3"
+    class="flex h-24 items-end gap-1 rounded-[12px] border-[0.5px] border-[var(--color-divider)] bg-[var(--well)] p-3"
     aria-hidden="true"
   >
     {
       cpuBars.map((h, i) => (
         <span
-          class="flex-1 rounded-sm motion-safe:[animation:bar-rise_900ms_var(--ease-spring)_both] bg-gradient-to-t from-[var(--color-activity-cpu)] to-[#8c8aff]"
-          style={`height:${h}%; animation-delay:${i * 60}ms; transform-origin: bottom;`}
+          class="chart-bar flex-1 rounded-sm bg-gradient-to-t from-[var(--color-activity-cpu)] to-[#8c8aff]"
+          style={`height:${h}%; --i:${i}; transform-origin: bottom;`}
         />
       ))
     }

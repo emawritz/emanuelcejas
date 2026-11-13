@@ -133,6 +133,14 @@ const ogImage = new URL("/og/default.png", siteOrigin).href;
     <script is:inline>
       try { localStorage.removeItem("era"); } catch (e) {}
     </script>
+    <!-- Google Analytics 4 (propiedad emadev). El ID es público, no es un secreto. -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-MEZNEW2NW8"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-MEZNEW2NW8");
+    </script>
   </head>
   <body>
     <!-- Page-load curtain — fades up on first paint -->

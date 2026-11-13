@@ -8,19 +8,19 @@
   --color-bg-4: oklch(16% 0 0);
 
   /* Glass surfaces (translucent on dark) */
-  --color-window: rgba(22, 22, 24, 0.78);
+  --color-window: rgb(var(--glass)/0.78);
   --color-window-strong: rgba(28, 28, 32, 0.88);
   --color-sidebar: rgba(34, 34, 38, 0.72);
   --color-titlebar: rgba(38, 38, 42, 0.7);
-  --color-divider: rgba(255, 255, 255, 0.06);
-  --color-divider-strong: rgba(255, 255, 255, 0.12);
-  --color-hairline: rgba(255, 255, 255, 0.04);
+  --color-divider: rgb(var(--ink)/0.06);
+  --color-divider-strong: rgb(var(--ink)/0.12);
+  --color-hairline: rgb(var(--ink)/0.04);
 
   /* Text scale — high contrast */
   --color-text: #ffffff;
-  --color-text-2: rgba(255, 255, 255, 0.72);
-  --color-text-3: rgba(255, 255, 255, 0.5);
-  --color-text-faint: rgba(255, 255, 255, 0.3);
+  --color-text-2: rgb(var(--ink)/0.72);
+  --color-text-3: rgb(var(--ink)/0.5);
+  --color-text-faint: rgb(var(--ink)/0.3);
 
   /* Apple system semantic colors */
   --color-blue: #0a84ff;
@@ -85,18 +85,18 @@
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Shadows */
-  --shadow-window: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+  --shadow-window: 0 1px 0 0 rgb(var(--ink)/0.06) inset,
     0 0 0 0.5px rgba(0, 0, 0, 0.8),
     0 30px 80px -20px rgba(0, 0, 0, 0.6),
     0 10px 25px -10px rgba(0, 0, 0, 0.4);
-  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+  --shadow-card: 0 1px 0 0 rgb(var(--ink)/0.04) inset,
     0 1px 0 0 rgba(0, 0, 0, 0.5),
     0 8px 24px -8px rgba(0, 0, 0, 0.5);
-  --shadow-notification: 0 0 0 0.5px rgba(255, 255, 255, 0.12) inset,
+  --shadow-notification: 0 0 0 0.5px rgb(var(--ink)/0.12) inset,
     0 0 0 0.5px rgba(0, 0, 0, 0.7),
     0 24px 60px -12px rgba(0, 0, 0, 0.7),
     0 6px 16px -6px rgba(0, 0, 0, 0.5);
-  --shadow-button-blue: 0 1px 0 rgba(255, 255, 255, 0.25) inset,
+  --shadow-button-blue: 0 1px 0 rgb(var(--ink)/0.25) inset,
     0 6px 18px -6px rgba(10, 132, 255, 0.6);
 
   /* Domain colors */
@@ -110,7 +110,58 @@
   /* Message bubble colors */
   --color-message-out-from: #2e9bff;
   --color-message-out-to: #0d6efd;
-  --color-message-in: rgba(58, 58, 62, 0.85);
+  --color-message-in: rgb(var(--glass)/0.85);
+}
+
+
+/* ── Theme channels: dark default, light via prefers-color-scheme ── */
+:root {
+  --ink: 255 255 255;
+  --glass: 22 22 24;
+  --bg-glow-top: rgba(26, 36, 56, 0.85);
+  --bg-glow-corner: rgba(74, 67, 56, 0.35);
+  --vignette: rgba(0, 0, 0, 0.5);
+  --well: rgba(0, 0, 0, 0.4);
+  --well-soft: rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ink: 29 29 31;
+    --glass: 255 255 255;
+    --bg-glow-top: rgba(214, 226, 244, 0.9);
+    --bg-glow-corner: rgba(232, 222, 204, 0.5);
+    --vignette: rgba(0, 0, 0, 0.04);
+    --well: rgba(0, 0, 0, 0.04);
+    --well-soft: rgba(0, 0, 0, 0.02);
+
+    --color-bg: #f5f5f7;
+    --color-bg-2: oklch(97% 0 0);
+    --color-bg-3: oklch(94% 0 0);
+    --color-bg-4: oklch(90% 0 0);
+    --color-window: rgba(255, 255, 255, 0.78);
+    --color-window-strong: rgba(255, 255, 255, 0.9);
+    --color-sidebar: rgba(246, 246, 248, 0.8);
+    --color-titlebar: rgba(240, 240, 242, 0.85);
+    --color-divider: rgba(0, 0, 0, 0.08);
+    --color-divider-strong: rgba(0, 0, 0, 0.14);
+    --color-hairline: rgba(0, 0, 0, 0.05);
+    --color-text: #1d1d1f;
+    --color-text-2: rgba(0, 0, 0, 0.7);
+    --color-text-3: rgba(0, 0, 0, 0.52);
+    --color-text-faint: rgba(0, 0, 0, 0.32);
+    --color-blue: #0071e3;
+    --color-accent-soft: rgba(0, 113, 227, 0.12);
+    --color-amber: #3b5b8a;
+    --color-message-in: rgba(233, 233, 235, 0.95);
+    --shadow-window: 0 0 0 0.5px rgba(0, 0, 0, 0.08),
+      0 30px 70px -24px rgba(0, 0, 0, 0.22),
+      0 10px 24px -12px rgba(0, 0, 0, 0.12);
+    --shadow-card: 0 0 0 0.5px rgba(0, 0, 0, 0.06),
+      0 8px 24px -10px rgba(0, 0, 0, 0.14);
+    --shadow-notification: 0 0 0 0.5px rgba(0, 0, 0, 0.1),
+      0 24px 60px -14px rgba(0, 0, 0, 0.22);
+  }
 }
 
 /* Keyframes — bounded, respect reduce-motion */
@@ -174,7 +225,7 @@
   html {
     background: var(--color-bg);
     color: var(--color-text);
-    color-scheme: dark only;
+    color-scheme: light dark;
     font-family: var(--font-text);
     font-feature-settings: "ss01", "cv11", "kern";
     -webkit-font-smoothing: antialiased;
@@ -187,8 +238,8 @@
     line-height: 1.55;
     /* Studio dark: navy + warm grey undertone, extracted from portrait */
     background:
-      radial-gradient(ellipse 95% 55% at 50% 0%, rgba(26, 36, 56, 0.85) 0%, rgba(0, 0, 0, 1) 70%),
-      radial-gradient(ellipse 50% 35% at 90% 85%, rgba(74, 67, 56, 0.35) 0%, transparent 65%),
+      radial-gradient(ellipse 95% 55% at 50% 0%, var(--bg-glow-top) 0%, var(--color-bg) 70%),
+      radial-gradient(ellipse 50% 35% at 90% 85%, var(--bg-glow-corner) 0%, transparent 65%),
       var(--color-bg);
     background-attachment: fixed;
     position: relative;
@@ -216,7 +267,7 @@
     background: radial-gradient(
       ellipse 130% 95% at 50% 50%,
       transparent 55%,
-      rgba(0, 0, 0, 0.5) 100%
+      var(--vignette) 100%
     );
   }
 
@@ -335,8 +386,8 @@
   background:
     repeating-linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.018) 0px,
-      rgba(255, 255, 255, 0.018) 1px,
+      rgb(var(--ink)/0.018) 0px,
+      rgb(var(--ink)/0.018) 1px,
       transparent 1px,
       transparent 3px
     ),
@@ -355,7 +406,7 @@
   gap: 0.375rem;
   padding-inline: 0.625rem;
   padding-block: 0.25rem;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--ink)/0.04);
   border: 0.5px solid var(--color-divider);
   border-radius: 999px; /* pill — tape deck switch label */
   font-family: var(--font-mono);
@@ -363,7 +414,7 @@
   letter-spacing: 0.06em;
   color: var(--color-text-2);
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 rgb(var(--ink)/0.04);
 }
 
 /* Cassette futurism: amber LED indicator — solid, slow breathing */
@@ -432,7 +483,7 @@
     to right,
     transparent 0%,
     rgba(255, 179, 71, 0.4) 8%,
-    rgba(255, 255, 255, 0.18) 50%,
+    rgb(var(--ink)/0.18) 50%,
     transparent 100%
   );
 }
@@ -440,9 +491,9 @@
 /* Bevel: a thin top highlight + bottom shadow — gear/equipment vibe */
 @utility bevel {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgb(var(--ink)/0.08),
     inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.04);
+    inset 0 0 0 0.5px rgb(var(--ink)/0.04);
 }
 
 @utility hero-reveal {
@@ -480,14 +531,14 @@
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  border: 0.5px solid rgba(255, 255, 255, 0.18);
+  border: 0.5px solid rgb(var(--ink)/0.18);
   box-shadow: var(--shadow-button-blue);
   transition: transform 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo);
   white-space: nowrap;
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    box-shadow: 0 1px 0 rgb(var(--ink)/0.25) inset,
       0 10px 28px -8px rgba(10, 132, 255, 0.7);
   }
   &:active {
@@ -502,7 +553,7 @@
   padding-inline: 1.125rem;
   padding-block: 0.625rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--ink)/0.05);
   color: var(--color-text);
   font-size: 14px;
   font-weight: 500;
@@ -514,7 +565,7 @@
   white-space: nowrap;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgb(var(--ink)/0.1);
   }
 }
 
@@ -607,7 +658,7 @@ html {
   will-change: transform;
 
   &:hover {
-    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    box-shadow: 0 1px 0 0 rgb(var(--ink)/0.06) inset,
       0 30px 60px -20px rgba(0, 0, 0, 0.7),
       0 12px 30px -10px rgba(0, 0, 0, 0.5);
   }
@@ -2500,4 +2551,25 @@ html[data-era="2020"] .e20-chat-icon {
   }
 
   & em { font-style: italic; }
+}
+
+/* Gráficos de las cards de trabajo: arrancan cuando la card entra en pantalla (.is-visible). */
+.chart-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.chart-area { opacity: 0; transition: opacity 900ms ease 700ms; }
+.chart-bar { transform: scaleY(0); }
+.is-visible .chart-line { animation: chart-draw 1400ms var(--ease-out-expo) 200ms forwards; }
+.is-visible .chart-ecg { animation: chart-draw 1400ms var(--ease-out-expo) 200ms forwards, chart-ecg 2.4s linear 1.8s infinite; }
+.is-visible .chart-area { opacity: 1; }
+.is-visible .chart-bar {
+  animation: bar-rise 900ms var(--ease-spring) calc(var(--i) * 60ms) both,
+    chart-cpu 2.2s ease-in-out calc(900ms + var(--i) * 170ms) infinite alternate;
+}
+@keyframes chart-draw { to { stroke-dashoffset: 0; } }
+/* Barrido de monitor: la línea se borra y se vuelve a trazar. */
+@keyframes chart-ecg { 0% { stroke-dashoffset: 0; } 45% { stroke-dashoffset: -1; } 46% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+@keyframes chart-cpu { from { transform: scaleY(1); } to { transform: scaleY(0.55); } }
+@media (prefers-reduced-motion: reduce) {
+  .chart-line, .is-visible .chart-line, .is-visible .chart-ecg { animation: none; stroke-dashoffset: 0; }
+  .chart-area { opacity: 1; transition: none; }
+  .chart-bar, .is-visible .chart-bar { animation: none; transform: none; }
 }

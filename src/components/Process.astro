@@ -33,7 +33,7 @@ const { dict } = Astro.props;
     {
       dict.process.items.map((item, idx) => (
         <li
-          class="reveal float-on-hover group flex flex-col gap-4 bg-[rgba(20,20,22,0.78)] p-6 sm:p-7"
+          class="reveal float-on-hover group flex flex-col gap-4 bg-[rgb(var(--glass)/0.78)] p-6 sm:p-7"
           data-reveal
           style={`--reveal-delay: ${idx * 80}ms;`}
           data-glass

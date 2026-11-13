@@ -61,7 +61,7 @@ const accents = [
 
     <div class="grid grid-cols-1 lg:grid-cols-[15rem_1fr]" data-settings>
       <aside
-        class="border-b-[0.5px] border-[var(--color-divider)] bg-[rgba(34,34,38,0.5)] p-2.5 lg:border-b-0 lg:border-r-[0.5px]"
+        class="border-b-[0.5px] border-[var(--color-divider)] bg-[var(--color-sidebar)] p-2.5 lg:border-b-0 lg:border-r-[0.5px]"
         role="tablist"
         aria-label={dict.build.eyebrow}
       >
@@ -75,10 +75,10 @@ const accents = [
                   data-settings-tab={idx}
                   aria-selected={idx === 0 ? "true" : "false"}
                   aria-controls={`settings-pane-${idx}`}
-                  class="group flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[13.5px] text-[var(--color-text-2)] transition-colors aria-selected:bg-[var(--color-blue)] aria-selected:text-white hover:bg-[rgba(255,255,255,0.08)] aria-selected:hover:bg-[var(--color-blue)]"
+                  class="group flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[13.5px] text-[var(--color-text-2)] transition-colors aria-selected:bg-[var(--color-blue)] aria-selected:text-[var(--color-text)] hover:bg-[rgb(var(--ink)/0.08)] aria-selected:hover:bg-[var(--color-blue)]"
                 >
                   <span
-                    class="flex size-6 shrink-0 items-center justify-center rounded-[6px] group-aria-selected:bg-white/15"
+                    class="flex size-6 shrink-0 items-center justify-center rounded-[6px] group-aria-selected:bg-[rgb(var(--ink)/0.15)]"
                     style={`background:${accents[idx]}1F; color:${accents[idx]};`}
                     aria-hidden="true"
                   >

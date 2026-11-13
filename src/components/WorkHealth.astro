@@ -22,7 +22,7 @@ const points = [
 ---
 
 <article
-  class="group relative flex h-full flex-col gap-5 rounded-[20px] border-[0.5px] border-[rgba(255,255,255,0.08)] bg-[rgba(20,20,22,0.7)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-1"
+  class="group relative flex h-full flex-col gap-5 rounded-[20px] border-[0.5px] border-[rgb(var(--ink)/0.08)] bg-[rgb(var(--glass)/0.7)] p-6 shadow-[var(--shadow-card)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-1"
   data-glass
 >
   <header class="flex items-center justify-between">
@@ -85,6 +85,8 @@ const points = [
     <polyline
       points={points}
       fill="none"
+      pathLength="1"
+      class="chart-line chart-ecg"
       stroke="url(#healthFade)"
       stroke-width="1.5"
       stroke-linecap="round"

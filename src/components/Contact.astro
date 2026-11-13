@@ -44,7 +44,7 @@ for (let i = 0; i < max; i++) {
       aria-label="iMessage conversation"
     >
       <header
-        class="flex items-center gap-3 border-b-[0.5px] border-[var(--color-divider)] bg-[rgba(34,34,38,0.5)] px-4 py-3"
+        class="flex items-center gap-3 border-b-[0.5px] border-[var(--color-divider)] bg-[var(--color-titlebar)] px-4 py-3"
       >
         <div
           class="relative size-9 overflow-hidden rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[var(--color-bg-3)]"
@@ -59,7 +59,7 @@ for (let i = 0; i < max; i++) {
             decoding="async"
             class="size-full object-cover"
           />
-          <span class="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-[1.5px] border-[rgba(34,34,38,1)] bg-[var(--color-green)]"></span>
+          <span class="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-[1.5px] border-[var(--color-titlebar)] bg-[var(--color-green)]"></span>
         </div>
         <div class="flex flex-1 flex-col">
           <span class="text-[13.5px] font-semibold tracking-[-0.005em] text-[var(--color-text)]">
@@ -72,7 +72,7 @@ for (let i = 0; i < max; i++) {
         <button
           type="button"
           aria-label="FaceTime"
-          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-[var(--color-blue)]"
+          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgb(var(--ink)/0.08)] hover:text-[var(--color-blue)]"
         >
           <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
             <path d="M17 10.5V7a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2h11a2 2 0 002-2v-3.5l4 4v-11l-4 4z" />
@@ -81,7 +81,7 @@ for (let i = 0; i < max; i++) {
         <button
           type="button"
           aria-label="Info"
-          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-[var(--color-blue)]"
+          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgb(var(--ink)/0.08)] hover:text-[var(--color-blue)]"
         >
           <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
             <path d="M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 100 20 10 10 0 000-20z" />
@@ -109,8 +109,8 @@ for (let i = 0; i < max; i++) {
                   ]}
                   style={
                     isOut
-                      ? "background:linear-gradient(180deg,#2e9bff 0%,#0a84ff 100%);box-shadow:0 1px 0 rgba(255,255,255,0.18) inset;"
-                      : "background:rgba(58,58,62,0.85);box-shadow:0 1px 0 rgba(255,255,255,0.05) inset;"
+                      ? "background:linear-gradient(180deg,#2e9bff 0%,#0a84ff 100%);box-shadow:0 1px 0 rgb(var(--ink)/0.18) inset;"
+                      : "background:rgb(var(--glass)/0.85);box-shadow:0 1px 0 rgb(var(--ink)/0.05) inset;"
                   }
                 >
                   {t.text}
@@ -122,7 +122,7 @@ for (let i = 0; i < max; i++) {
 
         <li class="flex justify-start">
           <span
-            class="inline-flex items-center gap-1 rounded-[18px] bg-[rgba(58,58,62,0.7)] px-3 py-2"
+            class="inline-flex items-center gap-1 rounded-[18px] bg-[rgb(var(--glass)/0.7)] px-3 py-2"
             aria-label="Typing"
           >
             <span class="size-1.5 rounded-full bg-[var(--color-text-2)] motion-safe:animate-bounce" style="animation-delay:0ms;"></span>
@@ -160,14 +160,14 @@ for (let i = 0; i < max; i++) {
       </script>
 
       <form
-        class="flex items-center gap-2 border-t-[0.5px] border-[var(--color-divider)] bg-[rgba(34,34,38,0.5)] px-3 py-2.5"
+        class="flex items-center gap-2 border-t-[0.5px] border-[var(--color-divider)] bg-[var(--color-titlebar)] px-3 py-2.5"
         action="mailto:emanuel.cejas.ar@gmail.com"
         method="get"
       >
         <button
           type="button"
           aria-label="More options"
-          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgba(255,255,255,0.08)] hover:text-[var(--color-blue)]"
+          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgb(var(--ink)/0.08)] hover:text-[var(--color-blue)]"
         >
           <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
             <path d="M5 11h14v2H5v-2zm7-7v6h-2V4h2zm0 10v6h-2v-6h2z" />
@@ -181,7 +181,7 @@ for (let i = 0; i < max; i++) {
           name="body"
           type="text"
           placeholder={dict.contact.thread.composerPlaceholder}
-          class="flex-1 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.05)] px-3.5 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
+          class="flex-1 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-3.5 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
         />
         <button
           type="submit"

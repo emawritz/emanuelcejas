@@ -44,9 +44,9 @@ const statusTint: Record<
     border: "rgba(176,122,85,0.5)",
   },
   KILLED: {
-    bg: "rgba(255,255,255,0.04)",
-    fg: "rgba(255,255,255,0.55)",
-    border: "rgba(255,255,255,0.15)",
+    bg: "rgb(var(--ink)/0.04)",
+    fg: "rgb(var(--ink)/0.55)",
+    border: "rgb(var(--ink)/0.15)",
   },
   "OPEN SOURCE": {
     bg: "rgba(10,132,255,0.10)",
@@ -70,7 +70,7 @@ const stackOverflow = item.stack.length - visibleStack.length;
 <article
   id={item.slug}
   class:list={[
-    "bento-card group relative scroll-mt-24 overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(20,20,22,0.78)] shadow-[var(--shadow-card)] backdrop-blur-2xl transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-[rgba(255,255,255,0.16)]",
+    "bento-card group relative scroll-mt-24 overflow-hidden rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--glass)/0.78)] shadow-[var(--shadow-card)] backdrop-blur-2xl transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-[rgb(var(--ink)/0.16)]",
     spanClass,
   ]}
   data-glass
@@ -162,7 +162,7 @@ const stackOverflow = item.stack.length - visibleStack.length;
             {ui.readMore}
           </span>
           <span
-            class="inline-flex size-5 items-center justify-center rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgba(255,255,255,0.04)] font-mono text-[12px] transition-transform duration-300"
+            class="inline-flex size-5 items-center justify-center rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.04)] font-mono text-[12px] transition-transform duration-300"
             aria-hidden="true"
             style={`color: ${accent};`}
           >
@@ -187,7 +187,7 @@ const stackOverflow = item.stack.length - visibleStack.length;
 
     {/* Expanded content */}
     <div
-      class={`bento-body border-t-[0.5px] border-[var(--color-divider)] ${isBig ? "p-7 sm:p-8" : "p-6"} flex flex-col gap-7 bg-[rgba(0,0,0,0.18)]`}
+      class={`bento-body border-t-[0.5px] border-[var(--color-divider)] ${isBig ? "p-7 sm:p-8" : "p-6"} flex flex-col gap-7 bg-[var(--well-soft)]`}
     >
       {/* Why */}
       <section>
@@ -318,7 +318,7 @@ const stackOverflow = item.stack.length - visibleStack.length;
 
   /* When expanded: lift, sustain hairline, emphasize border */
   article:has(.bento-details[open]) {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: rgb(var(--ink)/0.16);
   }
   article:has(.bento-details[open]) .bento-hairline {
     transform: scaleX(1);
