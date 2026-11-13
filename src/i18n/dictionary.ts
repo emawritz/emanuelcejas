@@ -149,13 +149,6 @@ export interface Dict {
       link?: { label: string; href: string };
     }[];
   };
-  pulse: {
-    eyebrow: string;
-    title: { lead: string; accent: string };
-    updated: string;
-    stats: { value: string; label: string }[];
-    events: { time: string; label: string; repo: string }[];
-  };
   engagement: {
     eyebrow: string;
     title: { lead: string; accent: string };
@@ -271,7 +264,7 @@ export const es: Dict = {
   meta: {
     title: "Emanuel Cejas — Senior Product Engineer",
     description:
-      "Senior Product Engineer construyendo SaaS verticales y agentes IA, end-to-end. USD remoto. Top 200/3000 builders en el hackathon Kaszek × Anthropic 2025.",
+      "Senior Product Engineer construyendo SaaS verticales y agentes IA, end-to-end. USD remoto. Top 200/3000 builders en el hackathon Kaszek × Anthropic 2026.",
   },
   menubar: {
     name: "Emanuel Cejas",
@@ -302,13 +295,13 @@ export const es: Dict = {
     bookCall: "Agendar una llamada",
     github: "Ver código en GitHub",
     linkedin: "LinkedIn",
-    eyebrow: "Senior Product Engineer · Kaszek × Anthropic 2025",
+    eyebrow: "Senior Product Engineer · Kaszek × Anthropic 2026",
     name: "Emanuel.",
     statement: {
       lead: "Construyo productos end-to-end.",
       tail: "De idea a clientes pagando.",
     },
-    proofs: ["$0.14 / paciente · costo medido en prod", "Sesión live", "Kaszek × Anthropic"],
+    proofs: ["$0.14 / paciente · costo medido", "Sesión · open source", "Kaszek × Anthropic"],
     scrollCue: "Empezá por el trabajo",
   },
   kaszek: {
@@ -352,14 +345,13 @@ export const es: Dict = {
         metrics: [
           { label: "Costo / paciente", value: "$0.14" },
           { label: "Latencia crisis", value: "< 3 s" },
-          { label: "Estado", value: "En vivo" },
+          { label: "Estado", value: "Demo · hackathon" },
         ],
-        link: { label: "app.sesion.com.ar", href: "https://app.sesion.com.ar" },
-        github: "https://github.com/emawritz/sesion",
+        link: { label: "GitHub", href: "https://github.com/emawritz/sesion" },
       },
       {
         index: "02",
-        tag: "DESKTOP · MULTI-AGENT",
+        tag: "EXPERIMENTO · MULTI-AGENT",
         filename: "jarvis.app",
         name: "JARVIS",
         description:
@@ -378,8 +370,8 @@ export const es: Dict = {
         filename: "localcenter.app",
         name: "LocalCenter",
         description:
-          "Vertical SaaS para mayoristas en Argentina. 9 clientes pagos · 1 año en producción · integración AFIP completa (WSAA + WSFE). Solo build. NestJS + Angular + SQL Server. Releases semanales, soporte directo.",
-        stack: ["NestJS", "Angular", "SQL Server", "Docker", "Linux"],
+          "Vertical SaaS para mayoristas en Argentina. 9 clientes pagos · +1 año en producción · integración ARCA (ex AFIP) completa (WSAA + WSFE). Solo build. Express + Angular 19 + SQL Server. Releases semanales, soporte directo.",
+        stack: ["Express", "Angular 19", "SQL Server", "Redis", "Docker"],
         metrics: [
           { label: "Clientes pagos", value: "9" },
           { label: "Tiempo en prod", value: "1+ año" },
@@ -441,7 +433,7 @@ export const es: Dict = {
       {
         title: "Integraciones",
         items: [
-          "AFIP facturación electrónica",
+          "Facturación electrónica ARCA (ex AFIP)",
           "Mercado Pago + Stripe",
           "WhatsApp (Baileys + WABA)",
           "Hardware industrial (serial)",
@@ -529,9 +521,27 @@ export const es: Dict = {
         year: "2026",
         tag: "TICKETING · PAYMENTS",
         description:
-          "Plataforma self-service de venta de tickets con cobros, gestión de eventos y burst-deduping server-side.",
-        stack: ["NestJS", "PostgreSQL", "PL/pgSQL", "Mercado Pago"],
+          "Boletería online hecha para un cliente: venta con Mercado Pago, QR en puerta y varias productoras. Sostuvo un evento de 15.000 personas.",
+        stack: ["Express", "Angular 16", "PostgreSQL", "Redis + BullMQ", "Mercado Pago"],
         status: "Live",
+      },
+      {
+        name: "escena",
+        year: "2026",
+        tag: "MARKETPLACE · AI MATCHING",
+        description:
+          "Marketplace hecho para un cliente para contratar artistas y creadores: búsqueda en lenguaje natural, agenda, contratación y pago con Mercado Pago. Demo desplegada.",
+        stack: ["NestJS", "Prisma", "PostgreSQL + pgvector", "React + Vite", "Mercado Pago", "Claude"],
+        status: "Cliente privado",
+      },
+      {
+        name: "core-agencia",
+        year: "2026",
+        tag: "OPERACIONES · MULTI-PAÍS",
+        description:
+          "Plataforma operativa hecha para una agencia con sociedades en Argentina, México y Estados Unidos: facturación, horas, rentabilidad por cliente y gastos en ARS, MXN y USD. Desplegada, en puesta en marcha.",
+        stack: ["NestJS", "React + Vite", "PostgreSQL + RLS", "Drizzle", "Playwright"],
+        status: "Cliente privado",
       },
       {
         name: "agentingk",
@@ -540,16 +550,16 @@ export const es: Dict = {
         description:
           "Sistema multi-tenant de operadores IA conversacionales sobre WhatsApp. Anti-ban, handover humano, failover a WABA oficial.",
         stack: ["Fastify", "Next.js 15", "Baileys", "OpenRouter", "pgvector"],
-        status: "Internal R&D",
+        status: "Cliente privado",
       },
       {
         name: "marketing-engine",
         year: "2026",
-        tag: "MULTI-PLATFORM",
+        tag: "AI · MARKETING",
         description:
-          "Plataforma de marketing con interfaz web, mobile nativa (Flutter + iOS + Android) y orquestación IA para audits de marca.",
-        stack: ["TypeScript", "Flutter", "Swift", "Kotlin", "Python"],
-        status: "Internal R&D",
+          "Community manager con IA para profesionales independientes: escribe con la voz del cliente, arma imágenes, hace aprobar por WhatsApp y publica en Instagram. En vivo con clientes pagando.",
+        stack: ["Fastify", "Drizzle", "PostgreSQL", "React", "Flutter", "Claude"],
+        status: "Live",
       },
       {
         name: "aurus",
@@ -558,7 +568,7 @@ export const es: Dict = {
         description:
           "Sistema de gestión vertical con visualización 3D, UX premium y dashboards en tiempo real.",
         stack: ["TypeScript", "Next.js", "Docker"],
-        status: "Closed beta",
+        status: "Cliente privado · beta",
       },
       {
         name: "app-crossfit",
@@ -567,7 +577,7 @@ export const es: Dict = {
         description:
           "Plataforma de coaching CrossFit con 25+ módulos, 139 ejercicios indexados, nutrición, pagos y analítica.",
         stack: ["TypeScript", "NestJS", "PostgreSQL"],
-        status: "Cliente",
+        status: "Cliente privado",
       },
       {
         name: "localcenter-balanza-agent",
@@ -578,18 +588,9 @@ export const es: Dict = {
         stack: ["Rust", "Tauri 2", "Serial · CMD 1524"],
         status: "Producción",
       },
-      {
-        name: "Mendr",
-        year: "2026",
-        tag: "AUTOPATCH · SENTRY",
-        description:
-          "Concepto de agente que arregla bugs de Sentry automáticamente y los entrega como pull request. Landing + arquitectura.",
-        stack: ["Concept", "Landing", "Mermaid"],
-        status: "Concept",
-      },
     ],
     cta: {
-      label: "Ver los 23 proyectos con detalle",
+      label: "Ver los 22 proyectos con detalle",
       sub: "Por qué los hice, qué decidí, qué aprendí.",
       href: "/proyectos",
     },
@@ -621,8 +622,8 @@ export const es: Dict = {
       },
       {
         tag: "CONSTRUYENDO",
-        label: "Mejorando JARVIS para multi-team coordination",
-        note: "Tauri 2 + Svelte 5 + Tailscale. Open source.",
+        label: "Senior Full Stack en UMA Health",
+        note: "Contrato freelance desde julio 2026, sumado a LocalCenter.",
       },
     ],
   },
@@ -673,7 +674,7 @@ export const es: Dict = {
     attribution: "— mi abuelo, taller mecánico, 1998",
     paragraphs: [
       "Tenía 11 años y trabajaba con mi abuelo en su taller mecánico. Él me ponía a desarmar todo: motores, carburadores, cajas de cambio. Un día le pregunté: «Abuelo, ¿por qué me hacés desarmar todo?» Me miró y me dijo la frase de arriba. Tardé veinte años en entender qué me estaba enseñando.",
-      "El código vino tarde. Recién en 2020, a los 23, agarré JavaScript por mi cuenta. Sin bootcamp, sin universidad, sin mentor — solo la misma lógica del taller aplicada a otra cosa: desarmar hasta entender, después armar mejor. Seis años programando todos los días, dos cobrando por hacerlo.",
+      "El código vino tarde. Recién en 2020, a los 23, agarré JavaScript por mi cuenta. Sin bootcamp ni mentor — solo la misma lógica del taller aplicada a otra cosa: desarmar hasta entender, después armar mejor. En 2024 sumé la carrera de Analista de Sistemas en la UAI, que sigo cursando. Seis años programando todos los días, dos cobrando por hacerlo.",
       "Hoy sigo desarmando cosas, pero ahora son ideas. Las desarmo para entender cómo construirlas. Un equipo que quiere meter IA en su producto pero no sabe por dónde, un vertical que nadie atacó todavía, una idea que existe en la cabeza de alguien pero no en producción — todas son piezas que se pueden imaginar, diseñar y armar desde cero. La lógica del taller sigue intacta: si lo entendés, lo podés hacer.",
       "Pasé por empresas. Me enseñaron a hacer tickets, a esperar specs, a delegar deploys. Aprendí el oficio ahí. Después descubrí que me rinde más solo, cerrando el loop entero. Hace 6 años que construyo productos así, end-to-end. LocalCenter, Sesión, JARVIS — no son features que mantengo, son productos que existen porque los pensé, los diseñé y los lancé yo.",
       "Hoy busco un equipo donde eso valga. No quiero ser el ingeniero que recibe tickets. Quiero ser el que cierra el loop: idea, código, deploy, cliente, feedback, iteración. Si tu producto IA necesita salir del laboratorio y empezar a cobrar, probablemente sea el que buscás.",
@@ -701,40 +702,23 @@ export const es: Dict = {
     title: "Lo que validó el trabajo.",
     items: [
       {
-        year: "2025",
+        year: "2026",
         org: "Kaszek × Anthropic",
         title: "Hackathon AI-native LATAM",
         detail:
-          "Seleccionado entre ~3,000 aplicantes. Construí Sesión en 5 días — sigue activo desde entonces.",
+          "Seleccionado entre ~3,000 aplicantes. Construí Sesión en 5 días. El código es abierto.",
         tag: "BUILDERS · 200/3000",
-        link: { label: "Ver Sesión", href: "https://app.sesion.com.ar" },
+        link: { label: "Ver Sesión", href: "https://github.com/emawritz/sesion" },
       },
       {
         year: "2024",
         org: "LocalCenter",
-        title: "9 clientes pagos · 1 año en producción",
+        title: "9 clientes pagos · +1 año en producción",
         detail:
-          "Vertical SaaS B2B para mayoristas argentinos. Construido solo, end-to-end. Integración AFIP completa, hosting propio, soporte directo al cliente.",
+          "Vertical SaaS B2B para mayoristas argentinos. Construido solo, end-to-end. Integración ARCA completa, hosting propio, soporte directo al cliente.",
         tag: "REVENUE · SOLO BUILD",
         link: { label: "Caso de estudio", href: "#work" },
       },
-    ],
-  },
-  pulse: {
-    eyebrow: "Actividad",
-    title: { lead: "Lo que se está", accent: "shippeando." },
-    updated: "Auto-sync · últimos 30 días",
-    stats: [
-      { value: "47", label: "commits" },
-      { value: "12", label: "deploys a producción" },
-      { value: "3", label: "features shippeadas" },
-    ],
-    events: [
-      { time: "Hoy", label: "Sesión — refactor del onboarding flow + nuevo retention email", repo: "sesion-back" },
-      { time: "Ayer", label: "LocalCenter v2.4 — facturas masivas AFIP en batch", repo: "localcenter-back" },
-      { time: "2 días", label: "JARVIS — sync engine multi-host estable en ATLAS/NOVA/PIXEL", repo: "jarvis" },
-      { time: "Esta semana", label: "Onboarded cliente #9 a LocalCenter", repo: "interno" },
-      { time: "Este mes", label: "Arquitectura nuevo agente IA — orchestration layer con safe-fail", repo: "WIP" },
     ],
   },
   engagement: {
@@ -872,22 +856,23 @@ export const es: Dict = {
         statuses: ["SHIPPED", "REVENUE"],
         name: "BoletoLive",
         tagline:
-          "Plataforma self-service de venta de tickets: gestión de eventos, cobros con Mercado Pago y deduplicación de ráfagas del lado del servidor.",
-        highlight: "Burst-deduping en PL/pgSQL · soporte por WhatsApp con agente IA",
+          "Boletería online para un cliente: venta con Mercado Pago, QR en puerta que rechaza duplicados y panel por productora. Sostuvo un evento de 15.000 personas.",
+        highlight: "Evento de 15.000 personas · idempotencia en Postgres · bot de WhatsApp",
         stack: [
-          "NestJS",
+          "Express",
+          "Angular 16",
           "PostgreSQL",
-          "PL/pgSQL",
+          "Redis + BullMQ",
           "Mercado Pago",
           "Docker",
         ],
         why:
-          "Vender entradas online en Argentina es un problema de picos: no pasa nada durante días y de golpe entran cientos de compras en el minuto que el organizador publica el link. Las plataformas que probé cobraban comisión alta y se caían justo en ese minuto.",
+          "Vender entradas online en Argentina es un problema de picos: no pasa nada durante días y de golpe entran cientos de compras en el minuto que el organizador publica el link. El cliente necesitaba vender sin las comisiones de las plataformas grandes y aguantar ese minuto sin caerse.",
         decisions: [
           {
-            heading: "Deduplicación de ráfagas en la base, no en la app",
+            heading: "La idempotencia vive en la base, no en la app",
             body:
-              "Cuando el usuario tocá dos veces el botón de pagar o el webhook de Mercado Pago llega duplicado, la protección vive en PL/pgSQL. Si la lógica anti-duplicado está en el código de la app, dos instancias en paralelo la esquivan; en la base, la restricción es una sola y no hay carrera que valga.",
+              "Cuando el comprador toca dos veces pagar o el webhook de Mercado Pago llega duplicado, lo frena un índice único en Postgres con ON CONFLICT. Si el chequeo anti-duplicado vive en el código, dos instancias en paralelo lo esquivan; en la base la restricción es una sola.",
           },
           {
             heading: "Mercado Pago en lugar de Stripe",
@@ -909,18 +894,18 @@ export const es: Dict = {
         category: "ai",
         size: "big",
         year: "2026",
-        statuses: ["WIP", "LAB"],
+        statuses: ["SHIPPED", "REVENUE"],
         name: "marketing-engine",
         tagline:
           "Plataforma que reemplaza al community manager con IA: analiza la marca, genera el contenido visual, publica y aprende. El cliente aprueba desde WhatsApp con un tap.",
         highlight: "Sonnet estrategia + Haiku ejecución · ~$3.60 USD/mes de IA para 20 clientes",
         stack: [
+          "Fastify + Drizzle",
+          "PostgreSQL + Redis",
+          "React",
           "Flutter + Riverpod",
-          "TypeScript",
           "Claude Sonnet + Haiku",
           "WhatsApp",
-          "Python",
-          "Docker",
         ],
         why:
           "Coaches, nutricionistas, gastronómicos y emprendedores argentinos necesitan presencia en redes y no pueden pagar un community manager. Tampoco quieren aprender marketing ni abrir otra app. La propuesta es que abran WhatsApp a la mañana, aprueben su post con un tap, y a la noche reciban las métricas.",
@@ -959,7 +944,7 @@ export const es: Dict = {
         statuses: ["SHIPPED", "REVENUE"],
         name: "app-crossfit",
         tagline:
-          "Plataforma de coaching CrossFit con portal de coach y de alumno, generador de WODs, motor de recomendaciones, nutrición, pagos y analítica. 139 ejercicios indexados.",
+          "Hecho para un cliente privado. Plataforma de coaching CrossFit con portal de coach y de alumno, generador de WODs, motor de recomendaciones, nutrición, pagos y analítica. 139 ejercicios indexados.",
         highlight: "Monorepo Turborepo · 139 ejercicios · portal doble coach/alumno",
         stack: [
           "Next.js 15 + React 19",
@@ -1005,9 +990,9 @@ export const es: Dict = {
         statuses: ["WIP"],
         name: "aurus",
         tagline:
-          "Sistema de gestión vertical con visualización 3D del espacio y dashboards en tiempo real. En beta cerrada.",
+          "Hecho para un cliente privado. Sistema de gestión vertical con visualización 3D del espacio y dashboards en tiempo real. En beta cerrada.",
         highlight: "Visualización 3D + dashboards en vivo · beta cerrada",
-        stack: ["TypeScript", "Next.js", "Docker"],
+        stack: ["Next.js 16", "React 19", "Prisma", "PostgreSQL", "Three.js", "Cloudinary", "Tailwind v4"],
         why:
           "Los sistemas de gestión de este vertical muestran el estado en tablas. Pero el operador piensa en el espacio físico, no en filas: quiere ver dónde está cada cosa, no leer una lista ordenada por identificador.",
         decisions: [
@@ -1034,13 +1019,14 @@ export const es: Dict = {
         statuses: ["WIP"],
         name: "autopay",
         tagline:
-          "Conciliación automática de cobros por transferencia bancaria. Menos de 1% de costo contra 4–7% que cobran las pasarelas. Multi-tenant, con dashboard y API.",
-        highlight: "<1% vs 4–7% de pasarelas · 0 comprobantes revisados a mano",
+          "Hecho para un cliente privado, en validación. Conciliación automática de cobros por transferencia bancaria. Menos de 1% de costo contra 4–7% que cobran las pasarelas. Multi-tenant, con dashboard y API.",
+        highlight: "Monto con centavos únicos · confirma con la plata que entró, no con la foto",
         stack: [
-          "Postgres 18 + Drizzle",
+          "Express",
+          "Postgres 18",
           "BullMQ + Redis",
+          "React",
           "Claude SDK",
-          "Baileys",
           "Docker",
           "argon2 + secretbox",
         ],
@@ -1170,7 +1156,7 @@ export const es: Dict = {
         statuses: ["SHIPPED"],
         name: "Siena · Abastecimiento",
         tagline:
-          "Reportes de centros de acopio en Venezuela que se publican automáticamente a un canal de WhatsApp de vía única. PWA con login para los responsables, bot para la distribución.",
+          "Proyecto voluntario para ayudar después del terremoto en Venezuela. Reportes de centros de acopio en Venezuela que se publican automáticamente a un canal de WhatsApp de vía única. PWA con login para los responsables, bot para la distribución.",
         highlight: "PWA + canal WhatsApp de vía única · Fastify + SQLite",
         stack: ["Fastify", "SQLite", "Baileys", "PWA", "pino"],
         why:
@@ -1204,8 +1190,8 @@ export const es: Dict = {
         statuses: ["SHIPPED"],
         name: "Auditoría IA — grupo retail",
         tagline:
-          "Paquete de auditoría IA para un grupo retail argentino: tres marcas, 60 puntos de venta. Reducir tiempo operativo, escalar e-commerce y desplegar agentes con supervisión humana.",
-        highlight: "60 locales · 10 documentos · portfolio de agentes + governance HITL",
+          "Paquete de auditoría IA para un grupo retail argentino. Reducir tiempo operativo, escalar e-commerce y desplegar agentes con supervisión humana.",
+        highlight: "10 documentos · portfolio de agentes + governance HITL",
         stack: [
           "Typst",
           "Mapeo de procesos",
@@ -1214,7 +1200,7 @@ export const es: Dict = {
           "Modelo de ROI",
         ],
         why:
-          "Un grupo con tres marcas y sesenta locales no necesita que alguien le instale un chatbot. Necesita saber qué procesos consumen tiempo, cuáles se pueden delegar a un agente, cuáles no se pueden delegar nunca, y cómo se supervisa lo que sí. Ese diagnóstico es el trabajo previo a escribir una línea de código.",
+          "Un grupo retail con muchos locales no necesita que alguien le instale un chatbot. Necesita saber qué procesos consumen tiempo, cuáles se pueden delegar a un agente, cuáles no se pueden delegar nunca, y cómo se supervisa lo que sí. Ese diagnóstico es el trabajo previo a escribir una línea de código.",
         decisions: [
           {
             heading: "Mapa de procesos antes que portfolio de agentes",
@@ -1270,10 +1256,10 @@ export const es: Dict = {
         category: "rnd",
         size: "small",
         year: "2026",
-        statuses: ["WIP", "LAB"],
+        statuses: ["LAB"],
         name: "ReelForge",
         tagline:
-          "Aprende el patrón de diseño de un short de referencia y genera nuevos que replican su estilo. Stack de media local y gratuito, Claude Code como cerebro, render con HyperFrames.",
+          "Experimento personal. Aprende el patrón de diseño de un short de referencia y genera nuevos que replican su estilo. Stack de media local y gratuito, Claude Code como cerebro, render con HyperFrames.",
         highlight: "stack de media 100% local · Claude Code + HyperFrames",
         stack: ["Python", "Node", "HyperFrames", "ffmpeg", "Claude Code"],
         why:
@@ -1327,11 +1313,11 @@ export const es: Dict = {
         slug: "sesion",
         category: "saas",
         size: "big",
-        year: "2025",
+        year: "2026",
         statuses: ["SHIPPED", "WIP"],
         name: "Sesión",
         tagline:
-          "SaaS de gestión para psicólogos independientes. Construido en 5 días durante el hackathon Kaszek × Anthropic 2025.",
+          "SaaS de gestión para psicólogos independientes. Construido en 5 días durante el hackathon Kaszek × Anthropic 2026.",
         highlight: "200/3000 builders · 5 días · $0.14 por paciente",
         stack: [
           "SvelteKit",
@@ -1343,8 +1329,7 @@ export const es: Dict = {
           "Claude Opus",
         ],
         links: [
-          { label: "Live app", href: "https://app.sesion.com.ar" },
-          { label: "Landing", href: "https://sesion.com.ar" },
+          { label: "GitHub", href: "https://github.com/emawritz/sesion" },
         ],
         why:
           "Mi terapeuta me contó que pasaba 3 horas por semana cargando turnos, facturas y notas en cuatro herramientas distintas. Vi un vertical maduro sin SaaS argentino decente — los que existen son carísimos o están podridos por dentro. Cuando salió la convocatoria del hackathon Kaszek × Anthropic, fue la excusa: 5 días, deadline real, era ahora o nunca.",
@@ -1384,16 +1369,17 @@ export const es: Dict = {
         statuses: ["SHIPPED", "REVENUE"],
         name: "LocalCenter",
         tagline:
-          "Vertical SaaS B2B para comerciantes mayoristas en Argentina. 9 clientes pagos, 1 año en producción, integración AFIP completa (WSAA + WSFE).",
-        highlight: "9 clientes · 1 año en prod · AFIP WSAA + WSFE",
+          "Vertical SaaS B2B para comerciantes mayoristas en Argentina. 9 clientes pagos, en producción desde 2025, integración ARCA (ex AFIP) completa (WSAA + WSFE).",
+        highlight: "9 clientes · en prod desde 2025 · ARCA WSAA + WSFE",
         stack: [
-          "Angular 17",
-          "NestJS",
+          "Express",
+          "Drizzle",
           "SQL Server",
-          "AFIP WSAA",
-          "AFIP WSFE",
-          "Tailwind",
-          "Angular Material",
+          "Redis + BullMQ",
+          "Angular 19",
+          "Next.js 16",
+          "Tauri 2 + Rust",
+          "ARCA WSAA + WSFE",
         ],
         links: [{ label: "App principal", href: "#" }],
         why:
@@ -1405,14 +1391,14 @@ export const es: Dict = {
               "Los clientes de mi viejo ya usaban Excel + Office y vivían en el ecosistema Microsoft. Reducir fricción cultural era más importante que el «mejor stack». Cuando el cliente necesita un export, sale directo a .xlsx sin convertir nada.",
           },
           {
-            heading: "Angular 17 con Material",
+            heading: "Angular con Material (hoy Angular 19)",
             body:
               "Tenía componentes Angular Material reutilizables de otro proyecto. La velocidad de empezar pesó más que la pureza del framework. En 2 semanas tenía CRUD de productos, clientes, facturas y stock funcionando.",
           },
           {
-            heading: "AFIP: cola Redis con retry exponencial",
+            heading: "ARCA: cola Redis con retry exponencial",
             body:
-              "La integración con AFIP (WSAA + WSFE) es lo más doloroso del producto. Tickets de acceso que vencen cada 12 horas, rate limits agresivos (3 req/s), errores 8001 sin documentar. Resolución: cola Redis que guarda cada facturación pendiente y reintenta con backoff exponencial. Si AFIP está caído, el cliente factura igual y el sistema sync cuando vuelve.",
+              "La integración con ARCA, ex AFIP (WSAA + WSFE) es lo más doloroso del producto. Tickets de acceso que vencen cada 12 horas, rate limits agresivos (3 req/s), errores 8001 sin documentar. Resolución: cola Redis que guarda cada facturación pendiente y reintenta con backoff exponencial. Si ARCA está caído, el cliente factura igual y el sistema sync cuando vuelve.",
           },
           {
             heading: "Hosting propio en VPS argentino",
@@ -1435,22 +1421,24 @@ export const es: Dict = {
         slug: "jarvis",
         category: "ai",
         size: "med",
-        year: "2024 — presente",
-        statuses: ["WIP", "LAB"],
+        year: "2026",
+        statuses: ["LAB"],
         name: "JARVIS",
         tagline:
-          "Sistema multi-máquina para orquestar agentes Claude Code en mi setup local. Cuatro máquinas, cuatro cuentas, un solo cerebro.",
+          "Experimento personal: orquestar agentes Claude Code en mi setup local. Cuatro máquinas, cuatro cuentas, un solo cerebro.",
         highlight: "4 máquinas · ATLAS · NOVA · PIXEL · NOMAD",
         stack: [
+          "Tauri 2",
+          "Rust",
+          "Svelte 5",
           "Bash",
-          "Node.js",
           "tmux",
           "SSH",
           "Tailscale",
           "Claude Code SDK",
           "macOS · Pop!_OS · Windows 11",
         ],
-        links: [],
+        links: [{ label: "Landing", href: "https://jarvis-490206.web.app/" }, { label: "GitHub", href: "https://github.com/emawritz/share-sharvis" }],
         why:
           "Cuando empecé a usar Claude Code en serio me di cuenta que en un día llenaba el context window de una sola cuenta. La solución obvia (pagar más) no resolvía el cuello de botella real: yo no podía pensar en cuatro problemas simultáneos. JARVIS es el sistema que arma cuatro agentes paralelos, cada uno con su cuenta, atacando partes distintas del mismo problema, y los sincroniza al final de cada ronda.",
         decisions: [
@@ -1482,84 +1470,104 @@ export const es: Dict = {
         ],
       },
       {
-        slug: "atlas-fleet",
-        category: "quant",
+        slug: "escena",
+        category: "saas",
         size: "big",
         year: "2026",
-        statuses: ["SHIPPED", "WIP"],
-        name: "atlas-fleet",
+        statuses: ["WIP"],
+        name: "Escena",
         tagline:
-          "Flota de 13 trading bots con nombres Marvel sobre Polymarket. Multi-strategy: weather ensemble, bonds, market making, whale-copy, contrarian, arbitrage Polymarket vs Kalshi. V2.0 con circuit breakers, atomic state y heartbeats.",
-        highlight: "13 bots · Avellaneda-Stoikov MM · circuit breakers · v2.0",
-        stack: [
-          "Node.js",
-          "Polymarket CLOB",
-          "WebSocket",
-          "Claude",
-          "Telegram",
-          "Docker",
-          "PM2",
-        ],
+          "Hecho para un cliente privado. Marketplace para contratar artistas para eventos y creadores de contenido para marcas, en un solo catálogo: búsqueda en lenguaje natural, agenda, contratación, pago con Mercado Pago, chat y reputación. Demo desplegada.",
+        highlight: "Matching en lenguaje natural · Mercado Pago marketplace · 20 ADRs",
+        stack: ["TypeScript", "NestJS 11", "Prisma", "PostgreSQL 16 + pgvector", "Redis", "React 19 + Vite", "Mercado Pago", "Claude", "Vitest + Testcontainers"],
         links: [],
         why:
-          "Los mercados de predicción son uno de los pocos lugares donde un retail tiene edge si pone trabajo. Polymarket en particular tiene libros líquidos, fees bajos y una superficie de información gigante que las casas grandes no miran. Lo que arranqué como un script de 200 líneas terminó siendo una flota de bots especializados — cada uno con su rol claro — porque resolver «predicción + ejecución + riesgo + arbitraje» con un solo agente es engineering malo.",
+          "Contratar un artista o un creador hoy es buscar por Instagram, preguntar disponibilidad por WhatsApp y pagar por transferencia sin garantías. Escena junta las dos puntas: quien contrata describe lo que necesita y recibe perfiles disponibles con el motivo escrito; el talento tiene agenda, cobro y reputación en un solo lugar.",
         decisions: [
           {
-            heading: "Naming Marvel + roles fijos",
+            heading: "La base filtra, el modelo explica",
             body:
-              "Cada bot tiene un nombre Marvel y un rol único. TONY orquesta. JARVIS escanea news (RSS, Reddit, Twitter, CoinGecko). FRIDAY mira WebSocket prices + whales. VISION aprende y genera wisdom. XAVIER coachea a cada bot. STEVE corre weather ensemble (GFS/ICON/ECMWF). REED juega bonds (compra cerca-certeza a 93-99c). QUILL hace market making con Avellaneda-Stoikov. STRANGE arbitraje Polymarket vs Kalshi. Los nombres no son cosméticos — me obligan a separar responsabilidades.",
+              "La disponibilidad, el rubro y el presupuesto los filtra PostgreSQL. Claude sólo redacta por qué encaja cada perfil que ya pasó el filtro. En la demo, con la disponibilidad como penalización, el mejor candidato salía primero aunque tuviera la fecha ocupada, y el texto lo justificaba de forma convincente.",
           },
           {
-            heading: "RiskManager con state atómico",
+            heading: "Idempotencia de punta a punta",
             body:
-              "Drawdown limits, correlación entre posiciones, circuit breakers per-domain (CLOSED → OPEN → HALF_OPEN como Hystrix). El RiskManager es la única forma de tocar capital. Si la máquina muere mid-trade, write→verify→rename garantiza que no quede en estado inconsistente.",
+              "Clave de idempotencia en la creación de ofertas, en el webhook de Mercado Pago (no sólo en la fila: en los efectos) y en las llamadas salientes de cobro y reembolso. Los estados son transiciones validadas, no listas de valores.",
           },
           {
-            heading: "Heartbeat + preflight",
+            heading: "La carrera por una fecha",
             body:
-              "Cada bot manda heartbeat al orchestrator. Si uno muere, TONY lo restarta. Antes de cualquier launch, preflight valida env vars, disk space, red, dependencias. Aprendí construyendo esto: un sistema que no se mata solo se muere sucio.",
+              "Dos ofertas por la misma fecha las resuelve un EXCLUDE USING gist en Postgres. El deadlock entre las dos inserciones se reintenta en la unidad de trabajo y llega al usuario como «esa fecha ya está tomada», no como un 500.",
           },
           {
-            heading: "Telegram para todo el monitoring",
+            heading: "Sin retención de fondos en v1",
             body:
-              "Cero dashboard al principio. Solo Telegram bot (@atlas_fleet_lauti_bot) que tira eventos críticos: fills, drawdowns, circuit-breaks. Mucho más eficiente que abrir 5 pestañas a las 3 AM cuando algo se prende fuego.",
+              "El split de Mercado Pago reparte al momento del pago, no retiene hasta el cumplimiento, y retener plata de terceros es actividad regulada. La v1 cobra con split y deja la retención para cuando haya acuerdo comercial.",
+          },
+          {
+            heading: "Presupuesto de IA que corta",
+            body:
+              "Límite por plan y además un tope global de la plataforma que se lee y corta. Un costo que se registra y nadie mira avisa recién con la factura.",
           },
         ],
         lessons: [
-          "Separar bots por rol único es 5x más fácil de razonar que un super-agente. La regla: si dos bots se comunican mucho, probablemente son uno solo.",
-          "Defensive programming no es opcional cuando hay plata real en juego. Atomic state, circuit breakers y preflight no son sobrecarga — son las únicas razones por las que el sistema corre sin supervisión.",
-          "Los nombres importan. El día que renombré PEPPER (stocks ARG/MERVAL) le entendí el rol. Antes era «el bot del mercado argentino» y no terminaba de cuajar.",
+          "Un resultado equivocado con una explicación creíble es peor que un error visible. Lo duro lo decide la base.",
+          "Idempotencia de almacenamiento no es idempotencia de proceso: un ON CONFLICT DO UPDATE re-ejecuta los efectos en cada reintento.",
+          "Un deadlock intermitente en un test no es un flake: era la carrera real entre dos clientes por la misma fecha.",
         ],
       },
       {
-        slug: "atlas-fleet-nautilus",
-        category: "quant",
-        size: "small",
+        slug: "core-agencia",
+        category: "saas",
+        size: "big",
         year: "2026",
-        statuses: ["WIP"],
-        name: "atlas-fleet-nautilus",
+        statuses: ["SHIPPED", "WIP"],
+        name: "Core Agencia",
         tagline:
-          "Port de atlas-fleet a NautilusTrader (Python). 1935 tests, 81.63% coverage, mypy clean, ruff clean. 3 strategies activas, 5 safeguards production-grade.",
-        highlight: "1935 tests · 81% coverage · mypy + ruff clean",
-        stack: ["Python 3.13", "NautilusTrader", "uv", "pytest", "mypy", "ruff"],
+          "Hecha para un cliente privado. Plataforma operativa de una agencia con sociedades en Argentina, México y Estados Unidos: cuánto se facturó, en qué se va el tiempo del equipo y qué cliente está en rojo, en ARS, MXN y USD. Desplegada en producción, en puesta en marcha.",
+        highlight: "3 países · 3 monedas · PostgreSQL con RLS · e2e con Playwright",
+        stack: [
+          "TypeScript",
+          "Turborepo",
+          "NestJS",
+          "React 19 + Vite",
+          "PostgreSQL 16 + RLS",
+          "Drizzle",
+          "better-auth",
+          "Zod",
+          "Playwright",
+          "MCP",
+          "Coolify",
+        ],
         links: [],
         why:
-          "JS está bien para prototypear pero NautilusTrader es la única plataforma open-source seria para event-driven trading. Type safety total, backtest determinista, paper/live con la misma codebase. Migrar atlas-fleet a NautilusTrader es el siguiente paso para que el sistema sea defensible.",
+          "La agencia contestaba con planillas sueltas las preguntas que más importan: cuánto se facturó, cuánto cuesta cada cliente en horas y cuál deja de ser rentable. Con tres sociedades y tres monedas, cada número se armaba a mano y nadie lo podía rehacer. Core Agencia no es un CRM ni un gestor de tareas: es el lugar donde esos números salen con un origen que se puede verificar. Pensada para unas 35 personas y 30 clientes.",
         decisions: [
           {
-            heading: "5 safeguards de defense-in-depth",
+            heading: "Aislamiento en la base, no en el código",
             body:
-              "Wallet spend caps, circuit breaker, pre-submit simulation, deadline enforcement y isolated private-key handling. Live mode está detrás de un flag y dormant hasta que el operador firme kernel-validation.",
+              "PostgreSQL 16 con Row Level Security. La app se conecta con un rol sin superusuario y sin BYPASSRLS, y un check falla si la conexión apunta a un superusuario: con ese rol, ninguna política filtraría nada. Auditoría, logs de personas y costos son tablas append-only con políticas partidas y revoke de update y delete.",
           },
           {
-            heading: "Coverage como contrato",
+            heading: "Reglas de negocio sin base ni HTTP",
             body:
-              "1935 tests no son ego — son la única forma de migrar sin destruir el legacy. Cada strategy del JS tiene un test golden que matchea outputs antes/después. Si rompo algo, sé exactamente qué.",
+              "Monorepo con Turborepo: UI en React 19 + Vite, API en NestJS, worker para sincronizar Ads y cierres, servidor MCP para operar el sistema desde un agente. Las reglas viven en un paquete de dominio puro que se prueba corriéndolo, con 44 restricciones numeradas que atraviesan todo el sistema.",
+          },
+          {
+            heading: "Pruebas que ejecutan, no que simulan",
+            body:
+              "Sin Jest ni Vitest: cada pieza que se puede romper en silencio trae un self-check que la ejecuta de verdad. El e2e con Playwright levanta una base PostgreSQL descartable y recorre empleado, cliente, contrato, proyecto, tareas, horas, cierre, gastos y propuesta con dos sesiones de navegador.",
+          },
+          {
+            heading: "Equipo de agentes con roles fijos",
+            body:
+              "La construí con un equipo de agentes de IA con roles fijos (producto, frontend, backend y QA) orquestados en Orca. QA valida cada entrega con el recorrido e2e antes de que pase a main.",
           },
         ],
         lessons: [
-          "Migrar es 3x más difícil que construir. Cada decisión vieja tiene un por qué que descubrís mid-port.",
-          "El test suite es lo más caro y lo más valioso. Sin él, no me animaba a tocar nada.",
+          "RLS no protege nada si la app se conecta como superusuario. Hay que chequear el rol, no confiar en las políticas.",
+          "Un número que lee el dueño para decidir necesita un origen que se pueda rehacer. Si no, se discute el número y no la decisión.",
+          "Con agentes de IA, la verificación es el cuello de botella. Sin un QA que corra el recorrido real, avanzar rápido es avanzar a ciegas.",
         ],
       },
       {
@@ -1570,7 +1578,7 @@ export const es: Dict = {
         statuses: ["WIP"],
         name: "Agentingk",
         tagline:
-          "Sistema multi-tenant de operadores IA conversacionales sobre WhatsApp. Multi-línea, anti-ban, handover humano, failover a WABA oficial. Reemplaza operadores en contact centers.",
+          "Hecho para un cliente privado. Sistema multi-tenant de operadores IA conversacionales sobre WhatsApp. Multi-línea, anti-ban, handover humano, failover a WABA oficial. Reemplaza operadores en contact centers.",
         highlight: "Turborepo · Postgres+pgvector · Baileys / OpenWA / WABA",
         stack: [
           "TypeScript",
@@ -1613,37 +1621,6 @@ export const es: Dict = {
           "Operar sobre canales hostiles (Baileys + WhatsApp no oficial) es una guerra constante. El failover a WABA no es opcional — es el plan B obligatorio.",
           "Multi-tenant es 4x más difícil que single-tenant. Cada cliente tiene su KB, sus líneas, sus operadores, sus prompts. Si no tenés isolation buena, un error rompe todo.",
           "RAG híbrido (vector + tsvector) supera a vector puro en español argentino. Las consultas tipo «cuanto cuesta el caño de 1/2 cromado» mezclan substring matching con embeddings.",
-        ],
-      },
-      {
-        slug: "mendr",
-        category: "ai",
-        size: "med",
-        year: "2026",
-        statuses: ["IDEA", "LAB"],
-        name: "Mendr",
-        tagline:
-          "El bug entra a Sentry → sale como pull request. Auto-fix de bugs en producción con Claude SDK. 5 niveles de autonomía: desde comentario hasta push directo en hotfix.",
-        highlight: "5 niveles de autonomía · Claude SDK · Sentry webhook → PR",
-        stack: ["Claude Agent SDK", "Next.js", "Redis + BullMQ", "GitHub API", "Sentry webhook"],
-        links: [],
-        why:
-          "Cada equipo tiene un on-call que se despierta a las 3 AM por bugs que se podrían arreglar con 10 líneas de código. El 70% son bugs de regresión que el agente puede diagnosticar mejor que un humano dormido. Mendr es la idea: el primer line of defense de tu on-call es una IA.",
-        decisions: [
-          {
-            heading: "5 niveles de autonomía como contrato",
-            body:
-              "Nivel 0: comentario en Sentry. Nivel 1: PR draft. Nivel 2: PR + tests verdes. Nivel 3: PR auto-merge si bajo riesgo. Nivel 4: push directo a hotfix branch. El equipo elige el nivel por repo. La confianza se gana, no se asume.",
-          },
-          {
-            heading: "Claude Agent SDK como runtime",
-            body:
-              "El agente clona el repo, lee el stack trace, identifica el archivo culpable, propone un fix y corre los tests. Sandbox por tenant. Sin output streamed al cliente — el agente trabaja en silencio y entrega el resultado.",
-          },
-        ],
-        lessons: [
-          "La idea nació mirando errores recurrentes de AFIP en LocalCenter — los mismos patrones de bug ocurriendo de noche y resolviéndose en 10 minutos a la mañana. Si un agente puede ver el patrón, debería poder proponer el fix.",
-          "Ideas que se construyen para vos mismo son las que mejor entendés. Mendr nace de mi frustración operando productos, no de un pitch deck.",
         ],
       },
       {
@@ -1707,10 +1684,10 @@ export const es: Dict = {
         category: "rnd",
         size: "big",
         year: "2026",
-        statuses: ["IDEA", "WIP"],
+        statuses: ["LAB"],
         name: "Lume",
         tagline:
-          "«Diseñá webs como en Canva. Publicá código como un senior.» Multi-Modal Generative Web Design (MMGD). Conversación con IA + edición visual → código limpio Astro/Next + Tailwind.",
+          "Experimento personal. «Diseñá webs como en Canva. Publicá código como un senior.» Multi-Modal Generative Web Design (MMGD). Conversación con IA + edición visual → código limpio Astro/Next + Tailwind.",
         highlight: "PRD completo · 7 docs · prototype Next.js",
         stack: ["Next.js", "Astro", "Tailwind v4", "Claude / GPT", "TipTap-like editor"],
         links: [],
@@ -1820,7 +1797,7 @@ export const es: Dict = {
       { label: "LinkedIn", href: "https://www.linkedin.com/in/emanuel-cejas/" },
       { label: "Email", href: "mailto:emanuel.cejas.ar@gmail.com" },
       { label: "Duvaltech", href: "https://duvaltech.com.ar" },
-      { label: "Sesión", href: "https://app.sesion.com.ar" },
+      { label: "Sesión", href: "https://github.com/emawritz/sesion" },
     ],
   },
   footer: {
@@ -1838,7 +1815,7 @@ export const en: Dict = {
   meta: {
     title: "Emanuel Cejas — Senior Product Engineer",
     description:
-      "Senior Product Engineer building vertical SaaS and AI agents, end-to-end. USD remote. Top 200/3000 builders at the Kaszek × Anthropic 2025 hackathon.",
+      "Senior Product Engineer building vertical SaaS and AI agents, end-to-end. USD remote. Top 200/3000 builders at the Kaszek × Anthropic 2026 hackathon.",
   },
   menubar: {
     name: "Emanuel Cejas",
@@ -1869,13 +1846,13 @@ export const en: Dict = {
     bookCall: "Book a call",
     github: "See work on GitHub",
     linkedin: "LinkedIn",
-    eyebrow: "Senior Product Engineer · Kaszek × Anthropic 2025",
+    eyebrow: "Senior Product Engineer · Kaszek × Anthropic 2026",
     name: "Emanuel.",
     statement: {
       lead: "I build products end-to-end.",
       tail: "From idea to paying customers.",
     },
-    proofs: ["$0.14 / patient · measured in prod", "Sesión live", "Kaszek × Anthropic"],
+    proofs: ["$0.14 / patient · measured cost", "Sesión · open source", "Kaszek × Anthropic"],
     scrollCue: "Start with the work",
   },
   kaszek: {
@@ -1919,14 +1896,13 @@ export const en: Dict = {
         metrics: [
           { label: "Cost / patient", value: "$0.14" },
           { label: "Crisis latency", value: "< 3 s" },
-          { label: "Status", value: "Live" },
+          { label: "Status", value: "Hackathon demo" },
         ],
-        link: { label: "app.sesion.com.ar", href: "https://app.sesion.com.ar" },
-        github: "https://github.com/emawritz/sesion",
+        link: { label: "GitHub", href: "https://github.com/emawritz/sesion" },
       },
       {
         index: "02",
-        tag: "DESKTOP · MULTI-AGENT",
+        tag: "EXPERIMENTO · MULTI-AGENT",
         filename: "jarvis.app",
         name: "JARVIS",
         description:
@@ -1945,8 +1921,8 @@ export const en: Dict = {
         filename: "localcenter.app",
         name: "LocalCenter",
         description:
-          "Vertical SaaS for wholesale businesses in Argentina. 9 paying clients · 1 year in production · full AFIP integration (WSAA + WSFE). Solo build. NestJS + Angular + SQL Server. Weekly releases, direct support.",
-        stack: ["NestJS", "Angular", "SQL Server", "Docker", "Linux"],
+          "Vertical SaaS for wholesale businesses in Argentina. 9 paying clients · 1+ year in production · full ARCA (formerly AFIP) integration (WSAA + WSFE). Solo build. Express + Angular 19 + SQL Server. Weekly releases, direct support.",
+        stack: ["Express", "Angular 19", "SQL Server", "Redis", "Docker"],
         metrics: [
           { label: "Paying clients", value: "9" },
           { label: "Time in prod", value: "1+ year" },
@@ -2008,7 +1984,7 @@ export const en: Dict = {
       {
         title: "Integrations",
         items: [
-          "AFIP electronic invoicing",
+          "ARCA (formerly AFIP) e-invoicing",
           "Mercado Pago + Stripe",
           "WhatsApp (Baileys + WABA)",
           "Industrial hardware (serial)",
@@ -2096,9 +2072,27 @@ export const en: Dict = {
         year: "2026",
         tag: "TICKETING · PAYMENTS",
         description:
-          "Self-service ticketing platform with payments, event management, and server-side burst-deduping.",
-        stack: ["NestJS", "PostgreSQL", "PL/pgSQL", "Mercado Pago"],
+          "Online ticketing built for a client: Mercado Pago checkout, QR at the door and multiple promoters. Handled a 15,000-person event.",
+        stack: ["Express", "Angular 16", "PostgreSQL", "Redis + BullMQ", "Mercado Pago"],
         status: "Live",
+      },
+      {
+        name: "escena",
+        year: "2026",
+        tag: "MARKETPLACE · AI MATCHING",
+        description:
+          "Marketplace built for a client to hire artists and creators: natural-language search, calendar, booking and Mercado Pago payments. Deployed demo.",
+        stack: ["NestJS", "Prisma", "PostgreSQL + pgvector", "React + Vite", "Mercado Pago", "Claude"],
+        status: "Private client",
+      },
+      {
+        name: "core-agencia",
+        year: "2026",
+        tag: "OPERATIONS · MULTI-COUNTRY",
+        description:
+          "Operations platform built for an agency with companies in Argentina, Mexico and the US: invoicing, hours, per-client profitability and expenses in ARS, MXN and USD. Deployed, being rolled out.",
+        stack: ["NestJS", "React + Vite", "PostgreSQL + RLS", "Drizzle", "Playwright"],
+        status: "Private client",
       },
       {
         name: "agentingk",
@@ -2107,16 +2101,16 @@ export const en: Dict = {
         description:
           "Multi-tenant conversational AI operators over WhatsApp. Anti-ban, human handover, failover to official WABA.",
         stack: ["Fastify", "Next.js 15", "Baileys", "OpenRouter", "pgvector"],
-        status: "Internal R&D",
+        status: "Private client",
       },
       {
         name: "marketing-engine",
         year: "2026",
-        tag: "MULTI-PLATFORM",
+        tag: "AI · MARKETING",
         description:
-          "Marketing platform with web UI, native mobile (Flutter + iOS + Android), and AI orchestration for brand audits.",
-        stack: ["TypeScript", "Flutter", "Swift", "Kotlin", "Python"],
-        status: "Internal R&D",
+          "AI community manager for independent professionals: writes in the client's voice, builds the images, gets approval over WhatsApp and publishes to Instagram. Live with paying clients.",
+        stack: ["Fastify", "Drizzle", "PostgreSQL", "React", "Flutter", "Claude"],
+        status: "Live",
       },
       {
         name: "aurus",
@@ -2125,7 +2119,7 @@ export const en: Dict = {
         description:
           "Vertical management system with 3D visualization, premium UX, and real-time dashboards.",
         stack: ["TypeScript", "Next.js", "Docker"],
-        status: "Closed beta",
+        status: "Private client · beta",
       },
       {
         name: "app-crossfit",
@@ -2134,7 +2128,7 @@ export const en: Dict = {
         description:
           "CrossFit coaching platform with 25+ modules, 139 indexed exercises, nutrition, payments, and analytics.",
         stack: ["TypeScript", "NestJS", "PostgreSQL"],
-        status: "Client",
+        status: "Private client",
       },
       {
         name: "localcenter-balanza-agent",
@@ -2145,18 +2139,9 @@ export const en: Dict = {
         stack: ["Rust", "Tauri 2", "Serial · CMD 1524"],
         status: "Production",
       },
-      {
-        name: "Mendr",
-        year: "2026",
-        tag: "AUTOPATCH · SENTRY",
-        description:
-          "Concept for an agent that fixes Sentry bugs automatically and delivers them as a pull request. Landing + architecture.",
-        stack: ["Concept", "Landing", "Mermaid"],
-        status: "Concept",
-      },
     ],
     cta: {
-      label: "Read all 23 projects in depth",
+      label: "Read all 22 projects in depth",
       sub: "Why I built them, what I decided, what I learned.",
       href: "/en/projects",
     },
@@ -2168,7 +2153,7 @@ export const en: Dict = {
     items: [
       {
         tag: "MAINTAINING",
-        label: "LocalCenter — 9 clients who call me when AFIP goes down",
+        label: "LocalCenter — 9 clients who call me when ARCA goes down",
         note: "A Friday at 7 PM. I fix it anyway. Weekly releases, direct WhatsApp support.",
       },
       {
@@ -2188,8 +2173,8 @@ export const en: Dict = {
       },
       {
         tag: "BUILDING",
-        label: "JARVIS v0.2 — agent coordination across 4 machines",
-        note: "So a dev team can share Claude Code without stepping on each other. Open source.",
+        label: "Senior Full Stack at UMA Health",
+        note: "Freelance contract since July 2026, alongside LocalCenter.",
       },
     ],
   },
@@ -2240,7 +2225,7 @@ export const en: Dict = {
     attribution: "— my grandfather, mechanic's shop, 1998",
     paragraphs: [
       "I was 11 and I worked with my grandfather at his mechanic's shop. He had me take apart everything: engines, carburetors, gearboxes. One day I asked him: «Grandpa, why do you make me take apart everything?» He looked at me and said the line above. It took me twenty years to understand what he was teaching me.",
-      "Code came late. Not until 2020, at 23, did I pick up JavaScript on my own. No bootcamp, no university, no mentor — just the same shop logic applied to a different thing: take it apart until you get it, then put it back together better. Six years coding every day, two getting paid for it.",
+      "Code came late. Not until 2020, at 23, did I pick up JavaScript on my own. No bootcamp, no mentor — just the same shop logic applied to a different thing: take it apart until you get it, then put it back together better. In 2024 I started a Systems Analyst degree at UAI, which I'm still taking. Six years coding every day, two getting paid for it.",
       "Today I'm still taking things apart, but now they're ideas. I take them apart to understand how to build them. A team that wants to add AI to their product but doesn't know where to start, a vertical no one attacked yet, an idea that exists in someone's head but not in production — they're all pieces you can imagine, design and build from scratch. The shop logic still holds: if you understand it, you can make it.",
       "I worked at companies. They taught me to write tickets, wait for specs, hand off deploys. I learned the craft there. Then I found I move faster solo, closing the full loop. For the past 6 years I've been building products that way, end-to-end. LocalCenter, Sesión, JARVIS — they're not features I maintain, they're products that exist because I thought them, designed them, and shipped them.",
       "Now I'm looking for a team where that matters. I don't want to be the engineer who gets tickets. I want to be the one who closes the loop: idea, code, deploy, customer, feedback, iteration. If your AI product needs to leave the lab and start charging money, I'm probably who you're looking for.",
@@ -2268,40 +2253,23 @@ export const en: Dict = {
     title: "What validated the work.",
     items: [
       {
-        year: "2025",
+        year: "2026",
         org: "Kaszek × Anthropic",
         title: "AI-native LATAM Hackathon",
         detail:
-          "Selected from ~3,000 applicants. Built Sesión in 5 days — still active since.",
+          "Selected from ~3,000 applicants. Built Sesión in 5 days. The code is open source.",
         tag: "BUILDERS · 200/3000",
-        link: { label: "See Sesión", href: "https://app.sesion.com.ar" },
+        link: { label: "See Sesión", href: "https://github.com/emawritz/sesion" },
       },
       {
         year: "2024",
         org: "LocalCenter",
-        title: "9 paying customers · 1 year in production",
+        title: "9 paying customers · 1+ year in production",
         detail:
-          "B2B vertical SaaS for Argentine wholesalers. Built solo, end-to-end. Full AFIP integration, self-hosted, direct client support.",
+          "B2B vertical SaaS for Argentine wholesalers. Built solo, end-to-end. Full ARCA integration, self-hosted, direct client support.",
         tag: "REVENUE · SOLO BUILD",
         link: { label: "Case study", href: "#work" },
       },
-    ],
-  },
-  pulse: {
-    eyebrow: "Activity",
-    title: { lead: "What's being", accent: "shipped." },
-    updated: "Auto-sync · last 30 days",
-    stats: [
-      { value: "47", label: "commits" },
-      { value: "12", label: "production deploys" },
-      { value: "3", label: "features shipped" },
-    ],
-    events: [
-      { time: "Today", label: "Sesión — onboarding flow refactor + new retention email", repo: "sesion-back" },
-      { time: "Yesterday", label: "LocalCenter v2.4 — batch AFIP invoicing", repo: "localcenter-back" },
-      { time: "2 days ago", label: "JARVIS — multi-host sync engine stable on ATLAS/NOVA/PIXEL", repo: "jarvis" },
-      { time: "This week", label: "Onboarded customer #9 to LocalCenter", repo: "internal" },
-      { time: "This month", label: "New AI agent architecture — orchestration layer with safe-fail", repo: "WIP" },
     ],
   },
   engagement: {
@@ -2439,22 +2407,23 @@ export const en: Dict = {
         statuses: ["SHIPPED", "REVENUE"],
         name: "BoletoLive",
         tagline:
-          "Self-service ticketing platform: event management, Mercado Pago checkout and server-side burst deduplication.",
-        highlight: "Burst-deduping in PL/pgSQL · WhatsApp support with an AI agent",
+          "Online ticketing for a client: Mercado Pago checkout, QR at the door that rejects duplicates and a panel per promoter. Handled a 15,000-person event.",
+        highlight: "15,000-person event · idempotency in Postgres · WhatsApp bot",
         stack: [
-          "NestJS",
+          "Express",
+          "Angular 16",
           "PostgreSQL",
-          "PL/pgSQL",
+          "Redis + BullMQ",
           "Mercado Pago",
           "Docker",
         ],
         why:
-          "Selling tickets online in Argentina is a spike problem: nothing happens for days and then hundreds of purchases land in the minute the organiser posts the link. The platforms I tried charged a high commission and fell over in exactly that minute.",
+          "Selling tickets online in Argentina is a spike problem: nothing happens for days and then hundreds of purchases land in the minute the organiser posts the link. The client needed to sell without the big platforms' fees and survive that minute without going down.",
         decisions: [
           {
-            heading: "Burst deduplication in the database, not the app",
+            heading: "Idempotency lives in the database, not the app",
             body:
-              "When the user double-taps pay or the Mercado Pago webhook arrives twice, the protection lives in PL/pgSQL. If the anti-duplicate logic sits in application code, two parallel instances walk straight past it; in the database the constraint is singular and no race beats it.",
+              "When the buyer double-taps pay or the Mercado Pago webhook arrives twice, a unique index in Postgres with ON CONFLICT stops it. If the anti-duplicate check sits in application code, two parallel instances walk past it; in the database the constraint is singular.",
           },
           {
             heading: "Mercado Pago instead of Stripe",
@@ -2476,18 +2445,18 @@ export const en: Dict = {
         category: "ai",
         size: "big",
         year: "2026",
-        statuses: ["WIP", "LAB"],
+        statuses: ["SHIPPED", "REVENUE"],
         name: "marketing-engine",
         tagline:
           "Platform that replaces the community manager with AI: it analyses the brand, generates the visual content, publishes and learns. The client approves from WhatsApp with one tap.",
         highlight: "Sonnet for strategy + Haiku for execution · ~$3.60 USD/month of AI for 20 clients",
         stack: [
+          "Fastify + Drizzle",
+          "PostgreSQL + Redis",
+          "React",
           "Flutter + Riverpod",
-          "TypeScript",
           "Claude Sonnet + Haiku",
           "WhatsApp",
-          "Python",
-          "Docker",
         ],
         why:
           "Coaches, nutritionists, restaurant owners and small business owners in Argentina need a social presence and can't afford a community manager. They also don't want to learn marketing or open another app. The pitch is that they open WhatsApp in the morning, approve their post with one tap, and get the metrics that night.",
@@ -2526,7 +2495,7 @@ export const en: Dict = {
         statuses: ["SHIPPED", "REVENUE"],
         name: "app-crossfit",
         tagline:
-          "CrossFit coaching platform with coach and athlete portals, a WOD generator, a recommendation engine, nutrition, payments and analytics. 139 indexed exercises.",
+          "Built for a private client. CrossFit coaching platform with coach and athlete portals, a WOD generator, a recommendation engine, nutrition, payments and analytics. 139 indexed exercises.",
         highlight: "Turborepo monorepo · 139 exercises · dual coach/athlete portal",
         stack: [
           "Next.js 15 + React 19",
@@ -2572,9 +2541,9 @@ export const en: Dict = {
         statuses: ["WIP"],
         name: "aurus",
         tagline:
-          "Vertical management system with 3D visualisation of the space and real-time dashboards. In closed beta.",
+          "Built for a private client. Vertical management system with 3D visualisation of the space and real-time dashboards. In closed beta.",
         highlight: "3D visualisation + live dashboards · closed beta",
-        stack: ["TypeScript", "Next.js", "Docker"],
+        stack: ["Next.js 16", "React 19", "Prisma", "PostgreSQL", "Three.js", "Cloudinary", "Tailwind v4"],
         why:
           "Management systems in this vertical show state as tables. But the operator thinks in physical space, not rows: they want to see where each thing is, not read a list sorted by identifier.",
         decisions: [
@@ -2601,13 +2570,14 @@ export const en: Dict = {
         statuses: ["WIP"],
         name: "autopay",
         tagline:
-          "Automatic reconciliation of bank-transfer payments. Under 1% cost versus the 4–7% payment gateways charge. Multi-tenant, with a dashboard and an API.",
-        highlight: "<1% vs 4–7% gateway fees · 0 receipts checked by hand",
+          "Built for a private client, in validation. Automatic reconciliation of bank-transfer payments. Under 1% cost versus the 4–7% payment gateways charge. Multi-tenant, with a dashboard and an API.",
+        highlight: "Unique-cents amount · confirmed by the money that arrived, not the photo",
         stack: [
-          "Postgres 18 + Drizzle",
+          "Express",
+          "Postgres 18",
           "BullMQ + Redis",
+          "React",
           "Claude SDK",
-          "Baileys",
           "Docker",
           "argon2 + secretbox",
         ],
@@ -2737,7 +2707,7 @@ export const en: Dict = {
         statuses: ["SHIPPED"],
         name: "Siena · Supply Network",
         tagline:
-          "Reports from supply centers in Venezuela published automatically to a one-way WhatsApp channel. A PWA with login for the people in charge, a bot for distribution.",
+          "Volunteer project to help after the earthquake in Venezuela. Reports from supply centers in Venezuela published automatically to a one-way WhatsApp channel. A PWA with login for the people in charge, a bot for distribution.",
         highlight: "PWA + one-way WhatsApp channel · Fastify + SQLite",
         stack: ["Fastify", "SQLite", "Baileys", "PWA", "pino"],
         why:
@@ -2771,8 +2741,8 @@ export const en: Dict = {
         statuses: ["SHIPPED"],
         name: "AI Audit — retail group",
         tagline:
-          "AI audit package for an Argentine retail group: three brands, 60 retail locations. Cut operational time, scale e-commerce and deploy agents under human supervision.",
-        highlight: "60 stores · 10 documents · agent portfolio + HITL governance",
+          "AI audit package for an Argentine retail group. Cut operational time, scale e-commerce and deploy agents under human supervision.",
+        highlight: "10 documents · agent portfolio + HITL governance",
         stack: [
           "Typst",
           "Process mapping",
@@ -2781,7 +2751,7 @@ export const en: Dict = {
           "ROI model",
         ],
         why:
-          "A group with three brands and sixty stores doesn't need someone to install a chatbot. It needs to know which processes consume time, which ones can be delegated to an agent, which ones can never be delegated, and how the delegated ones get supervised. That diagnosis is the work that precedes writing a line of code.",
+          "A retail group with many stores doesn't need someone to install a chatbot. It needs to know which processes consume time, which ones can be delegated to an agent, which ones can never be delegated, and how the delegated ones get supervised. That diagnosis is the work that precedes writing a line of code.",
         decisions: [
           {
             heading: "Process map before agent portfolio",
@@ -2837,10 +2807,10 @@ export const en: Dict = {
         category: "rnd",
         size: "small",
         year: "2026",
-        statuses: ["WIP", "LAB"],
+        statuses: ["LAB"],
         name: "ReelForge",
         tagline:
-          "Learns the design pattern of a reference short-form video and generates new ones that replicate its style. Free local media stack, Claude Code as the brain, HyperFrames render.",
+          "Personal experiment. Learns the design pattern of a reference short-form video and generates new ones that replicate its style. Free local media stack, Claude Code as the brain, HyperFrames render.",
         highlight: "100% local media stack · Claude Code + HyperFrames",
         stack: ["Python", "Node", "HyperFrames", "ffmpeg", "Claude Code"],
         why:
@@ -2894,11 +2864,11 @@ export const en: Dict = {
         slug: "sesion",
         category: "saas",
         size: "big",
-        year: "2025",
+        year: "2026",
         statuses: ["SHIPPED", "WIP"],
         name: "Sesión",
         tagline:
-          "Practice management SaaS for independent psychologists. Built in 5 days during the Kaszek × Anthropic hackathon 2025.",
+          "Practice management SaaS for independent psychologists. Built in 5 days during the Kaszek × Anthropic hackathon 2026.",
         highlight: "200/3000 builders · 5 days · $0.14 per patient",
         stack: [
           "SvelteKit",
@@ -2910,8 +2880,7 @@ export const en: Dict = {
           "Claude Opus",
         ],
         links: [
-          { label: "Live app", href: "https://app.sesion.com.ar" },
-          { label: "Landing", href: "https://sesion.com.ar" },
+          { label: "GitHub", href: "https://github.com/emawritz/sesion" },
         ],
         why:
           "My therapist told me she was spending 3 hours a week loading appointments, invoices and notes into four different tools. I saw a mature vertical with no decent Argentine SaaS — the ones that exist are expensive or rotten inside. When the Kaszek × Anthropic hackathon opened applications it was the excuse: 5 days, real deadline, now or never.",
@@ -2951,16 +2920,17 @@ export const en: Dict = {
         statuses: ["SHIPPED", "REVENUE"],
         name: "LocalCenter",
         tagline:
-          "B2B vertical SaaS for Argentine wholesale merchants. 9 paying customers, 1 year in production, full AFIP integration (WSAA + WSFE).",
-        highlight: "9 customers · 1 year in prod · AFIP WSAA + WSFE",
+          "B2B vertical SaaS for Argentine wholesale merchants. 9 paying customers, in production since 2025, full ARCA (formerly AFIP) integration (WSAA + WSFE).",
+        highlight: "9 customers · in prod since 2025 · ARCA WSAA + WSFE",
         stack: [
-          "Angular 17",
-          "NestJS",
+          "Express",
+          "Drizzle",
           "SQL Server",
-          "AFIP WSAA",
-          "AFIP WSFE",
-          "Tailwind",
-          "Angular Material",
+          "Redis + BullMQ",
+          "Angular 19",
+          "Next.js 16",
+          "Tauri 2 + Rust",
+          "ARCA WSAA + WSFE",
         ],
         links: [{ label: "Main app", href: "#" }],
         why:
@@ -2972,14 +2942,14 @@ export const en: Dict = {
               "My dad's customers already used Excel + Office and lived in the Microsoft ecosystem. Reducing cultural friction mattered more than the «best stack». When a customer needs an export, it goes straight to .xlsx without conversion.",
           },
           {
-            heading: "Angular 17 with Material",
+            heading: "Angular with Material (now Angular 19)",
             body:
               "I had reusable Angular Material components from another project. Speed-to-start weighed more than framework purity. In 2 weeks I had product, customer, invoice and stock CRUD working.",
           },
           {
-            heading: "AFIP: Redis queue with exponential retry",
+            heading: "ARCA: Redis queue with exponential retry",
             body:
-              "The AFIP integration (WSAA + WSFE) is the most painful part of the product. Access tokens that expire every 12 hours, aggressive rate limits (3 req/s), undocumented 8001 errors. Solution: Redis queue that stores each pending invoice and retries with exponential backoff. If AFIP is down, the customer invoices anyway and the system syncs when it's back.",
+              "The ARCA (formerly AFIP) integration (WSAA + WSFE) is the most painful part of the product. Access tokens that expire every 12 hours, aggressive rate limits (3 req/s), undocumented 8001 errors. Solution: Redis queue that stores each pending invoice and retries with exponential backoff. If ARCA is down, the customer invoices anyway and the system syncs when it's back.",
           },
           {
             heading: "Self-hosted on an Argentine VPS",
@@ -3002,22 +2972,24 @@ export const en: Dict = {
         slug: "jarvis",
         category: "ai",
         size: "med",
-        year: "2024 — present",
-        statuses: ["WIP", "LAB"],
+        year: "2026",
+        statuses: ["LAB"],
         name: "JARVIS",
         tagline:
-          "Multi-machine system to orchestrate Claude Code agents across my local setup. Four machines, four accounts, one brain.",
+          "Personal experiment to orchestrate Claude Code agents across my local setup. Four machines, four accounts, one brain.",
         highlight: "4 machines · ATLAS · NOVA · PIXEL · NOMAD",
         stack: [
+          "Tauri 2",
+          "Rust",
+          "Svelte 5",
           "Bash",
-          "Node.js",
           "tmux",
           "SSH",
           "Tailscale",
           "Claude Code SDK",
           "macOS · Pop!_OS · Windows 11",
         ],
-        links: [],
+        links: [{ label: "Landing", href: "https://jarvis-490206.web.app/" }, { label: "GitHub", href: "https://github.com/emawritz/share-sharvis" }],
         why:
           "When I started using Claude Code seriously I realized I filled the context window of a single account in a day. The obvious solution (pay more) didn't solve the real bottleneck: I couldn't think about four problems simultaneously. JARVIS is the system that spawns four parallel agents, each with its own account, attacking different parts of the same problem, and syncs them at the end of each round.",
         decisions: [
@@ -3049,76 +3021,104 @@ export const en: Dict = {
         ],
       },
       {
-        slug: "atlas-fleet",
-        category: "quant",
+        slug: "escena",
+        category: "saas",
         size: "big",
         year: "2026",
-        statuses: ["SHIPPED", "WIP"],
-        name: "atlas-fleet",
+        statuses: ["WIP"],
+        name: "Escena",
         tagline:
-          "Fleet of 13 Marvel-named trading bots on Polymarket. Multi-strategy: weather ensemble, bonds, market making, whale-copy, contrarian, Polymarket vs Kalshi arbitrage. V2.0 with circuit breakers, atomic state and heartbeats.",
-        highlight: "13 bots · Avellaneda-Stoikov MM · circuit breakers · v2.0",
-        stack: ["Node.js", "Polymarket CLOB", "WebSocket", "Claude", "Telegram", "Docker", "PM2"],
+          "Built for a private client. Marketplace to hire artists for events and content creators for brands, in a single catalog: natural-language search, calendar, booking, Mercado Pago payments, chat and reputation. Deployed demo.",
+        highlight: "Natural-language matching · Mercado Pago marketplace · 20 ADRs",
+        stack: ["TypeScript", "NestJS 11", "Prisma", "PostgreSQL 16 + pgvector", "Redis", "React 19 + Vite", "Mercado Pago", "Claude", "Vitest + Testcontainers"],
         links: [],
         why:
-          "Prediction markets are one of the few places where a retail trader can build edge if they do the work. Polymarket in particular has liquid books, low fees and a huge information surface that big houses don't watch. What started as a 200-line script became a fleet of specialized bots — each with a clear role — because solving «prediction + execution + risk + arbitrage» with a single agent is bad engineering.",
+          "Hiring an artist or a creator today means searching Instagram, asking for availability on WhatsApp and paying by bank transfer with no guarantees. Escena brings both sides together: the buyer describes what they need and gets available profiles with the reason written next to each; talent gets calendar, payments and reputation in one place.",
         decisions: [
           {
-            heading: "Marvel naming + fixed roles",
+            heading: "The database filters, the model explains",
             body:
-              "Each bot has a Marvel name and a unique role. TONY orchestrates. JARVIS scans news (RSS, Reddit, Twitter, CoinGecko). FRIDAY watches WebSocket prices + whales. VISION learns and generates wisdom. XAVIER coaches each bot. STEVE runs weather ensemble (GFS/ICON/ECMWF). REED plays bonds (buys near-certain at 93-99c). QUILL does market making with Avellaneda-Stoikov. STRANGE arbitrages Polymarket vs Kalshi. The names aren't cosmetic — they force me to separate responsibilities.",
+              "Availability, category and budget are filtered by PostgreSQL. Claude only writes why each profile that already passed the filter is a fit. In the demo, with availability as a score penalty, the best candidate came first even with the date taken, and the text justified it convincingly.",
           },
           {
-            heading: "RiskManager with atomic state",
+            heading: "End-to-end idempotency",
             body:
-              "Drawdown limits, position correlation, per-domain circuit breakers (CLOSED → OPEN → HALF_OPEN like Hystrix). RiskManager is the only way to touch capital. If the machine dies mid-trade, write→verify→rename guarantees no inconsistent state.",
+              "Idempotency keys on offer creation, on the Mercado Pago webhook (not just the row: the side effects) and on outgoing charge and refund calls. States are validated transitions, not lists of values.",
           },
           {
-            heading: "Heartbeat + preflight",
+            heading: "The race for a date",
             body:
-              "Each bot sends heartbeat to the orchestrator. If one dies, TONY restarts it. Before any launch, preflight validates env vars, disk space, network, dependencies. Lesson from building this: a system that doesn't self-kill dies dirty.",
+              "Two offers for the same date are resolved by an EXCLUDE USING gist constraint in Postgres. The deadlock between both inserts is retried in the unit of work and reaches the user as \"that date is taken\", not a 500.",
           },
           {
-            heading: "Telegram for all monitoring",
+            heading: "No escrow in v1",
             body:
-              "Zero dashboard at first. Just a Telegram bot (@atlas_fleet_lauti_bot) that pings critical events: fills, drawdowns, circuit-breaks. Much more efficient than opening 5 tabs at 3 AM when something is on fire.",
+              "Mercado Pago split distributes at payment time, it does not hold until fulfillment, and holding third-party money is regulated. v1 charges with split and leaves escrow for when there is a commercial agreement.",
+          },
+          {
+            heading: "An AI budget that cuts off",
+            body:
+              "Per-plan limit plus a global platform cap that is actually read and enforced. A cost that is logged and never looked at only warns you with the invoice.",
           },
         ],
         lessons: [
-          "Separating bots by unique role is 5x easier to reason about than a super-agent. The rule: if two bots talk to each other a lot, they're probably the same one.",
-          "Defensive programming isn't optional when real money is at stake. Atomic state, circuit breakers and preflight aren't overhead — they're the only reasons the system runs unsupervised.",
-          "Names matter. The day I renamed PEPPER (Arg stocks / MERVAL) I finally understood its role. Before, it was «the Argentine market bot» and never quite clicked.",
+          "A wrong result with a believable explanation is worse than a visible error. Hard constraints belong to the database.",
+          "Storage idempotency is not process idempotency: an ON CONFLICT DO UPDATE re-runs side effects on every retry.",
+          "An intermittent deadlock in a test is not a flake: it was the real race between two clients for the same date.",
         ],
       },
       {
-        slug: "atlas-fleet-nautilus",
-        category: "quant",
-        size: "small",
+        slug: "core-agencia",
+        category: "saas",
+        size: "big",
         year: "2026",
-        statuses: ["WIP"],
-        name: "atlas-fleet-nautilus",
+        statuses: ["SHIPPED", "WIP"],
+        name: "Core Agencia",
         tagline:
-          "Port of atlas-fleet to NautilusTrader (Python). 1935 tests, 81.63% coverage, mypy clean, ruff clean. 3 active strategies, 5 production-grade safeguards.",
-        highlight: "1935 tests · 81% coverage · mypy + ruff clean",
-        stack: ["Python 3.13", "NautilusTrader", "uv", "pytest", "mypy", "ruff"],
+          "Built for a private client. Operations platform for an agency with companies in Argentina, Mexico and the US: how much was invoiced, where the team's time goes and which client is in the red, in ARS, MXN and USD. Deployed to production, being rolled out.",
+        highlight: "3 countries · 3 currencies · PostgreSQL with RLS · Playwright e2e",
+        stack: [
+          "TypeScript",
+          "Turborepo",
+          "NestJS",
+          "React 19 + Vite",
+          "PostgreSQL 16 + RLS",
+          "Drizzle",
+          "better-auth",
+          "Zod",
+          "Playwright",
+          "MCP",
+          "Coolify",
+        ],
         links: [],
         why:
-          "JS is fine for prototyping but NautilusTrader is the only serious open-source platform for event-driven trading. Full type safety, deterministic backtest, paper/live with the same codebase. Porting atlas-fleet to NautilusTrader is the next step to make the system defensible.",
+          "The agency answered its most important questions with loose spreadsheets: how much was invoiced, what each client costs in hours, which one stopped being profitable. With three companies and three currencies, every number was assembled by hand and nobody could reproduce it. Core Agencia is not a CRM or a task manager: it's where those numbers come out with a source you can verify. Designed for about 35 people and 30 clients.",
         decisions: [
           {
-            heading: "5 defense-in-depth safeguards",
+            heading: "Isolation in the database, not in the code",
             body:
-              "Wallet spend caps, circuit breaker, pre-submit simulation, deadline enforcement, isolated private-key handling. Live mode is behind a flag and dormant until the operator signs kernel-validation.",
+              "PostgreSQL 16 with Row Level Security. The app connects with a role without superuser and without BYPASSRLS, and a check fails if the connection points to a superuser: with that role, no policy would filter anything. Audit, people logs and costs are append-only tables with split policies and revoked update and delete.",
           },
           {
-            heading: "Coverage as contract",
+            heading: "Business rules without database or HTTP",
             body:
-              "1935 tests aren't ego — they're the only way to migrate without destroying the legacy. Each JS strategy has a golden test that matches outputs before/after. If I break something, I know exactly what.",
+              "Turborepo monorepo: React 19 + Vite UI, NestJS API, a worker for Ads sync and closings, an MCP server to operate the system from an agent. Rules live in a pure domain package tested by running it, with 44 numbered constraints across the whole system.",
+          },
+          {
+            heading: "Tests that execute, not simulate",
+            body:
+              "No Jest or Vitest: every piece that can break silently ships a self-check that actually runs it. The Playwright e2e spins up a disposable PostgreSQL and walks through employee, client, contract, project, tasks, hours, closing, expenses and proposal with two browser sessions.",
+          },
+          {
+            heading: "A team of agents with fixed roles",
+            body:
+              "I built it with a team of AI agents with fixed roles (product, frontend, backend and QA) orchestrated in Orca. QA validates every delivery with the e2e walkthrough before it reaches main.",
           },
         ],
         lessons: [
-          "Porting is 3x harder than building. Every old decision has a reason you discover mid-port.",
-          "The test suite is the most expensive and the most valuable thing. Without it, I wouldn't dare touch anything.",
+          "RLS protects nothing if the app connects as superuser. Check the role, don't trust the policies.",
+          "A number the owner reads to decide needs a source you can reproduce. Otherwise people argue about the number, not the decision.",
+          "With AI agents, verification is the bottleneck. Without QA running the real walkthrough, moving fast is moving blind.",
         ],
       },
       {
@@ -3129,7 +3129,7 @@ export const en: Dict = {
         statuses: ["WIP"],
         name: "Agentingk",
         tagline:
-          "Multi-tenant conversational AI operators on WhatsApp. Multi-line, anti-ban, human handover, failover to official WABA. Replaces call-center operators.",
+          "Built for a private client. Multi-tenant conversational AI operators on WhatsApp. Multi-line, anti-ban, human handover, failover to official WABA. Replaces call-center operators.",
         highlight: "Turborepo · Postgres+pgvector · Baileys / OpenWA / WABA",
         stack: [
           "TypeScript",
@@ -3172,37 +3172,6 @@ export const en: Dict = {
           "Operating on hostile channels (Baileys + unofficial WhatsApp) is a constant war. The WABA failover isn't optional — it's the mandatory plan B.",
           "Multi-tenant is 4x harder than single-tenant. Each customer has its own KB, lines, operators, prompts. Without good isolation, one bug breaks everything.",
           "Hybrid RAG (vector + tsvector) beats pure vector for Argentine Spanish. Queries like «how much is the 1/2 chrome pipe» mix substring matching with embeddings.",
-        ],
-      },
-      {
-        slug: "mendr",
-        category: "ai",
-        size: "med",
-        year: "2026",
-        statuses: ["IDEA", "LAB"],
-        name: "Mendr",
-        tagline:
-          "The bug enters Sentry → leaves as a pull request. Production-bug auto-fix with Claude SDK. 5 autonomy levels: from comment to direct hotfix push.",
-        highlight: "5 autonomy levels · Claude SDK · Sentry webhook → PR",
-        stack: ["Claude Agent SDK", "Next.js", "Redis + BullMQ", "GitHub API", "Sentry webhook"],
-        links: [],
-        why:
-          "Every team has an on-call who wakes up at 3 AM for bugs that could be fixed with 10 lines of code. 70% are regression bugs that the agent can diagnose better than a sleepy human. Mendr is the idea: your on-call's first line of defense is an AI.",
-        decisions: [
-          {
-            heading: "5 autonomy levels as contract",
-            body:
-              "Level 0: comment on Sentry. Level 1: PR draft. Level 2: PR + green tests. Level 3: PR auto-merge if low risk. Level 4: direct push to hotfix branch. The team picks the level per repo. Trust is earned, not assumed.",
-          },
-          {
-            heading: "Claude Agent SDK as runtime",
-            body:
-              "The agent clones the repo, reads the stack trace, identifies the culprit file, proposes a fix and runs the tests. Sandbox per tenant. No output streamed to the client — the agent works silently and delivers the result.",
-          },
-        ],
-        lessons: [
-          "The idea was born watching recurring AFIP errors in LocalCenter — the same bug patterns happening overnight and resolving in 10 minutes the next morning. If an agent can see the pattern, it should be able to propose the fix.",
-          "Ideas you build for yourself are the ones you understand best. Mendr was born from my frustration operating products, not from a pitch deck.",
         ],
       },
       {
@@ -3266,10 +3235,10 @@ export const en: Dict = {
         category: "rnd",
         size: "big",
         year: "2026",
-        statuses: ["IDEA", "WIP"],
+        statuses: ["LAB"],
         name: "Lume",
         tagline:
-          "«Design websites like Canva. Ship code like a senior.» Multi-Modal Generative Web Design (MMGD). Conversation with AI + visual edit → clean Astro/Next + Tailwind code.",
+          "Personal experiment. «Design websites like Canva. Ship code like a senior.» Multi-Modal Generative Web Design (MMGD). Conversation with AI + visual edit → clean Astro/Next + Tailwind code.",
         highlight: "Full PRD · 7 docs · Next.js prototype",
         stack: ["Next.js", "Astro", "Tailwind v4", "Claude / GPT", "TipTap-like editor"],
         links: [],
@@ -3379,7 +3348,7 @@ export const en: Dict = {
       { label: "LinkedIn", href: "https://www.linkedin.com/in/emanuel-cejas/" },
       { label: "Email", href: "mailto:emanuel.cejas.ar@gmail.com" },
       { label: "Duvaltech", href: "https://duvaltech.com.ar" },
-      { label: "Sesión", href: "https://app.sesion.com.ar" },
+      { label: "Sesión", href: "https://github.com/emawritz/sesion" },
     ],
   },
   footer: {

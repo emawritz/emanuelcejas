@@ -19,7 +19,7 @@ draft: false
 
 Most teams pick a model per product: they settle on Opus because it's the best, or Sonnet because it's cheap, and the whole system runs there. Both are the same badly-made decision — resolved once, globally, for tasks that have nothing in common with each other.
 
-This is the framework I use, plus the real routing table of Sesión, a clinical agent in production whose unit cost is $0.14 per patient per month.
+This is the framework I use, plus the real routing table of Sesión, a clinical agent whose unit cost is $0.14 per patient per month.
 
 ## The four questions
 
@@ -39,7 +39,7 @@ If the task must respond in under 3 seconds, that constrains the entire architec
 
 ## The real routing table
 
-Sesión in production:
+Sesión:
 
 | Task | Model | Volume | Why |
 |---|---|---|---|
@@ -76,4 +76,4 @@ A system where every task uses the same model is a system where nobody asked the
 
 ---
 
-*Sesión runs in production at [app.sesion.com.ar](https://app.sesion.com.ar). How I measured unit cost is in [this article](/en/writing/costo-por-usuario-agentes-ia/); the safety layer is in [this one](/en/writing/safe-fail-agentes-dominios-sensibles/).*
+*Sesión's code is on [GitHub](https://github.com/emawritz/sesion). How I measured unit cost is in [this article](/en/writing/costo-por-usuario-agentes-ia/); the safety layer is in [this one](/en/writing/safe-fail-agentes-dominios-sensibles/).*

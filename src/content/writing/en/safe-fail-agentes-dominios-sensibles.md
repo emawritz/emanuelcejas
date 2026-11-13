@@ -86,4 +86,4 @@ It also doesn't replace the professional. The entire design assumes the destinat
 
 ---
 
-*Sesión runs in production at [app.sesion.com.ar](https://app.sesion.com.ar). The unit economics of the same system — $0.14 per patient per month — are covered in [this article](/en/writing/costo-por-usuario-agentes-ia/).*
+*Sesión's code is on [GitHub](https://github.com/emawritz/sesion). The unit economics of the same system — $0.14 per patient per month — are covered in [this article](/en/writing/costo-por-usuario-agentes-ia/).*

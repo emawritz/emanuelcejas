@@ -23,8 +23,8 @@ Disponible para FT remoto USD desde Buenos Aires (UTC−3).
 
 | Proyecto | Stack | Repo |
 |---------|-------|------|
-| **Sesión** — Co-supervisor clínico IA para psicólogos. Construido en 5 días durante el hackathon Kaszek × Anthropic. $0.14 USD por paciente/mes en producción. | SvelteKit · NestJS · Postgres + pgvector · Claude Opus + Sonnet | [github.com/emawritz/sesion](https://github.com/emawritz/sesion) |
-| **share-sharvis / JARVIS** — Multi-Agent Mission Control. Orquestación de agentes Claude Code sobre múltiples máquinas. | Tauri 2 · Rust · Svelte 5 · Tailscale | [github.com/emawritz/share-sharvis](https://github.com/emawritz/share-sharvis) |
+| **Sesión** — Co-supervisor clínico IA para psicólogos. Construido en 5 días durante el hackathon Kaszek × Anthropic. $0.14 USD por paciente/mes medido. | SvelteKit · NestJS · Postgres · Claude Opus + Sonnet | [github.com/emawritz/sesion](https://github.com/emawritz/sesion) |
+| **share-sharvis / JARVIS** — Experimento personal: Multi-Agent Mission Control. Orquestación de agentes Claude Code sobre múltiples máquinas. | Tauri 2 · Rust · Svelte 5 · Tailscale | [github.com/emawritz/share-sharvis](https://github.com/emawritz/share-sharvis) |
 
 Productos en producción con clientes pagos (LocalCenter, balanza-agent) están en
 repos privados por compromiso con los clientes. Disponible para compartir

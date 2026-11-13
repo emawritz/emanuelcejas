@@ -36,19 +36,19 @@ Live: https://app.sesion.com.ar · Landing: https://sesion.com.ar
 
 ### LocalCenter — vertical B2B SaaS for Argentine wholesalers
 Vertical SaaS for wholesale merchants in Argentina. **9 paying customers, 1+ year
-in production**, complete AFIP electronic-invoicing integration (WSAA + WSFE),
+in production**, complete ARCA (formerly AFIP) e-invoicing integration (WSAA + WSFE),
 self-hosted, weekly releases, direct customer support. Built solo, end-to-end.
-Stack: NestJS, Angular, SQL Server, Docker, Linux.
+Stack: Express + Drizzle, SQL Server, Redis + BullMQ, Angular 19, Next.js 16 (storefront), Tauri 2 + Rust (scale agent), Docker.
 Live: https://localcenter.com.ar
 
-### JARVIS — multi-machine orchestrator for Claude Code agents
+### JARVIS (2026, personal experiment) — multi-machine orchestrator for Claude Code agents
 Native desktop dashboard that replaces SSH juggling across 4 machines running
 Claude Code agents (ATLAS, NOVA, PIXEL, NOMAD). Real-time, multi-host, over
 Tailscale/SSH. MIT licensed.
 Stack: Tauri 2, Rust, Svelte 5, Tailscale, MCP.
 Repo: https://github.com/emawritz/share-sharvis
 
-## Full project catalog (23 projects, 4 categories)
+## Full project catalog (22 projects, 4 categories)
 
 Detail pages — why it was built, what was decided, what was learned:
 https://emanuelcejas.vercel.app/proyectos (ES) ·
@@ -56,33 +56,32 @@ https://emanuelcejas.vercel.app/en/projects (EN)
 
 Vertical SaaS
 - **Sesión** (2025) — SaaS for independent psychologists. 200/3000 builders · 5 days · $0.14/patient.
-- **LocalCenter** (2024) — B2B wholesale SaaS. 9 paying customers · 1 year in prod · AFIP WSAA + WSFE.
+- **LocalCenter** (2024) — B2B wholesale SaaS. 9 paying customers · in prod since 2025 · ARCA WSAA + WSFE.
 - **balanza-agent** (2026) — Tauri/Rust desktop app bridging Kretz industrial scales into LocalCenter over serial. v1.1.4 in production.
-- **autopay** (2026) — automatic reconciliation of bank-transfer payments. Under 1% cost vs the 4–7% payment gateways charge, using a unique-amount identifier instead of reading photographed receipts. Multi-tenant with Postgres RLS, BullMQ, encrypted per-tenant secrets.
-- **Siena · Supply Network** (2026) — supply-center reports in Venezuela auto-published to a one-way WhatsApp channel. PWA login for operators, Fastify + SQLite + Baileys.
-- **BoletoLive** (2026) — self-service ticketing: event management, Mercado Pago checkout, and burst deduplication implemented in PL/pgSQL rather than application code, because two parallel instances walk straight past app-level anti-duplicate logic.
-- **app-crossfit** (2026) — CrossFit coaching platform: coach and athlete portals, WOD generator, recommendation engine over 139 indexed exercises, nutrition, payments. Next.js 15 + NestJS + Postgres 16, Turborepo monorepo, JWT with Redis blacklist for immediate revocation.
-- **aurus** (2026, closed beta) — vertical management system whose primary interface is a 3D visualisation of the physical space plus real-time dashboards, because the operator thinks in space, not in rows.
+- **autopay** (2026, built for a private client, in validation) — automatic reconciliation of bank-transfer payments. Under 1% cost vs the 4–7% payment gateways charge, using a unique-amount identifier instead of reading photographed receipts. Multi-tenant with Postgres RLS, BullMQ, encrypted per-tenant secrets.
+- **Siena · Supply Network** (2026, volunteer project after the earthquake in Venezuela) — supply-center reports in Venezuela auto-published to a one-way WhatsApp channel. PWA login for operators, Fastify + SQLite + Baileys.
+- **BoletoLive** (2026) — online ticketing built for a client: Mercado Pago checkout, QR access control that rejects duplicates, multiple promoters. Handled a 15,000-person event. Express, Angular 16, PostgreSQL, Redis + BullMQ, Baileys. Idempotency enforced in Postgres (unique indexes + ON CONFLICT).
+- **app-crossfit** (2026, built for a private client) — CrossFit coaching platform: coach and athlete portals, WOD generator, recommendation engine over 139 indexed exercises, nutrition, payments. Next.js 15 + NestJS + Postgres 16, Turborepo monorepo, JWT with Redis blacklist for immediate revocation.
+- **aurus** (2026, built for a private client, closed beta) — vertical management system whose primary interface is a 3D visualisation of the physical space plus real-time dashboards, because the operator thinks in space, not in rows.
 
 AI systems
-- **JARVIS** (2024–present) — multi-machine Claude Code agent orchestrator. 4 machines, one brain.
-- **Agentingk** (2026) — multi-tenant conversational AI operators on WhatsApp. Multi-line, anti-ban, human handover, failover to official WABA. Turborepo, Postgres + pgvector, Baileys / OpenWA / WABA.
-- **Mendr** (2026) — bug enters Sentry, leaves as a pull request. Production auto-fix with the Claude SDK, 5 autonomy levels from comment to direct hotfix push.
+- **JARVIS** (2026) — personal experiment: multi-machine Claude Code agent orchestrator, Tauri 2 + Rust + Svelte 5, MIT (landing jarvis-490206.web.app, code github.com/emawritz/share-sharvis). 4 machines, one brain.
+- **Escena** (2026, built for a private client) — marketplace to hire artists for events and content creators for brands: natural-language matching (the database filters, Claude explains), calendar, booking, Mercado Pago split payments, chat and reputation. Deployed demo. NestJS 11, Prisma, PostgreSQL 16 + pgvector, Redis, React 19 + Vite.
+- **Core Agencia** (2026, built for a private client) — operations platform for an agency with companies in Argentina, Mexico and the US: invoicing, hours and per-client profitability in ARS, MXN and USD. Deployed, being rolled out. NestJS, React + Vite, PostgreSQL 16 with RLS, Drizzle, Playwright e2e, MCP server.
+- **Agentingk** (2026, built for a private client) — multi-tenant conversational AI operators on WhatsApp. Multi-line, anti-ban, human handover, failover to official WABA. Turborepo, Postgres + pgvector, Baileys / OpenWA / WABA.
 - **lightrag-mcp** (2026) — MCP server for LightRAG, connecting Claude Code to a unified knowledge graph + vector store. Python 3.13, Voyage AI embeddings, Anthropic API.
 - **whatsapp-mcp** (2026) — MCP server connecting WhatsApp to Claude Code: read messages, transcribe audio, analyze images from the terminal, with the codebase context already loaded. Baileys + local SQLite, nothing in the cloud. https://github.com/emawritz/whatsapp-mcp
 - **jobs-pipeline** (2026, MIT) — local agent running a senior job hunt end-to-end: scrapes 16 sources, scores with Haiku, drafts cover letters with Sonnet, fills ATS forms via Playwright, tracks replies and bounces. A done-right senior application costs ~22 minutes; 50 a week is 18 hours. https://github.com/emawritz/jobs-pipeline
-- **AI audit — Argentine retail group** (2026) — AI audit package for a retail group (3 brands, 60 stores): process map first, then an agent portfolio, human-in-the-loop governance, ROI model, phased roadmap, risk and compliance. 10 documents. Client name withheld.
-- **marketing-engine** (2026) — replaces the community manager with AI: analyses the brand, generates visual content, publishes and learns. WhatsApp is the primary frontend (80% of daily use never opens the app); Sonnet sets strategy, Haiku generates daily variants. Measured: **~$3.60 USD/month of inference for 20 clients**.
+- **AI audit — Argentine retail group** (2026) — AI audit package for a retail group: process map first, then an agent portfolio, human-in-the-loop governance, ROI model, phased roadmap, risk and compliance. 10 documents. Client name withheld.
+- **marketing-engine** (2026, live with paying clients) — replaces the community manager with AI: analyses the brand, generates visual content, publishes and learns. WhatsApp is the primary frontend (80% of daily use never opens the app); Sonnet sets strategy, Haiku generates daily variants. Measured: **~$3.60 USD/month of inference for 20 clients**. Stack: Fastify, Drizzle, PostgreSQL, Redis, React, Flutter, Claude Sonnet + Haiku.
 
 Quant trading
-- **atlas-fleet** (2026) — fleet of 13 trading bots on Polymarket. Multi-strategy: weather ensemble, bonds, Avellaneda-Stoikov market making, whale-copy, contrarian, Polymarket-vs-Kalshi arbitrage. v2.0 with circuit breakers, atomic state, heartbeats.
-- **atlas-fleet-nautilus** (2026) — port of atlas-fleet to NautilusTrader (Python). 1,935 tests, 81.63% coverage, mypy clean, ruff clean, 3 active strategies, 5 production-grade safeguards.
 - **btc-signals** (2026) — BTC signal research: funding rate, perpetuals and spot on 1h candles. Local Parquet data, custom backtester, parameter sweep. Most signals discussed as obvious don't survive a sweep on your own data.
 
 R&D tools
-- **Lume** (2026) — Multi-Modal Generative Web Design (MMGD): AI conversation plus visual editing that outputs clean Astro/Next + Tailwind code. Full PRD, 7 docs, Next.js prototype.
+- **Lume** (2026, personal experiment) — Multi-Modal Generative Web Design (MMGD): AI conversation plus visual editing that outputs clean Astro/Next + Tailwind code. Full PRD, 7 docs, Next.js prototype.
 - **fb-marketplace-search** (2026) — Facebook Marketplace scraping plus visual ranking with local CLIP embeddings (MPS / CUDA / CPU). FastAPI + React.
-- **ReelForge** (2026) — learns the design pattern of a reference short-form video and generates new ones replicating its style. Fully local media stack, Claude Code as the brain, HyperFrames render.
+- **ReelForge** (2026, personal experiment) — learns the design pattern of a reference short-form video and generates new ones replicating its style. Fully local media stack, Claude Code as the brain, HyperFrames render.
 - **mini-state-machine** (2026) — pure finite state machine for TypeScript with zero runtime dependencies. Plain-object definitions, four methods and one hook, plus a CLI that runs definitions from JSON.
 
 ## Stack in production (not on the CV)
@@ -93,7 +92,7 @@ Everything below has shipped to production with paying users at least once.
 - Backend: NestJS, Node.js 22, Postgres + pgvector, SQL Server, Redis + BullMQ
 - AI / agents: Claude Opus + Sonnet, multi-agent orchestration, MCP servers, RAG on pgvector, LLM cost modeling
 - Native & infra: Rust + Tauri 2, Docker, Linux VPS from scratch, Nginx + Caddy, self-hosted LiveKit
-- Integrations: AFIP electronic invoicing, Mercado Pago + Stripe, WhatsApp (Baileys + WABA), industrial hardware over serial, Tailscale mesh
+- Integrations: ARCA (formerly AFIP) e-invoicing, Mercado Pago + Stripe, WhatsApp (Baileys + WABA), industrial hardware over serial, Tailscale mesh
 - Working style: end-to-end ownership, async / written-first, production over demo, weekly ship, USD remote
 
 ## How he works (principles, in his words)
@@ -174,8 +173,8 @@ real users — not benchmarked, not estimated.
 
 - https://emanuelcejas.vercel.app/ — home, Spanish (default)
 - https://emanuelcejas.vercel.app/en/ — home, English
-- https://emanuelcejas.vercel.app/proyectos — 11-project catalog, Spanish
-- https://emanuelcejas.vercel.app/en/projects — 11-project catalog, English
+- https://emanuelcejas.vercel.app/proyectos — 22-project catalog, Spanish
+- https://emanuelcejas.vercel.app/en/projects — 22-project catalog, English
 - https://emanuelcejas.vercel.app/escribiendo — technical notes, Spanish
 - https://emanuelcejas.vercel.app/en/writing — technical notes, English
 - https://emanuelcejas.vercel.app/sitemap-index.xml — sitemap

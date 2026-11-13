@@ -27,7 +27,6 @@ const KNOWS_ABOUT = [
   "Tauri",
   "PostgreSQL",
   "LiveKit",
-  "Polymarket Trading",
   "AFIP Integration",
 ];
 

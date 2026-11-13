@@ -11,13 +11,13 @@ tags:
   - AI agents
   - production
   - unit economics
-proof: "$0.14 USD per patient / month — measured in production, not estimated"
+proof: "$0.14 USD per patient / month — measured by instrumenting every call, not estimated"
 draft: false
 ---
 
 Most teams shipping an LLM feature don't know what a user costs them. They estimate. Then the invoice arrives.
 
-Sesión is a management SaaS for independent psychologists that I built in 5 days during the Kaszek × Anthropic 2025 hackathon and that is still running in production. Its core feature is a clinical co-supervisor: after every session, it generates an automatic summary of the conversation. **It costs $0.14 USD per patient per month.** That number is not a projection — it came from instrumenting every model call before the feature shipped.
+Sesión is a management SaaS for independent psychologists that I built in 5 days during the Kaszek × Anthropic 2026 hackathon. Its core feature is a clinical co-supervisor: after every session, it generates an automatic summary of the conversation. **It costs $0.14 USD per patient per month.** That number is not a projection — it came from instrumenting every model call before the feature shipped.
 
 This article is how you get to that number, and which architectural decisions keep it there.
 
@@ -84,4 +84,4 @@ An agent in production without a measured unit cost isn't a product. It's a bet 
 
 ---
 
-*Sesión runs in production at [app.sesion.com.ar](https://app.sesion.com.ar). The safety architecture of the same system — the crisis filter and the latency protocol — is covered in a separate article.*
+*Sesión's code is on [GitHub](https://github.com/emawritz/sesion). The safety architecture of the same system — the crisis filter and the latency protocol — is covered in a separate article.*

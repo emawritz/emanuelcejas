@@ -19,7 +19,7 @@ draft: false
 
 La mayoría de los equipos elige un modelo por producto: se paran en Opus porque es el mejor, o en Sonnet porque es el barato, y todo el sistema corre ahí. Ambas decisiones son la misma decisión mal tomada — se resolvió una vez, globalmente, para tareas que no tienen nada en común entre sí.
 
-Este es el framework que uso, y la tabla de routing real de Sesión, un agente clínico en producción cuyo costo por unidad es $0.14 por paciente al mes.
+Este es el framework que uso, y la tabla de routing real de Sesión, un agente clínico cuyo costo por unidad es $0.14 por paciente al mes.
 
 ## Las cuatro preguntas
 
@@ -39,7 +39,7 @@ Si la tarea tiene que responder en menos de 3 segundos, eso restringe la arquite
 
 ## La tabla de routing real
 
-Sesión en producción:
+Sesión:
 
 | Tarea | Modelo | Volumen | Por qué |
 |---|---|---|---|
@@ -76,4 +76,4 @@ Un sistema donde todas las tareas usan el mismo modelo es un sistema donde nadie
 
 ---
 
-*Sesión está en producción en [app.sesion.com.ar](https://app.sesion.com.ar). Cómo medí el costo por unidad está en [este artículo](/escribiendo/costo-por-usuario-agentes-ia/); la capa de seguridad, en [este otro](/escribiendo/safe-fail-agentes-dominios-sensibles/).*
+*El código de Sesión está en [GitHub](https://github.com/emawritz/sesion). Cómo medí el costo por unidad está en [este artículo](/escribiendo/costo-por-usuario-agentes-ia/); la capa de seguridad, en [este otro](/escribiendo/safe-fail-agentes-dominios-sensibles/).*
