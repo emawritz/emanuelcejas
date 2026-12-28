@@ -12,7 +12,7 @@ tags:
   - retail
   - performance
 proof: "1.824 ventas hasta las 16 h · 453 comprobantes ARCA · 0,18 s de respuesta en la última hora medida"
-draft: true
+draft: false
 ---
 
 El 23 de diciembre es el examen real de un sistema de gestión para comercios. Supermercados, mayoristas y distribuidoras tienen uno de sus días más cargados del año, y no hay segunda oportunidad: si la caja se traba, la venta se pierde y la fila sigue ahí.

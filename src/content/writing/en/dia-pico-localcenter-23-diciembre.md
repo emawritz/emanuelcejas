@@ -12,7 +12,7 @@ tags:
   - retail
   - performance
 proof: "1,824 sales by 4 PM · 453 ARCA e-invoices · 0.18 s response time in the last measured hour"
-draft: true
+draft: false
 ---
 
 December 23 is the real exam for a retail management system. Supermarkets, wholesalers and distributors have one of their busiest days of the year, and there is no second chance: if the register freezes, the sale is lost and the line is still there.
