@@ -27,7 +27,7 @@ const KNOWS_ABOUT = [
   "Tauri",
   "PostgreSQL",
   "LiveKit",
-  "AFIP Integration",
+  "ARCA e-invoicing (formerly AFIP)",
 ];
 
 const person = (locale: Locale) => ({
@@ -69,7 +69,7 @@ const person = (locale: Locale) => ({
     "https://www.linkedin.com/in/emanuel-cejas/",
   ],
   award: [
-    "Top 200 of ~3,000 applicants — Kaszek × Anthropic AI-native LATAM Hackathon 2025",
+    "Top 200 of ~3,000 applicants — Kaszek × Anthropic AI-native LATAM Hackathon 2026",
     "LocalCenter — 9 paying customers, 1+ year in production, built solo",
   ],
   seeks: {

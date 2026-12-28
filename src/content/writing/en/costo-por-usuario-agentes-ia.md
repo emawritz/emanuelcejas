@@ -84,4 +84,4 @@ An agent in production without a measured unit cost isn't a product. It's a bet 
 
 ---
 
-*Sesión's code is on [GitHub](https://github.com/emawritz/sesion). The safety architecture of the same system — the crisis filter and the latency protocol — is covered in a separate article.*
+*Sesión is live at [app.sesion.com.ar](https://app.sesion.com.ar). The safety architecture of the same system — the crisis filter and the latency protocol — is covered in a separate article.*

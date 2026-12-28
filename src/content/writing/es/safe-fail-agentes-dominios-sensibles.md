@@ -86,4 +86,4 @@ Tampoco reemplaza al profesional. Todo el diseño asume que el destino de una es
 
 ---
 
-*El código de Sesión está en [GitHub](https://github.com/emawritz/sesion). El costo por unidad del mismo sistema — $0.14 por paciente al mes — está en [este otro artículo](/escribiendo/costo-por-usuario-agentes-ia/).*
+*Sesión está en vivo en [app.sesion.com.ar](https://app.sesion.com.ar). El costo por unidad del mismo sistema — $0.14 por paciente al mes — está en [este otro artículo](/escribiendo/costo-por-usuario-agentes-ia/).*

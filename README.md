@@ -11,7 +11,7 @@ Live en [emanuelcejas.vercel.app](https://emanuelcejas.vercel.app).
 
 Senior Product Engineer construyendo **SaaS verticales y agentes IA end-to-end**.
 Seis años codeando, autodidacta. **Top 200 de ~3.000 builders** en el hackathon
-Kaszek × Anthropic 2025.
+Kaszek × Anthropic 2026.
 
 Disponible para FT remoto USD desde Buenos Aires (UTC−3).
 
@@ -23,7 +23,7 @@ Disponible para FT remoto USD desde Buenos Aires (UTC−3).
 
 | Proyecto | Stack | Repo |
 |---------|-------|------|
-| **Sesión** — Co-supervisor clínico IA para psicólogos. Construido en 5 días durante el hackathon Kaszek × Anthropic. $0.14 USD por paciente/mes medido. | SvelteKit · NestJS · Postgres · Claude Opus + Sonnet | [github.com/emawritz/sesion](https://github.com/emawritz/sesion) |
+| **Sesión** — Co-supervisor clínico IA para psicólogos. Construido en 5 días durante el hackathon Kaszek × Anthropic. $0.14 USD por paciente/mes medido. | SvelteKit · NestJS · Postgres · Claude Opus + Sonnet | [app.sesion.com.ar](https://app.sesion.com.ar) |
 | **share-sharvis / JARVIS** — Experimento personal: Multi-Agent Mission Control. Orquestación de agentes Claude Code sobre múltiples máquinas. | Tauri 2 · Rust · Svelte 5 · Tailscale | [github.com/emawritz/share-sharvis](https://github.com/emawritz/share-sharvis) |
 
 Productos en producción con clientes pagos (LocalCenter, balanza-agent) están en

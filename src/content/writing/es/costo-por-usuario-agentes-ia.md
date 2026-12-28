@@ -84,4 +84,4 @@ Un agente en producción sin costo por unidad medido no es un producto, es una a
 
 ---
 
-*El código de Sesión está en [GitHub](https://github.com/emawritz/sesion). La arquitectura de seguridad del mismo sistema — el filtro de crisis y el protocolo de latencia — está en un artículo aparte.*
+*Sesión está en vivo en [app.sesion.com.ar](https://app.sesion.com.ar). La arquitectura de seguridad del mismo sistema — el filtro de crisis y el protocolo de latencia — está en un artículo aparte.*

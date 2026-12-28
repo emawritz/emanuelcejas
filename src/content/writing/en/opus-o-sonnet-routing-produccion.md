@@ -76,4 +76,4 @@ A system where every task uses the same model is a system where nobody asked the
 
 ---
 
-*Sesión's code is on [GitHub](https://github.com/emawritz/sesion). How I measured unit cost is in [this article](/en/writing/costo-por-usuario-agentes-ia/); the safety layer is in [this one](/en/writing/safe-fail-agentes-dominios-sensibles/).*
+*Sesión is live at [app.sesion.com.ar](https://app.sesion.com.ar). How I measured unit cost is in [this article](/en/writing/costo-por-usuario-agentes-ia/); the safety layer is in [this one](/en/writing/safe-fail-agentes-dominios-sensibles/).*

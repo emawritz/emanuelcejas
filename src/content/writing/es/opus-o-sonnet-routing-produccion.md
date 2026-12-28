@@ -76,4 +76,4 @@ Un sistema donde todas las tareas usan el mismo modelo es un sistema donde nadie
 
 ---
 
-*El código de Sesión está en [GitHub](https://github.com/emawritz/sesion). Cómo medí el costo por unidad está en [este artículo](/escribiendo/costo-por-usuario-agentes-ia/); la capa de seguridad, en [este otro](/escribiendo/safe-fail-agentes-dominios-sensibles/).*
+*Sesión está en vivo en [app.sesion.com.ar](https://app.sesion.com.ar). Cómo medí el costo por unidad está en [este artículo](/escribiendo/costo-por-usuario-agentes-ia/); la capa de seguridad, en [este otro](/escribiendo/safe-fail-agentes-dominios-sensibles/).*

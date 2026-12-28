@@ -301,7 +301,7 @@ export const es: Dict = {
       lead: "Construyo productos end-to-end.",
       tail: "De idea a clientes pagando.",
     },
-    proofs: ["$0.14 / paciente · costo medido", "Sesión · open source", "Kaszek × Anthropic"],
+    proofs: ["$0.14 / paciente · costo medido", "Sesión · 5 días", "Kaszek × Anthropic"],
     scrollCue: "Empezá por el trabajo",
   },
   kaszek: {
@@ -347,7 +347,7 @@ export const es: Dict = {
           { label: "Latencia crisis", value: "< 3 s" },
           { label: "Estado", value: "Demo · hackathon" },
         ],
-        link: { label: "GitHub", href: "https://github.com/emawritz/sesion" },
+        link: { label: "Demo", href: "https://app.sesion.com.ar" },
       },
       {
         index: "02",
@@ -706,9 +706,9 @@ export const es: Dict = {
         org: "Kaszek × Anthropic",
         title: "Hackathon AI-native LATAM",
         detail:
-          "Seleccionado entre ~3,000 aplicantes. Construí Sesión en 5 días. El código es abierto.",
+          "Seleccionado entre ~3,000 aplicantes. Construí Sesión en 5 días.",
         tag: "BUILDERS · 200/3000",
-        link: { label: "Ver Sesión", href: "https://github.com/emawritz/sesion" },
+        link: { label: "Ver Sesión", href: "https://app.sesion.com.ar" },
       },
       {
         year: "2024",
@@ -832,11 +832,11 @@ export const es: Dict = {
       },
       {
         key: "quant",
-        label: "Trading Cuantitativo",
+        label: "Experimentos de trading",
         description:
-          "Sistemas quant en mercados de predicción. Multi-strategy, defensive safeguards.",
+          "Experimentos propios midiendo señales en mercados de predicción. Lo que aprendí: medir es más barato que operar.",
         accent: "#ffd60a",
-        count: "03 sistemas",
+        count: "03 experimentos",
       },
       {
         key: "rnd",
@@ -1329,7 +1329,7 @@ export const es: Dict = {
           "Claude Opus",
         ],
         links: [
-          { label: "GitHub", href: "https://github.com/emawritz/sesion" },
+          { label: "Demo", href: "https://app.sesion.com.ar" },
         ],
         why:
           "Mi terapeuta me contó que pasaba 3 horas por semana cargando turnos, facturas y notas en cuatro herramientas distintas. Vi un vertical maduro sin SaaS argentino decente — los que existen son carísimos o están podridos por dentro. Cuando salió la convocatoria del hackathon Kaszek × Anthropic, fue la excusa: 5 días, deadline real, era ahora o nunca.",
@@ -1369,8 +1369,8 @@ export const es: Dict = {
         statuses: ["SHIPPED", "REVENUE"],
         name: "LocalCenter",
         tagline:
-          "Vertical SaaS B2B para comerciantes mayoristas en Argentina. 9 clientes pagos, en producción desde 2025, integración ARCA (ex AFIP) completa (WSAA + WSFE).",
-        highlight: "9 clientes · en prod desde 2025 · ARCA WSAA + WSFE",
+          "Vertical SaaS B2B para comerciantes mayoristas en Argentina. 9 clientes pagos, en producción desde mediados de 2025, integración ARCA (ex AFIP) completa (WSAA + WSFE). El 23/12/2026 procesó casi el doble de ventas que una semana normal y 453 comprobantes ARCA en el día.",
+        highlight: "9 clientes · en prod desde mediados de 2025 · ARCA WSAA + WSFE",
         stack: [
           "Express",
           "Drizzle",
@@ -1797,7 +1797,7 @@ export const es: Dict = {
       { label: "LinkedIn", href: "https://www.linkedin.com/in/emanuel-cejas/" },
       { label: "Email", href: "mailto:emanuel.cejas.ar@gmail.com" },
       { label: "Duvaltech", href: "https://duvaltech.com.ar" },
-      { label: "Sesión", href: "https://github.com/emawritz/sesion" },
+      { label: "Sesión", href: "https://app.sesion.com.ar" },
     ],
   },
   footer: {
@@ -1852,7 +1852,7 @@ export const en: Dict = {
       lead: "I build products end-to-end.",
       tail: "From idea to paying customers.",
     },
-    proofs: ["$0.14 / patient · measured cost", "Sesión · open source", "Kaszek × Anthropic"],
+    proofs: ["$0.14 / patient · measured cost", "Sesión · 5 days", "Kaszek × Anthropic"],
     scrollCue: "Start with the work",
   },
   kaszek: {
@@ -1898,7 +1898,7 @@ export const en: Dict = {
           { label: "Crisis latency", value: "< 3 s" },
           { label: "Status", value: "Hackathon demo" },
         ],
-        link: { label: "GitHub", href: "https://github.com/emawritz/sesion" },
+        link: { label: "Demo", href: "https://app.sesion.com.ar" },
       },
       {
         index: "02",
@@ -2257,9 +2257,9 @@ export const en: Dict = {
         org: "Kaszek × Anthropic",
         title: "AI-native LATAM Hackathon",
         detail:
-          "Selected from ~3,000 applicants. Built Sesión in 5 days. The code is open source.",
+          "Selected from ~3,000 applicants. Built Sesión in 5 days.",
         tag: "BUILDERS · 200/3000",
-        link: { label: "See Sesión", href: "https://github.com/emawritz/sesion" },
+        link: { label: "See Sesión", href: "https://app.sesion.com.ar" },
       },
       {
         year: "2024",
@@ -2383,11 +2383,11 @@ export const en: Dict = {
       },
       {
         key: "quant",
-        label: "Quantitative Trading",
+        label: "Trading experiments",
         description:
-          "Quant systems on prediction markets. Multi-strategy, defensive safeguards.",
+          "Personal experiments measuring signals on prediction markets. What I learned: measuring is cheaper than trading.",
         accent: "#ffd60a",
-        count: "03 systems",
+        count: "03 experiments",
       },
       {
         key: "rnd",
@@ -2880,7 +2880,7 @@ export const en: Dict = {
           "Claude Opus",
         ],
         links: [
-          { label: "GitHub", href: "https://github.com/emawritz/sesion" },
+          { label: "Demo", href: "https://app.sesion.com.ar" },
         ],
         why:
           "My therapist told me she was spending 3 hours a week loading appointments, invoices and notes into four different tools. I saw a mature vertical with no decent Argentine SaaS — the ones that exist are expensive or rotten inside. When the Kaszek × Anthropic hackathon opened applications it was the excuse: 5 days, real deadline, now or never.",
@@ -2920,8 +2920,8 @@ export const en: Dict = {
         statuses: ["SHIPPED", "REVENUE"],
         name: "LocalCenter",
         tagline:
-          "B2B vertical SaaS for Argentine wholesale merchants. 9 paying customers, in production since 2025, full ARCA (formerly AFIP) integration (WSAA + WSFE).",
-        highlight: "9 customers · in prod since 2025 · ARCA WSAA + WSFE",
+          "B2B vertical SaaS for Argentine wholesale merchants. 9 paying customers, in production since mid-2025, full ARCA (formerly AFIP) integration (WSAA + WSFE). On Dec 23, 2026 it handled nearly double a normal week's sales and 453 ARCA invoices in one day.",
+        highlight: "9 customers · in prod since mid-2025 · ARCA WSAA + WSFE",
         stack: [
           "Express",
           "Drizzle",
@@ -3348,7 +3348,7 @@ export const en: Dict = {
       { label: "LinkedIn", href: "https://www.linkedin.com/in/emanuel-cejas/" },
       { label: "Email", href: "mailto:emanuel.cejas.ar@gmail.com" },
       { label: "Duvaltech", href: "https://duvaltech.com.ar" },
-      { label: "Sesión", href: "https://github.com/emawritz/sesion" },
+      { label: "Sesión", href: "https://app.sesion.com.ar" },
     ],
   },
   footer: {
