@@ -8,6 +8,10 @@ export default defineConfig({
   site: "https://emanuelcejas.vercel.app",
   // Static by default; only src/pages/api/* opts out with prerender = false.
   adapter: vercel(),
+  // Origin check rejects same-site POSTs behind Vercel's proxy. The only
+  // on-demand route is the public contact form (no session/cookies), so CSRF
+  // doesn't apply; it has its own honeypot + validation.
+  security: { checkOrigin: false },
   integrations: [
     sitemap({
       changefreq: "weekly",
