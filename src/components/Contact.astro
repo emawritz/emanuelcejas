@@ -161,9 +161,23 @@ for (let i = 0; i < max; i++) {
 
       <form
         class="flex items-center gap-2 border-t-[0.5px] border-[var(--color-divider)] bg-[var(--color-titlebar)] px-3 py-2.5"
-        action="mailto:emanuel.cejas.ar@gmail.com"
-        method="get"
+        id="contact-form"
+        action="/api/contact/"
+        method="post"
+        data-sent={dict.contact.thread.sent}
+        data-failed={dict.contact.thread.failed}
       >
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+        <label class="sr-only" for="contact-email">{dict.contact.thread.emailPlaceholder}</label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder={dict.contact.thread.emailPlaceholder}
+          class="w-36 shrink-0 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-3 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
+        />
         <button
           type="button"
           aria-label="More options"
@@ -180,6 +194,8 @@ for (let i = 0; i < max; i++) {
           id="imessage-input"
           name="body"
           type="text"
+          required
+          maxlength="4000"
           placeholder={dict.contact.thread.composerPlaceholder}
           class="flex-1 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-3.5 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
         />
@@ -199,6 +215,26 @@ for (let i = 0; i < max; i++) {
           </svg>
         </button>
       </form>
+      <p id="contact-status" role="status" aria-live="polite" class="px-4 pb-2 text-[12px] text-[var(--color-text-3)]"></p>
+      <script>
+        const form = document.getElementById("contact-form") as HTMLFormElement | null;
+        const status = document.getElementById("contact-status");
+        form?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+          if (btn) btn.disabled = true;
+          try {
+            const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+            if (!res.ok) throw new Error(String(res.status));
+            form.reset();
+            if (status) status.textContent = form.dataset.sent ?? "";
+          } catch {
+            if (status) status.textContent = form.dataset.failed ?? "";
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+        });
+      </script>
     </article>
 
     <aside class="window-sm self-start" data-glass>

@@ -79,6 +79,9 @@ export interface Dict {
       outgoing: string[];
       composerPlaceholder: string;
       sendAria: string;
+      emailPlaceholder: string;
+      sent: string;
+      failed: string;
     };
   };
   spotlight: {
@@ -482,6 +485,9 @@ export const es: Dict = {
       ],
       composerPlaceholder: "iMessage",
       sendAria: "Enviar mensaje",
+      emailPlaceholder: "tu@email.com",
+      sent: "Enviado. Te respondo a ese correo.",
+      failed: "No se pudo enviar. Escribime a emanuel.cejas.ar@gmail.com.",
     },
   },
   spotlight: {
@@ -2033,6 +2039,9 @@ export const en: Dict = {
       ],
       composerPlaceholder: "iMessage",
       sendAria: "Send message",
+      emailPlaceholder: "you@email.com",
+      sent: "Sent. I'll reply to that address.",
+      failed: "Couldn't send. Email me at emanuel.cejas.ar@gmail.com.",
     },
   },
   spotlight: {

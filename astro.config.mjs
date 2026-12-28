@@ -2,9 +2,12 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
 
 export default defineConfig({
   site: "https://emanuelcejas.vercel.app",
+  // Static by default; only src/pages/api/* opts out with prerender = false.
+  adapter: vercel(),
   integrations: [
     sitemap({
       changefreq: "weekly",
