@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import MenuBar from "../../components/MenuBar.astro";
+import Uses from "../../components/Uses.astro";
+import { getDict, type Locale } from "../../i18n/dictionary";
+
+const locale: Locale = "en";
+const dict = getDict(locale);
+---
+
+<Layout
+  locale={locale}
+  dict={dict}
+  title={dict.uses.meta.title}
+  description={dict.uses.meta.description}
+  pathEs="/uses"
+  pathEn="/en/uses"
+>
+  <MenuBar locale={locale} dict={dict} />
+  <main class="pt-16">
+    <Uses dict={dict} homeHref="/en/" />
+  </main>
+</Layout>

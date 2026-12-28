@@ -208,6 +208,7 @@ real users — not benchmarked, not estimated.
 - https://emanuelcejas.vercel.app/en/projects — 22-project catalog, English
 - https://emanuelcejas.vercel.app/escribiendo — technical notes, Spanish
 - https://emanuelcejas.vercel.app/en/writing — technical notes, English
+- https://emanuelcejas.vercel.app/uses/ — how he works with AI: agents, models, agent teams, MCP, machines (ES) · /en/uses/ (EN)
 - https://emanuelcejas.vercel.app/cv/ — CV, Spanish (HTML)
 - https://emanuelcejas.vercel.app/en/cv/ — CV, English (HTML)
 - https://emanuelcejas.vercel.app/llms-full.txt — full text of projects and notes

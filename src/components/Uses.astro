@@ -1,0 +1,67 @@
+---
+import type { Dict } from "../i18n/dictionary";
+
+interface Props {
+  dict: Dict;
+  homeHref: string;
+}
+
+const { dict, homeHref } = Astro.props;
+const u = dict.uses;
+---
+
+<section class="container-wide pb-10 pt-[var(--space-section)]" aria-labelledby="uses-title">
+  <a
+    href={homeHref}
+    class="mb-12 flex w-fit items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-3)] transition-colors hover:text-[var(--color-amber)]"
+  >
+    ← emanuelcejas
+  </a>
+  <p class="section-eyebrow">
+    <span class="led-dot" aria-hidden="true"></span>
+    <span>{u.eyebrow}</span>
+    <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">/ USES</span>
+  </p>
+  <h1 id="uses-title" class="section-h2 mt-6 max-w-3xl">
+    {u.title.lead} <span class="text-[rgb(var(--ink)/0.6)]">{u.title.accent}</span>
+  </h1>
+  <p class="mt-6 max-w-[62ch] text-[17px] leading-relaxed text-[var(--color-text-2)]">{u.intro}</p>
+</section>
+
+{
+  u.sections.map((sec) => (
+    <section id={sec.key} class="container-wide py-10" aria-labelledby={`uses-${sec.key}`}>
+      <div class="grid gap-6 border-t-[0.5px] border-[var(--color-divider-strong)] pt-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
+        <header class="flex flex-col gap-2">
+          <h2 id={`uses-${sec.key}`} class="text-[20px] font-semibold tracking-[-0.015em] text-[var(--color-text)]">
+            {sec.title}
+          </h2>
+          {sec.note && <p class="text-[13.5px] leading-relaxed text-[var(--color-text-3)]">{sec.note}</p>}
+        </header>
+        <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {sec.items.map((it) => (
+            <div class="flex flex-col gap-1">
+              <dt class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--color-text)]">{it.name}</dt>
+              <dd class="text-[14.5px] leading-relaxed text-[var(--color-text-2)]">{it.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  ))
+}
+
+<section class="container-wide pb-24 pt-10" aria-labelledby="uses-rules">
+  <div class="rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--glass)/0.78)] p-7 sm:p-9" data-glass>
+    <h2 id="uses-rules" class="text-[20px] font-semibold tracking-[-0.015em] text-[var(--color-text)]">{u.rules.title}</h2>
+    <ol class="mt-5 flex flex-col gap-3">
+      {u.rules.items.map((r, i) => (
+        <li class="grid grid-cols-[2.5rem_1fr] text-[15px] leading-relaxed text-[var(--color-text-2)]">
+          <span class="font-mono text-[12px] text-[var(--color-amber)]">{String(i + 1).padStart(2, "0")}</span>
+          <span>{r}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.62)]">{u.updated}</p>
+</section>

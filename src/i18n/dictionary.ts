@@ -14,6 +14,8 @@ export interface Dict {
     writingHref: string;
     build: string;
     buildHref: string;
+    uses: string;
+    usesHref: string;
     contact: string;
     contactHref: string;
     cta: string;
@@ -140,6 +142,15 @@ export interface Dict {
     location: string;
     availability: string;
     timezones: string;
+  };
+  uses: {
+    meta: { title: string; description: string };
+    eyebrow: string;
+    title: { lead: string; accent: string };
+    intro: string;
+    sections: { key: string; title: string; note?: string; items: { name: string; detail: string }[] }[];
+    rules: { title: string; items: string[] };
+    updated: string;
   };
   experience: {
     eyebrow: string;
@@ -284,6 +295,8 @@ export const es: Dict = {
     writingHref: "/escribiendo",
     build: "Stack",
     buildHref: "/#build",
+    uses: "Setup",
+    usesHref: "/uses",
     contact: "Contacto",
     contactHref: "/#contact",
     cta: "Hablemos",
@@ -709,6 +722,89 @@ export const es: Dict = {
     location: "Buenos Aires · UTC−3 · async-first",
     availability: "Disponible esta semana",
     timezones: "Cualquier timezone con overlap async · LATAM, US, EU.",
+  },
+  uses: {
+    meta: {
+      title: "Setup · cómo trabajo con IA — Emanuel Cejas",
+      description: "Las herramientas reales con las que construyo: Claude Code, Codex, Grok y Orca con equipos de agentes, 4 máquinas, MCP y las reglas que hacen que funcione.",
+    },
+    eyebrow: "Setup",
+    title: { lead: "Cómo trabajo", accent: "con IA." },
+    intro: "No uso la IA como autocompletado. Trabajo con equipos de agentes que escriben, revisan y prueban en paralelo, y yo decido qué entra a producción. Esto es lo que uso de verdad, todos los días.",
+    sections: [
+      {
+        key: "agents",
+        title: "Agentes y modelos",
+        items: [
+          { name: "Claude Code", detail: "El centro de todo. Opus para diseñar y revisar, Sonnet para implementar, Haiku para tareas de volumen. Subagentes con rol fijo por proyecto." },
+          { name: "OpenAI Codex", detail: "Segundo modelo para revisión cruzada: revisa en modo solo lectura el código que escribió Claude y encuentra lo que el mismo modelo no ve." },
+          { name: "Grok", detail: "Investigación y análisis, desde la terminal y conectado a la app de escritorio." },
+          { name: "Orca", detail: "Orquesta equipos de agentes en paralelo, cada uno en su worktree y su terminal: producto, front, back, QA, seguridad. Core Agencia se hizo así." },
+        ],
+      },
+      {
+        key: "teams",
+        title: "Equipos de agentes por proyecto",
+        note: "Cada producto tiene su propio equipo, con el mapa del código y las reglas del proyecto ya cargadas.",
+        items: [
+          { name: "Implementación", detail: "Agentes de backend, frontend, base de datos e integraciones, cada uno con las trampas de su repo documentadas." },
+          { name: "Revisión", detail: "Un revisor de código, uno de seguridad y uno que cruza capas (backend, gateway, front) buscando asimetrías." },
+          { name: "QA", detail: "Recorridos reales en el navegador con Playwright y verificación contra la base, no solo tests verdes." },
+          { name: "Coordinación", detail: "Un orquestador reparte tareas y junta resultados; lo irreversible (commits, deploys, datos de producción) lo decido yo." },
+        ],
+      },
+      {
+        key: "mcp",
+        title: "MCP y herramientas propias",
+        items: [
+          { name: "whatsapp-mcp", detail: "Mi servidor MCP: leo mensajes, transcribo audios y analizo imágenes de clientes desde la terminal, con el código al lado." },
+          { name: "lightrag-mcp", detail: "Grafo de conocimiento y búsqueda vectorial para darle contexto a los agentes." },
+          { name: "JARVIS", detail: "App nativa (Tauri + Rust) para controlar agentes en las 4 máquinas." },
+          { name: "MCP de terceros", detail: "Jira, Figma, Playwright y documentación al día (Context7)." },
+        ],
+      },
+      {
+        key: "local",
+        title: "IA local",
+        items: [
+          { name: "Whisper (MLX)", detail: "Transcripción de audio en la Mac, sin mandar nada a la nube." },
+          { name: "Kokoro", detail: "Voz sintética local para los videos de ReelForge." },
+          { name: "CLIP", detail: "Embeddings de imágenes locales para búsqueda visual." },
+        ],
+      },
+      {
+        key: "hardware",
+        title: "Máquinas",
+        note: "Conectadas por Tailscale; cada una hace lo que mejor le sale.",
+        items: [
+          { name: "ATLAS", detail: "Mac Mini M4 Pro. Orquestador y máquina principal." },
+          { name: "NOVA", detail: "Windows, i5 + RTX 3060. Backend Node." },
+          { name: "PIXEL", detail: "Pop!_OS, Ryzen + RTX 3070. Frontend y tareas de GPU." },
+          { name: "NOMAD", detail: "Laptop Ryzen 7. Móvil y respaldo." },
+        ],
+      },
+      {
+        key: "terminal",
+        title: "Terminal y editor",
+        items: [
+          { name: "Ghostty + tmux", detail: "Una grilla de paneles, uno por agente." },
+          { name: "zsh + Starship", detail: "Con herramientas en Rust: eza, bat, ripgrep, fd." },
+          { name: "VS Code", detail: "Para leer y revisar; la escritura la hacen los agentes." },
+          { name: "Homebrew", detail: "Todo el tooling de macOS." },
+        ],
+      },
+    ],
+    rules: {
+      title: "Las reglas que hacen que funcione",
+      items: [
+        "Sin un comando que lo reproduzca, un resultado no cuenta.",
+        "Un test que pasa no prueba nada hasta verlo fallar.",
+        "Los agentes no commitean ni deployan solos: lo irreversible lo decido yo.",
+        "Hooks que bloquean saltearse los controles de git.",
+        "Cada costo de IA se mide por acción del usuario antes de shippear.",
+      ],
+    },
+    updated: "Actualizado en diciembre de 2026",
   },
   experience: {
     eyebrow: "Experiencia",
@@ -1858,6 +1954,8 @@ export const en: Dict = {
     writingHref: "/en/writing",
     build: "Stack",
     buildHref: "/en/#build",
+    uses: "Setup",
+    usesHref: "/en/uses",
     contact: "Contact",
     contactHref: "/en/#contact",
     cta: "Let's talk",
@@ -2283,6 +2381,89 @@ export const en: Dict = {
     location: "Buenos Aires · UTC−3 · async-first",
     availability: "Available this week",
     timezones: "Any timezone with async overlap · LATAM, US, EU.",
+  },
+  uses: {
+    meta: {
+      title: "Setup · how I work with AI — Emanuel Cejas",
+      description: "The real tools I build with: Claude Code, Codex, Grok and Orca running agent teams, 4 machines, MCP and the rules that make it work.",
+    },
+    eyebrow: "Setup",
+    title: { lead: "How I work", accent: "with AI." },
+    intro: "I don't use AI as autocomplete. I work with teams of agents that write, review and test in parallel, and I decide what reaches production. This is what I actually use, every day.",
+    sections: [
+      {
+        key: "agents",
+        title: "Agents and models",
+        items: [
+          { name: "Claude Code", detail: "The center of everything. Opus to design and review, Sonnet to implement, Haiku for high-volume tasks. Subagents with a fixed role per project." },
+          { name: "OpenAI Codex", detail: "A second model for cross-review: it reviews, read-only, the code Claude wrote and catches what the same model misses." },
+          { name: "Grok", detail: "Research and analysis, from the terminal and wired into the desktop app." },
+          { name: "Orca", detail: "Runs agent teams in parallel, each in its own worktree and terminal: product, front end, backend, QA, security. Core Agencia was built this way." },
+        ],
+      },
+      {
+        key: "teams",
+        title: "Agent teams per project",
+        note: "Each product has its own team, with the code map and project rules preloaded.",
+        items: [
+          { name: "Implementation", detail: "Backend, front-end, database and integration agents, each with its repo's pitfalls documented." },
+          { name: "Review", detail: "A code reviewer, a security reviewer and one that cross-checks layers (backend, gateway, front end) for mismatches." },
+          { name: "QA", detail: "Real browser walkthroughs with Playwright and checks against the database, not just green tests." },
+          { name: "Coordination", detail: "An orchestrator assigns tasks and gathers results; anything irreversible (commits, deploys, production data) is my call." },
+        ],
+      },
+      {
+        key: "mcp",
+        title: "MCP and my own tools",
+        items: [
+          { name: "whatsapp-mcp", detail: "My MCP server: I read client messages, transcribe audio and analyze images from the terminal, next to the code." },
+          { name: "lightrag-mcp", detail: "Knowledge graph and vector search to give agents context." },
+          { name: "JARVIS", detail: "Native app (Tauri + Rust) to control agents across the 4 machines." },
+          { name: "Third-party MCP", detail: "Jira, Figma, Playwright and up-to-date docs (Context7)." },
+        ],
+      },
+      {
+        key: "local",
+        title: "Local AI",
+        items: [
+          { name: "Whisper (MLX)", detail: "Audio transcription on the Mac, nothing sent to the cloud." },
+          { name: "Kokoro", detail: "Local text-to-speech for ReelForge videos." },
+          { name: "CLIP", detail: "Local image embeddings for visual search." },
+        ],
+      },
+      {
+        key: "hardware",
+        title: "Machines",
+        note: "Connected over Tailscale; each one does what it does best.",
+        items: [
+          { name: "ATLAS", detail: "Mac Mini M4 Pro. Orchestrator and main machine." },
+          { name: "NOVA", detail: "Windows, i5 + RTX 3060. Node backend." },
+          { name: "PIXEL", detail: "Pop!_OS, Ryzen + RTX 3070. Front end and GPU work." },
+          { name: "NOMAD", detail: "Ryzen 7 laptop. Mobile and backup." },
+        ],
+      },
+      {
+        key: "terminal",
+        title: "Terminal and editor",
+        items: [
+          { name: "Ghostty + tmux", detail: "A grid of panes, one per agent." },
+          { name: "zsh + Starship", detail: "With Rust tools: eza, bat, ripgrep, fd." },
+          { name: "VS Code", detail: "For reading and reviewing; the agents do the writing." },
+          { name: "Homebrew", detail: "All macOS tooling." },
+        ],
+      },
+    ],
+    rules: {
+      title: "The rules that make it work",
+      items: [
+        "Without a command that reproduces it, a result doesn't count.",
+        "A passing test proves nothing until you've seen it fail.",
+        "Agents don't commit or deploy on their own: irreversible steps are my call.",
+        "Hooks that block skipping git checks.",
+        "Every AI cost is measured per user action before shipping.",
+      ],
+    },
+    updated: "Updated December 2026",
   },
   experience: {
     eyebrow: "Experience",
