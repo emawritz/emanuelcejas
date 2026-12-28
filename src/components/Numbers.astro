@@ -29,13 +29,13 @@ const { dict } = Astro.props;
     </h2>
   </header>
 
-  <dl
+  <ul
     class="grid grid-cols-1 gap-y-14 md:grid-cols-3 md:gap-y-0"
     data-numbers
   >
     {
       dict.numbers.items.map((n, idx) => (
-        <div
+        <li
           class="reveal group relative flex flex-col gap-3 md:px-10 md:first:pl-0 md:last:pr-0"
           data-reveal
           style={`--reveal-delay: ${idx * 100}ms;`}
@@ -66,10 +66,10 @@ const { dict } = Astro.props;
           <span class="mt-3 max-w-[22ch] text-[14px] leading-[1.45] text-[rgb(var(--ink)/0.65)]">
             {n.label}
           </span>
-        </div>
+        </li>
       ))
     }
-  </dl>
+  </ul>
 
   <script>
     // Counter-up animation for numeric values (only for plain integers)

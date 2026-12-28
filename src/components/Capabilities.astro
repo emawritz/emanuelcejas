@@ -62,13 +62,11 @@ const accents = [
     <div class="grid grid-cols-1 lg:grid-cols-[15rem_1fr]" data-settings>
       <aside
         class="border-b-[0.5px] border-[var(--color-divider)] bg-[var(--color-sidebar)] p-2.5 lg:border-b-0 lg:border-r-[0.5px]"
-        role="tablist"
-        aria-label={dict.build.eyebrow}
       >
-        <ul class="flex flex-row gap-1 overflow-x-auto lg:flex-col">
+        <ul class="flex flex-row gap-1 overflow-x-auto lg:flex-col" role="tablist" aria-label={dict.build.eyebrow}>
           {
             dict.build.groups.map((g, idx) => (
-              <li class="shrink-0 lg:shrink lg:w-full">
+              <li class="shrink-0 lg:shrink lg:w-full" role="presentation">
                 <button
                   type="button"
                   role="tab"

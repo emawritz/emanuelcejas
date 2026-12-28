@@ -129,6 +129,9 @@ const ogImage = new URL(ogImagePath ?? "/og/default.png", siteOrigin).href;
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
 
     <!-- Page-specific head additions (JSON-LD, extra meta, etc.) -->
     <slot name="head" />

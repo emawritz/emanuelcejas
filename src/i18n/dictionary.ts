@@ -490,7 +490,7 @@ export const es: Dict = {
         "Hola, gracias por escribir. Disponible para FT remoto USD.",
         "Decime qué fechas te sirven esta semana y te confirmo.",
       ],
-      composerPlaceholder: "iMessage",
+      composerPlaceholder: "Tu mensaje",
       sendAria: "Enviar mensaje",
       emailPlaceholder: "tu@email.com",
       sent: "Enviado. Te respondo a ese correo.",
@@ -1413,7 +1413,7 @@ export const es: Dict = {
           "Tauri 2 + Rust",
           "ARCA WSAA + WSFE",
         ],
-        links: [{ label: "App principal", href: "#" }],
+        links: [{ label: "Sitio", href: "https://localcenter.com.ar" }],
         why:
           "Mi viejo tenía un negocio de venta mayorista y todos los sistemas que probó cobraban $200k ARS/mes o estaban podridos por dentro (UI de 2008, sin API, soporte por mail con respuesta de tres días). Le armé el mío. Después le dije «esto se puede vender» — y empezamos a venderlo de boca en boca. Hoy hay 9 clientes pagos y soy el único developer, soporte y customer success del producto.",
         decisions: [
@@ -2064,7 +2064,7 @@ export const en: Dict = {
         "Hi, thanks for reaching out. Available for FT remote USD.",
         "Send me times that work this week and I'll confirm.",
       ],
-      composerPlaceholder: "iMessage",
+      composerPlaceholder: "Your message",
       sendAria: "Send message",
       emailPlaceholder: "you@email.com",
       sent: "Sent. I'll reply to that address.",
@@ -2987,7 +2987,7 @@ export const en: Dict = {
           "Tauri 2 + Rust",
           "ARCA WSAA + WSFE",
         ],
-        links: [{ label: "Main app", href: "#" }],
+        links: [{ label: "Website", href: "https://localcenter.com.ar" }],
         why:
           "My dad ran a wholesale business and every system he tried either charged $200k ARS/month or was rotten inside (2008 UI, no API, email support with three-day replies). I built him one. Then I told him «this can be sold» — and we started selling it by word of mouth. Today there are 9 paying customers and I'm the only developer, support and customer success.",
         decisions: [

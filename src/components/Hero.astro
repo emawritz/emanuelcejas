@@ -59,10 +59,9 @@ const letters = Array.from(dict.hero.name);
   <!-- Magazine cover layout: portrait left + headline block right -->
   <div class="container-wide my-auto grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
     <!-- Portrait — editorial Apple-book minimalism: no chrome, integrated with background -->
-    <figure
-      class="hero-reveal relative mx-auto w-full max-w-[480px] lg:mx-0 lg:max-w-none"
-      style="animation-delay: 350ms;"
-    >
+    <!-- No hero-reveal here: the portrait is the LCP element; fading it in from
+         opacity 0 added ~2 s of render delay on mobile. -->
+    <figure class="relative mx-auto w-full max-w-[480px] lg:mx-0 lg:max-w-none">
       <!-- Soft white halo behind portrait — gives the photo presence on the dark backdrop -->
       <span
         class="pointer-events-none absolute -inset-10 -z-10 rounded-[2rem] opacity-60 blur-[80px]"
@@ -97,7 +96,7 @@ const letters = Array.from(dict.hero.name);
 
       <!-- Single tiny signature mark, bottom-left, almost imperceptible -->
       <figcaption
-        class="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-faint)]"
+        class="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[rgb(var(--ink)/0.62)]"
       >
         <span class="flex items-center gap-2">
           <span
@@ -143,7 +142,7 @@ const letters = Array.from(dict.hero.name);
         style="font-size: clamp(1.375rem, 2.4vw, 1.875rem); font-weight: 300; animation-delay: 1200ms;"
       >
         {dict.hero.statement.lead}{" "}
-        <span class="text-[rgb(var(--ink)/0.55)]">{dict.hero.statement.tail}</span>
+        <span class="text-[rgb(var(--ink)/0.64)]">{dict.hero.statement.tail}</span>
       </p>
 
       <span
@@ -179,16 +178,16 @@ const letters = Array.from(dict.hero.name);
         class="hero-reveal mt-2 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 self-center border-t-[0.5px] border-[rgb(var(--ink)/0.1)] pt-5 text-left text-[13px] lg:self-stretch"
         style="animation-delay: 2200ms;"
       >
-        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.35)]">/ Role</dt>
+        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.62)]">/ Role</dt>
         <dd class="text-[rgb(var(--ink)/0.85)]">{dict.personal.role}</dd>
 
-        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.35)]">/ Based</dt>
+        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.62)]">/ Based</dt>
         <dd class="text-[rgb(var(--ink)/0.65)]">{dict.personal.location}</dd>
 
-        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.35)]">/ Timezones</dt>
+        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.62)]">/ Timezones</dt>
         <dd class="text-[rgb(var(--ink)/0.65)]">{dict.personal.timezones}</dd>
 
-        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.35)]">/ CV</dt>
+        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.62)]">/ CV</dt>
         <dd class="text-[rgb(var(--ink)/0.85)]">
           <a href={dict.hero.cv.webHref} class="link-underline hover:text-[var(--color-blue)]">{dict.hero.cv.web}</a>
           <span class="mx-1.5 text-[rgb(var(--ink)/0.3)]">·</span>
@@ -198,7 +197,7 @@ const letters = Array.from(dict.hero.name);
 
       <a
         href="#work"
-        class="hero-reveal group mt-6 inline-flex items-center gap-3 self-center text-[rgb(var(--ink)/0.65)] transition-colors duration-300 hover:text-[var(--color-text)] lg:self-start"
+        class="hero-reveal group mt-6 inline-flex items-center gap-3 self-center text-[rgb(var(--ink)/0.7)] transition-colors duration-300 hover:text-[var(--color-text)] lg:self-start"
         style="animation-delay: 2500ms;"
       >
         <span class="font-mono text-[10.5px] uppercase tracking-[0.24em]">

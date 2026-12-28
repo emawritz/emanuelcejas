@@ -123,6 +123,7 @@ for (let i = 0; i < max; i++) {
         <li class="flex justify-start">
           <span
             class="inline-flex items-center gap-1 rounded-[18px] bg-[rgb(var(--glass)/0.7)] px-3 py-2"
+            role="img"
             aria-label="Typing"
           >
             <span class="size-1.5 rounded-full bg-[var(--color-text-2)] motion-safe:animate-bounce" style="animation-delay:0ms;"></span>
@@ -160,7 +161,7 @@ for (let i = 0; i < max; i++) {
       </script>
 
       <form
-        class="flex items-center gap-2 border-t-[0.5px] border-[var(--color-divider)] bg-[var(--color-titlebar)] px-3 py-2.5"
+        class="flex flex-wrap items-center gap-2 border-t-[0.5px] border-[var(--color-divider)] bg-[var(--color-titlebar)] px-3 py-2.5"
         id="contact-form"
         action="/api/contact/"
         method="post"
@@ -176,17 +177,8 @@ for (let i = 0; i < max; i++) {
           required
           autocomplete="email"
           placeholder={dict.contact.thread.emailPlaceholder}
-          class="w-36 shrink-0 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-3 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
+          class="w-full rounded-full sm:w-36 sm:shrink-0 border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-3 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
         />
-        <button
-          type="button"
-          aria-label="More options"
-          class="inline-flex size-7 items-center justify-center rounded-full text-[var(--color-text-2)] transition-colors hover:bg-[rgb(var(--ink)/0.08)] hover:text-[var(--color-blue)]"
-        >
-          <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
-            <path d="M5 11h14v2H5v-2zm7-7v6h-2V4h2zm0 10v6h-2v-6h2z" />
-          </svg>
-        </button>
         <label class="sr-only" for="imessage-input">
           {dict.contact.thread.composerPlaceholder}
         </label>
@@ -197,7 +189,7 @@ for (let i = 0; i < max; i++) {
           required
           maxlength="4000"
           placeholder={dict.contact.thread.composerPlaceholder}
-          class="flex-1 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-3.5 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
+          class="min-w-0 flex-1 rounded-full border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--ink)/0.05)] px-3.5 py-1.5 text-[13.5px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus:border-[var(--color-blue)] focus:outline-none"
         />
         <button
           type="submit"
