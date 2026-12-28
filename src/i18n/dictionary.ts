@@ -141,6 +141,11 @@ export interface Dict {
     availability: string;
     timezones: string;
   };
+  experience: {
+    eyebrow: string;
+    title: string;
+    items: { period: string; role: string; org: string; detail: string }[];
+  };
   recognition: {
     eyebrow: string;
     title: string;
@@ -682,7 +687,7 @@ export const es: Dict = {
     attribution: "— mi abuelo, taller mecánico, 1998",
     paragraphs: [
       "Tenía 11 años y trabajaba con mi abuelo en su taller mecánico. Él me ponía a desarmar todo: motores, carburadores, cajas de cambio. Un día le pregunté: «Abuelo, ¿por qué me hacés desarmar todo?» Me miró y me dijo la frase de arriba. Tardé veinte años en entender qué me estaba enseñando.",
-      "El código vino tarde. Recién en 2020, a los 23, agarré JavaScript por mi cuenta. Sin bootcamp ni mentor — solo la misma lógica del taller aplicada a otra cosa: desarmar hasta entender, después armar mejor. En 2024 sumé la carrera de Analista de Sistemas en la UAI, que sigo cursando. Seis años programando todos los días, dos cobrando por hacerlo.",
+      "El código vino tarde. Recién en 2020, a los 23, agarré JavaScript por mi cuenta. Sin bootcamp ni mentor — solo la misma lógica del taller aplicada a otra cosa: desarmar hasta entender, después armar mejor. En 2024 sumé la carrera de Analista de Sistemas en la UAI, que sigo cursando. Seis años programando todos los días, cinco de ellos cobrando por hacerlo.",
       "Hoy sigo desarmando cosas, pero ahora son ideas. Las desarmo para entender cómo construirlas. Un equipo que quiere meter IA en su producto pero no sabe por dónde, un vertical que nadie atacó todavía, una idea que existe en la cabeza de alguien pero no en producción — todas son piezas que se pueden imaginar, diseñar y armar desde cero. La lógica del taller sigue intacta: si lo entendés, lo podés hacer.",
       "Pasé por empresas. Me enseñaron a hacer tickets, a esperar specs, a delegar deploys. Aprendí el oficio ahí. Después descubrí que me rinde más solo, cerrando el loop entero. Hace 6 años que construyo productos así, end-to-end. LocalCenter, Sesión, JARVIS — no son features que mantengo, son productos que existen porque los pensé, los diseñé y los lancé yo.",
       "Hoy busco un equipo donde eso valga. No quiero ser el ingeniero que recibe tickets. Quiero ser el que cierra el loop: idea, código, deploy, cliente, feedback, iteración. Si tu producto IA necesita salir del laboratorio y empezar a cobrar, probablemente sea el que buscás.",
@@ -705,6 +710,17 @@ export const es: Dict = {
     availability: "Disponible esta semana",
     timezones: "Cualquier timezone con overlap async · LATAM, US, EU.",
   },
+  experience: {
+    eyebrow: "Experiencia",
+    title: "Dónde aprendí el oficio.",
+    items: [
+      { period: "Jul 2026 — hoy", role: "Senior Full Stack Engineer", org: "UMA Health", detail: "Plataforma de telemedicina: el alta y la habilitación de profesionales, y las herramientas del equipo de Operaciones. NestJS, Firestore, Postgres, Next.js." },
+      { period: "Jul 2025 — hoy", role: "Founder & Senior Product Engineer", org: "Duvaltech", detail: "Mi estudio. De acá salieron LocalCenter, Sesión, BoletoLive, Core Agencia y Escena." },
+      { period: "Ene 2025 — Dic 2025", role: "Software Engineer", org: "Softtek", detail: "Aplicaciones empresariales en Angular y Node.js para la infraestructura energética de YPF." },
+      { period: "Nov 2021 — Ene 2025", role: "Full Stack Developer", org: "Soflex", detail: "Aplicaciones full stack: frontend en Angular, backend en Node.js." },
+      { period: "2020 — Oct 2021", role: "Developer independiente", org: "PyMEs", detail: "Software a medida: sitios, sistemas de gestión y automatizaciones." },
+    ],
+  },
   recognition: {
     eyebrow: "Reconocimiento",
     title: "Lo que validó el trabajo.",
@@ -719,7 +735,7 @@ export const es: Dict = {
         link: { label: "Ver Sesión", href: "https://app.sesion.com.ar" },
       },
       {
-        year: "2024",
+        year: "2025",
         org: "LocalCenter",
         title: "9 clientes pagos · +1 año en producción",
         detail:
@@ -2245,7 +2261,7 @@ export const en: Dict = {
     attribution: "— my grandfather, mechanic's shop, 1998",
     paragraphs: [
       "I was 11 and I worked with my grandfather at his mechanic's shop. He had me take apart everything: engines, carburetors, gearboxes. One day I asked him: «Grandpa, why do you make me take apart everything?» He looked at me and said the line above. It took me twenty years to understand what he was teaching me.",
-      "Code came late. Not until 2020, at 23, did I pick up JavaScript on my own. No bootcamp, no mentor — just the same shop logic applied to a different thing: take it apart until you get it, then put it back together better. In 2024 I started a Systems Analyst degree at UAI, which I'm still taking. Six years coding every day, two getting paid for it.",
+      "Code came late. Not until 2020, at 23, did I pick up JavaScript on my own. No bootcamp, no mentor — just the same shop logic applied to a different thing: take it apart until you get it, then put it back together better. In 2024 I started a Systems Analyst degree at UAI, which I'm still taking. Six years coding every day, five of them getting paid for it.",
       "Today I'm still taking things apart, but now they're ideas. I take them apart to understand how to build them. A team that wants to add AI to their product but doesn't know where to start, a vertical no one attacked yet, an idea that exists in someone's head but not in production — they're all pieces you can imagine, design and build from scratch. The shop logic still holds: if you understand it, you can make it.",
       "I worked at companies. They taught me to write tickets, wait for specs, hand off deploys. I learned the craft there. Then I found I move faster solo, closing the full loop. For the past 6 years I've been building products that way, end-to-end. LocalCenter, Sesión, JARVIS — they're not features I maintain, they're products that exist because I thought them, designed them, and shipped them.",
       "Now I'm looking for a team where that matters. I don't want to be the engineer who gets tickets. I want to be the one who closes the loop: idea, code, deploy, customer, feedback, iteration. If your AI product needs to leave the lab and start charging money, I'm probably who you're looking for.",
@@ -2268,6 +2284,17 @@ export const en: Dict = {
     availability: "Available this week",
     timezones: "Any timezone with async overlap · LATAM, US, EU.",
   },
+  experience: {
+    eyebrow: "Experience",
+    title: "Where I learned the craft.",
+    items: [
+      { period: "Jul 2026 — now", role: "Senior Full Stack Engineer", org: "UMA Health", detail: "Telemedicine platform: provider onboarding and credentialing, and tooling for the Operations team. NestJS, Firestore, Postgres, Next.js." },
+      { period: "Jul 2025 — now", role: "Founder & Senior Product Engineer", org: "Duvaltech", detail: "My studio. Home of LocalCenter, Sesión, BoletoLive, Core Agencia and Escena." },
+      { period: "Jan 2025 — Dec 2025", role: "Software Engineer", org: "Softtek", detail: "Enterprise applications in Angular and Node.js for YPF's energy infrastructure." },
+      { period: "Nov 2021 — Jan 2025", role: "Full Stack Developer", org: "Soflex", detail: "Full stack applications: Angular front end, Node.js backend." },
+      { period: "2020 — Oct 2021", role: "Independent Developer", org: "Small businesses", detail: "Custom software: websites, management systems and automations." },
+    ],
+  },
   recognition: {
     eyebrow: "Recognition",
     title: "What validated the work.",
@@ -2282,7 +2309,7 @@ export const en: Dict = {
         link: { label: "See Sesión", href: "https://app.sesion.com.ar" },
       },
       {
-        year: "2024",
+        year: "2025",
         org: "LocalCenter",
         title: "9 paying customers · 1+ year in production",
         detail:
