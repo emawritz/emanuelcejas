@@ -1,4 +1,5 @@
 ---
+import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 import type { Locale, Dict } from "../i18n/dictionary";
 
@@ -286,5 +287,6 @@ const ogImage = new URL("/og/default.png", siteOrigin).href;
         targets.forEach((el) => io.observe(el));
       }
     </script>
+    <Analytics />
   </body>
 </html>
