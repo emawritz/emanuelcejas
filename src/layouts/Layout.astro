@@ -10,6 +10,8 @@ interface Props {
   title?: string;
   /** Override the default page description (from dict.meta.description) */
   description?: string;
+  /** Path under public/ for og:image, e.g. /og/es-proyectos.png */
+  ogImagePath?: string;
   /** Path of this page's ES + EN equivalent for canonical/hreflang.
    *  Pass the ES path (e.g. "/proyectos"). EN is derived. */
   pathEs?: string;
@@ -25,6 +27,7 @@ const {
   dict,
   title,
   description,
+  ogImagePath,
   pathEs = "/",
   pathEn = "/en/",
   keywords,
@@ -45,7 +48,7 @@ const esUrl = new URL(ensureSlash(pathEs), siteOrigin).href;
 const enUrl = new URL(ensureSlash(pathEn), siteOrigin).href;
 
 // OG image — 1200×630 branded banner
-const ogImage = new URL("/og/default.png", siteOrigin).href;
+const ogImage = new URL(ogImagePath ?? "/og/default.png", siteOrigin).href;
 ---
 
 <!doctype html>

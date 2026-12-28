@@ -187,6 +187,13 @@ const letters = Array.from(dict.hero.name);
 
         <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.35)]">/ Timezones</dt>
         <dd class="text-[rgb(var(--ink)/0.65)]">{dict.personal.timezones}</dd>
+
+        <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-[rgb(var(--ink)/0.35)]">/ CV</dt>
+        <dd class="text-[rgb(var(--ink)/0.85)]">
+          <a href={dict.hero.cv.webHref} class="link-underline hover:text-[var(--color-blue)]">{dict.hero.cv.web}</a>
+          <span class="mx-1.5 text-[rgb(var(--ink)/0.3)]">·</span>
+          <a href={dict.hero.cv.pdfHref} download class="link-underline hover:text-[var(--color-blue)]" data-cv-download>{dict.hero.cv.pdf} ↓</a>
+        </dd>
       </dl>
 
       <a

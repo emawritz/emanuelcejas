@@ -14,6 +14,11 @@ export default defineConfig({
   security: { checkOrigin: false },
   integrations: [
     sitemap({
+      // Static CV pages live in public/, outside the page router.
+      customPages: [
+        "https://emanuelcejas.vercel.app/cv/",
+        "https://emanuelcejas.vercel.app/en/cv/",
+      ],
       changefreq: "weekly",
       priority: 0.8,
       lastmod: new Date(),

@@ -68,7 +68,7 @@ const ogSvg = `
   </text>
 
   <text x="60" y="585" fill="#ffd60a" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" letter-spacing="2">
-    ★ TOP 200 / 3000 BUILDERS — KASZEK × ANTHROPIC 2025
+    ★ TOP 200 / 3000 BUILDERS — KASZEK × ANTHROPIC 2026
   </text>
 
   <!-- Right side: monogram with green dot -->
@@ -79,7 +79,7 @@ const ogSvg = `
     </text>
   </g>
   <text x="1010" y="585" fill="rgba(255,255,255,0.4)" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2">
-    EMANUELCEJAS.COM
+    EMANUELCEJAS.VERCEL.APP
   </text>
 </svg>
 `;

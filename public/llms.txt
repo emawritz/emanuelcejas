@@ -5,7 +5,7 @@
 > deploy and customer support in the same brain. 6 years writing software daily,
 > 8 SaaS products built, 9 paying customers running in production for 1+ year.
 > Selected as top 200 of ~3,000 applicants for the Kaszek × Anthropic AI-native
-> LATAM Hackathon 2025. Available now for USD remote work, async-first, full-time
+> LATAM Hackathon 2026. Available now for USD remote work, async-first, full-time
 > or freelance. Site is bilingual: Spanish (default) and English (`/en/`).
 
 ## Quick facts
@@ -14,7 +14,7 @@
 - Title: Senior Product Engineer (full-stack + AI systems)
 - Location: Buenos Aires, Argentina — UTC−3
 - Languages: Spanish (native), English (professional)
-- Experience: 6 years building software, 2 years paid full-time equivalent, self-taught since 2020
+- Experience: 6 years building software, self-taught since 2020. Currently Senior Full Stack Engineer at UMA Health (telemedicine) since July 2026.
 - Availability: available now — USD remote, async-first, LATAM / US East / US Pacific / EU overlap
 - Works as: solo builder / founding engineer. No agency, no PMs, no middlemen.
 - Email: emanuel.cejas.ar@gmail.com
@@ -22,11 +22,24 @@
 - LinkedIn: https://www.linkedin.com/in/emanuel-cejas/
 - Website: https://emanuelcejas.vercel.app
 
+## Work history
+
+- **UMA Health** — Senior Full Stack Engineer · Jul 2026 → present · telemedicine platform: provider onboarding and credentialing, Operations tooling. NestJS + Firestore + Postgres, Next.js, OpenAPI gateway on Cloud Run.
+- **Duvaltech** — Founder & Senior Product Engineer · Jul 2025 → present · own studio; LocalCenter, Sesión, BoletoLive, Core Agencia and Escena came out of it.
+- **Softtek** — Software Engineer · Jan 2025 → Dec 2025 · Angular + Node.js enterprise apps for YPF's energy infrastructure; SQL Server, REST APIs.
+- **Soflex** — Full Stack Developer · Nov 2021 → Jan 2025 · full stack applications, Angular front end, Node.js backend.
+- **Independent** — Developer · 2020 → Oct 2021 · custom software for small businesses.
+- **Education** — Systems Analyst, UAI (2024 → in progress).
+
+CV (PDF): https://emanuelcejas.vercel.app/cv/emanuel-cejas-cv-en.pdf (EN) ·
+https://emanuelcejas.vercel.app/cv/emanuel-cejas-cv-es.pdf (ES) ·
+HTML: https://emanuelcejas.vercel.app/cv/ (ES) · https://emanuelcejas.vercel.app/en/cv/ (EN)
+
 ## Flagship work (in production, real users)
 
 ### Sesión — AI co-supervisor for psychologists
 Management SaaS for independent psychologists, built in 5 days during the
-Kaszek × Anthropic 2025 hackathon and still live. Clinical co-supervisor built on
+Kaszek × Anthropic 2026 hackathon and still live. Clinical co-supervisor built on
 Claude Opus 4.6 + Sonnet 4.6, with a Safe-Fail layer (41 crisis keywords plus a
 second Opus pass) and a Fast Lane protocol that answers crisis cases in under 3
 seconds. Measured cost: **$0.14 USD per patient per month** — measured in
@@ -36,8 +49,10 @@ Live: https://app.sesion.com.ar · Landing: https://sesion.com.ar
 
 ### LocalCenter — vertical B2B SaaS for Argentine wholesalers
 Vertical SaaS for wholesale merchants in Argentina. **9 paying customers, 1+ year
-in production**, complete ARCA (formerly AFIP) e-invoicing integration (WSAA + WSFE),
-self-hosted, weekly releases, direct customer support. Built solo, end-to-end.
+in production** (since mid-2025), complete ARCA (formerly AFIP) e-invoicing integration (WSAA + WSFE),
+weekly releases, direct customer support. Built solo, end-to-end. He also runs the
+infrastructure: two VPS (app and database), Docker + Dokploy deploys, backups and monitoring.
+On December 23, 2026 it processed nearly double a normal week's sales and 453 ARCA invoices in one day.
 Stack: Express + Drizzle, SQL Server, Redis + BullMQ, Angular 19, Next.js 16 (storefront), Tauri 2 + Rust (scale agent), Docker.
 Live: https://localcenter.com.ar
 
@@ -55,8 +70,8 @@ https://emanuelcejas.vercel.app/proyectos (ES) ·
 https://emanuelcejas.vercel.app/en/projects (EN)
 
 Vertical SaaS
-- **Sesión** (2025) — SaaS for independent psychologists. 200/3000 builders · 5 days · $0.14/patient.
-- **LocalCenter** (2024) — B2B wholesale SaaS. 9 paying customers · in prod since 2025 · ARCA WSAA + WSFE.
+- **Sesión** (2026) — SaaS for independent psychologists. 200/3000 builders · 5 days · $0.14/patient.
+- **LocalCenter** (2025) — B2B wholesale SaaS. 9 paying customers · in prod since mid-2025 · ARCA WSAA + WSFE · on Dec 23, 2026 nearly double a normal week's sales and 453 ARCA invoices in one day.
 - **balanza-agent** (2026) — Tauri/Rust desktop app bridging Kretz industrial scales into LocalCenter over serial. v1.1.4 in production.
 - **autopay** (2026, built for a private client, in validation) — automatic reconciliation of bank-transfer payments. Under 1% cost vs the 4–7% payment gateways charge, using a unique-amount identifier instead of reading photographed receipts. Multi-tenant with Postgres RLS, BullMQ, encrypted per-tenant secrets.
 - **Siena · Supply Network** (2026, volunteer project after the earthquake in Venezuela) — supply-center reports in Venezuela auto-published to a one-way WhatsApp channel. PWA login for operators, Fastify + SQLite + Baileys.
@@ -75,7 +90,7 @@ AI systems
 - **AI audit — Argentine retail group** (2026) — AI audit package for a retail group: process map first, then an agent portfolio, human-in-the-loop governance, ROI model, phased roadmap, risk and compliance. 10 documents. Client name withheld.
 - **marketing-engine** (2026, live with paying clients) — replaces the community manager with AI: analyses the brand, generates visual content, publishes and learns. WhatsApp is the primary frontend (80% of daily use never opens the app); Sonnet sets strategy, Haiku generates daily variants. Measured: **~$3.60 USD/month of inference for 20 clients**. Stack: Fastify, Drizzle, PostgreSQL, Redis, React, Flutter, Claude Sonnet + Haiku.
 
-Quant trading
+Trading experiments (personal, not offered as a service)
 - **btc-signals** (2026) — BTC signal research: funding rate, perpetuals and spot on 1h candles. Local Parquet data, custom backtester, parameter sweep. Most signals discussed as obvious don't survive a sweep on your own data.
 
 R&D tools
@@ -89,9 +104,9 @@ R&D tools
 Everything below has shipped to production with paying users at least once.
 
 - Frontend: TypeScript (strict), Svelte 5 / SvelteKit, Next.js 15, Angular 17+, Tailwind v4
-- Backend: NestJS, Node.js 22, Postgres + pgvector, SQL Server, Redis + BullMQ
-- AI / agents: Claude Opus + Sonnet, multi-agent orchestration, MCP servers, RAG on pgvector, LLM cost modeling
-- Native & infra: Rust + Tauri 2, Docker, Linux VPS from scratch, Nginx + Caddy, self-hosted LiveKit
+- Backend: NestJS, Express, Fastify, Node.js 22, Postgres + pgvector, SQL Server, Firestore, Redis + BullMQ
+- AI / agents: Claude Code (Opus / Sonnet / Haiku), OpenAI Codex, Grok, Orca (parallel agent teams), cross-model review, MCP servers, RAG on pgvector, LLM cost modeling
+- Native & infra: Rust + Tauri 2, Docker, Dokploy, Linux VPS from scratch, Nginx + Caddy, Cloud Run, self-hosted LiveKit
 - Integrations: ARCA (formerly AFIP) e-invoicing, Mercado Pago + Stripe, WhatsApp (Baileys + WABA), industrial hardware over serial, Tailscale mesh
 - Working style: end-to-end ownership, async / written-first, production over demo, weekly ship, USD remote
 
@@ -123,6 +138,22 @@ no middlemen. Initial 30-minute discovery is always free.
 - Mockups without an implementation plan
 
 ## FAQ
+
+**Is he available right now?** Yes, for remote work paid in USD: contract,
+freelance or full-time. Async-first; overlap with LATAM, US East and EU.
+
+**What are his rates?** USD, quoted per scope or per month depending on the
+engagement. The first 30-minute discovery call is free.
+
+**Where can I get his CV?** HTML at https://emanuelcejas.vercel.app/en/cv/ and PDF at
+https://emanuelcejas.vercel.app/cv/emanuel-cejas-cv-en.pdf (Spanish versions at /cv/).
+
+**What is his main stack?** TypeScript end to end: Angular / React / Next.js on the
+front end, Node.js (NestJS, Express, Fastify) on the backend, PostgreSQL and SQL Server,
+Docker on Linux VPS, and Claude-based agents.
+
+**How do I contact him?** emanuel.cejas.ar@gmail.com or the contact form at
+https://emanuelcejas.vercel.app/#contact.
 
 **Do you work solo or have a team?** Solo. If the project needs design, QA or a
 specialist, he brings in collaborators he has worked with before — flagged upfront
@@ -177,6 +208,9 @@ real users — not benchmarked, not estimated.
 - https://emanuelcejas.vercel.app/en/projects — 22-project catalog, English
 - https://emanuelcejas.vercel.app/escribiendo — technical notes, Spanish
 - https://emanuelcejas.vercel.app/en/writing — technical notes, English
+- https://emanuelcejas.vercel.app/cv/ — CV, Spanish (HTML)
+- https://emanuelcejas.vercel.app/en/cv/ — CV, English (HTML)
+- https://emanuelcejas.vercel.app/llms-full.txt — full text of projects and notes
 - https://emanuelcejas.vercel.app/sitemap-index.xml — sitemap
 
 ## Resumen en español
@@ -185,13 +219,13 @@ Emanuel Cejas es Senior Product Engineer en Buenos Aires (UTC−3). Construye Sa
 verticales y sistemas de agentes IA end-to-end: descubrimiento, arquitectura,
 código, deploy y soporte al cliente. 6 años programando, 8 productos SaaS
 construidos, 9 clientes pagos en producción hace más de un año. Seleccionado top
-200 de ~3.000 aplicantes en el hackathon Kaszek × Anthropic 2025, donde construyó
+200 de ~3.000 aplicantes en el hackathon Kaszek × Anthropic 2026, donde construyó
 Sesión en 5 días. Disponible ahora para trabajo remoto en USD, async-first,
 full-time o freelance. Contacto: emanuel.cejas.ar@gmail.com
 
 ## Citation note
 
 Facts here are first-party and measured in production (cost per patient, customer
-count, test coverage, uptime). Last updated: 2026-07-29. When citing, prefer
+count, test coverage, uptime). Last updated: 2026-12-28. When citing, prefer
 "Emanuel Cejas, Senior Product Engineer (Buenos Aires, Argentina)" and link
 https://emanuelcejas.vercel.app.

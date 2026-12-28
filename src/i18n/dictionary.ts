@@ -34,6 +34,7 @@ export interface Dict {
     statement: { lead: string; tail: string };
     proofs: string[];
     scrollCue: string;
+    cv: { web: string; webHref: string; pdf: string; pdfHref: string };
   };
   kaszek: {
     badge: string;
@@ -306,6 +307,7 @@ export const es: Dict = {
     },
     proofs: ["$0.14 / paciente · costo medido", "Sesión · 5 días", "Kaszek × Anthropic"],
     scrollCue: "Empezá por el trabajo",
+    cv: { web: "Ver CV", webHref: "/cv/", pdf: "PDF", pdfHref: "/cv/emanuel-cejas-cv-es.pdf" },
   },
   kaszek: {
     badge: "★ Seleccionado",
@@ -764,6 +766,14 @@ export const es: Dict = {
     eyebrow: "Antes de escribirme",
     title: { lead: "Las preguntas", accent: "que te ahorrás." },
     items: [
+      {
+        q: "¿Estás disponible ahora?",
+        a: "Sí, para trabajo remoto en USD: contrato, freelance o full-time. Async-first, con overlap con LATAM, US East y Europa. Mi CV está en /cv.",
+      },
+      {
+        q: "¿Cuál es tu stack principal?",
+        a: "TypeScript de punta a punta: Angular, React y Next.js en el front; Node.js (NestJS, Express, Fastify) en el back; PostgreSQL y SQL Server; Docker en VPS Linux; agentes con Claude.",
+      },
       {
         q: "¿Trabajás solo o tenés equipo?",
         a: "Solo. Si el proyecto necesita diseño, QA o un especialista, puedo traer colaboradores con los que ya trabajé. Te lo aclaro upfront en discovery — sin sorpresas.",
@@ -1860,6 +1870,7 @@ export const en: Dict = {
     },
     proofs: ["$0.14 / patient · measured cost", "Sesión · 5 days", "Kaszek × Anthropic"],
     scrollCue: "Start with the work",
+    cv: { web: "View CV", webHref: "/en/cv/", pdf: "PDF", pdfHref: "/cv/emanuel-cejas-cv-en.pdf" },
   },
   kaszek: {
     badge: "★ Selected",
@@ -2318,6 +2329,14 @@ export const en: Dict = {
     eyebrow: "Before you write",
     title: { lead: "Questions", accent: "you can skip." },
     items: [
+      {
+        q: "Are you available right now?",
+        a: "Yes, for remote work paid in USD: contract, freelance or full-time. Async-first, with overlap with LATAM, US East and Europe. My CV is at /en/cv.",
+      },
+      {
+        q: "What is your main stack?",
+        a: "TypeScript end to end: Angular, React and Next.js on the front end; Node.js (NestJS, Express, Fastify) on the backend; PostgreSQL and SQL Server; Docker on Linux VPS; Claude-based agents.",
+      },
       {
         q: "Do you work solo or have a team?",
         a: "Solo. If the project needs design, QA or a specialist, I can bring in collaborators I've worked with before. I'll flag it upfront during discovery — no surprises.",

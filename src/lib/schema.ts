@@ -27,6 +27,10 @@ const KNOWS_ABOUT = [
   "Tauri",
   "PostgreSQL",
   "LiveKit",
+  "Node.js",
+  "Next.js",
+  "Firestore",
+  "Docker",
   "ARCA e-invoicing (formerly AFIP)",
 ];
 
@@ -67,7 +71,13 @@ const person = (locale: Locale) => ({
   sameAs: [
     "https://github.com/emawritz",
     "https://www.linkedin.com/in/emanuel-cejas/",
+    "https://duvaltech.com.ar",
   ],
+  worksFor: [
+    { "@type": "Organization", name: "UMA Health" },
+    { "@type": "Organization", name: "Duvaltech", url: "https://duvaltech.com.ar" },
+  ],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Abierta Interamericana (UAI)" },
   award: [
     "Top 200 of ~3,000 applicants — Kaszek × Anthropic AI-native LATAM Hackathon 2026",
     "LocalCenter — 9 paying customers, 1+ year in production, built solo",
