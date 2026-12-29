@@ -4,6 +4,7 @@ import MenuBar from "../components/MenuBar.astro";
 import Hero from "../components/Hero.astro";
 import Numbers from "../components/Numbers.astro";
 import Recognition from "../components/Recognition.astro";
+import GitHubActivity from "../components/GitHubActivity.astro";
 import Experience from "../components/Experience.astro";
 import Work from "../components/Work.astro";
 import Archive from "../components/Archive.astro";
@@ -50,6 +51,7 @@ const dict = getDict(locale);
   <main class="pt-16">
     <Hero dict={dict} />
     <Numbers dict={dict} />
+    <GitHubActivity locale={locale} />
     <Experience dict={dict} />
     <Recognition dict={dict} />
     <Work dict={dict} />
