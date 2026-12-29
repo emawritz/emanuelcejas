@@ -175,7 +175,7 @@ const stackOverflow = item.stack.length - visibleStack.length;
               href={item.links[0]?.href}
               target={item.links[0]?.href.startsWith("http") ? "_blank" : undefined}
               rel={item.links[0]?.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              class="link-underline shrink-0 text-[12px] text-[var(--color-text-3)] transition-colors hover:text-[var(--color-text)]"
+              class="link-underline inline-flex min-h-6 shrink-0 items-center py-1 text-[12px] text-[var(--color-text-3)] transition-colors hover:text-[var(--color-text)]"
               onclick="event.stopPropagation()"
             >
               ↗ {item.links[0]?.label}

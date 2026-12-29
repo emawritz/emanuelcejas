@@ -8,11 +8,12 @@ interface Props {
 const { name, description, github } = Astro.props;
 
 const cpuBars = [42, 78, 56, 92, 71, 88, 63, 81, 49, 95, 67, 84];
-const procs = [
-  { name: "claude-sonnet", pct: 38 },
-  { name: "claude-opus", pct: 12 },
-  { name: "tauri-host", pct: 22 },
-  { name: "tailscale-mesh", pct: 8 },
+// ponytail: real machines, no fake usage numbers
+const hosts = [
+  { name: "ATLAS", spec: "M4 Pro" },
+  { name: "NOVA", spec: "RTX 3060" },
+  { name: "PIXEL", spec: "RTX 3070" },
+  { name: "NOMAD", spec: "Ryzen 7" },
 ];
 ---
 
@@ -40,7 +41,7 @@ const procs = [
       </div>
     </div>
     <span class="text-[11px] font-medium text-[var(--color-activity-cpu)]">
-      4 procs
+      4 hosts
     </span>
   </header>
 
@@ -60,14 +61,14 @@ const procs = [
 
   <ul class="flex flex-col gap-2.5 border-t border-[var(--color-divider)] pt-4">
     {
-      procs.map((p) => (
+      hosts.map((p) => (
         <li class="flex items-center justify-between gap-3 text-[12.5px]">
           <span class="flex items-center gap-2 text-[var(--color-text-2)]">
             <span class="size-1.5 rounded-full bg-[var(--color-activity-cpu)]" />
             <span class="font-mono">{p.name}</span>
           </span>
           <span class="font-mono tabular-nums text-[var(--color-text-3)]">
-            {p.pct}%
+            {p.spec}
           </span>
         </li>
       ))
