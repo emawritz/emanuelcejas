@@ -8,8 +8,8 @@ interface Props {
 const { locale } = Astro.props;
 const t =
   locale === "es"
-    ? { eyebrow: "Actividad", title: "Lo que hice este año, día por día.", total: "contribuciones en 12 meses", week: "esta semana", streak: "días seguidos", note: "En vivo desde GitHub, se actualiza cada hora. Incluye repos privados (solo la cantidad).", error: "La actividad no está disponible ahora." }
-    : { eyebrow: "Activity", title: "What I shipped this year, day by day.", total: "contributions in 12 months", week: "this week", streak: "day streak", note: "Live from GitHub, refreshed hourly. Includes private repos (counts only).", error: "Activity is unavailable right now." };
+    ? { eyebrow: "Actividad", title: "Lo que hice este año, día por día.", total: "contribuciones en 12 meses", week: "esta semana", note: "En vivo desde GitHub, se actualiza cada hora. Incluye repos privados (solo la cantidad).", error: "La actividad no está disponible ahora." }
+    : { eyebrow: "Activity", title: "What I shipped this year, day by day.", total: "contributions in 12 months", week: "this week", note: "Live from GitHub, refreshed hourly. Includes private repos (counts only).", error: "Activity is unavailable right now." };
 const fmt = locale === "es" ? "es-AR" : "en-US";
 ---
 
@@ -22,10 +22,9 @@ const fmt = locale === "es" ? "es-AR" : "en-US";
   <h2 id="activity-title" class="section-h2 mt-6 max-w-3xl">{t.title}</h2>
 
   <div id="gh-activity" data-fmt={fmt} data-error={t.error} class="mt-10" aria-live="polite">
-    <dl class="grid grid-cols-3 gap-6 sm:max-w-xl">
+    <dl class="grid grid-cols-2 gap-6 sm:max-w-md">
       <div><dt class="sr-only">{t.total}</dt><dd class="text-[34px] font-semibold tracking-[-0.03em] text-[var(--color-text)]" data-k="total">—</dd><p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[rgb(var(--ink)/0.64)]">{t.total}</p></div>
       <div><dt class="sr-only">{t.week}</dt><dd class="text-[34px] font-semibold tracking-[-0.03em] text-[var(--color-text)]" data-k="week">—</dd><p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[rgb(var(--ink)/0.64)]">{t.week}</p></div>
-      <div><dt class="sr-only">{t.streak}</dt><dd class="text-[34px] font-semibold tracking-[-0.03em] text-[var(--color-text)]" data-k="streak">—</dd><p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[rgb(var(--ink)/0.64)]">{t.streak}</p></div>
     </dl>
     <div class="mt-8 overflow-x-auto pb-2">
       <div data-grid class="grid w-max grid-flow-col grid-rows-7 gap-[3px]" role="img" aria-label={t.title}></div>
@@ -43,8 +42,8 @@ const fmt = locale === "es" ? "es-AR" : "en-US";
     const shades = ["rgb(var(--ink)/0.06)", "#c9d9ea", "#9dbad8", "#6f93b8", "#3f6690"];
     fetch("/api/activity/")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data: { total: number; week: number; streak: number; days: { d: string; c: number; l: number }[] }) => {
-        for (const k of ["total", "week", "streak"] as const) {
+      .then((data: { total: number; week: number; days: { d: string; c: number; l: number }[] }) => {
+        for (const k of ["total", "week"] as const) {
           const el = root.querySelector(`[data-k="${k}"]`);
           if (el) el.textContent = nf.format(data[k]);
         }

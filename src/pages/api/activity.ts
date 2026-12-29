@@ -22,13 +22,8 @@ export const GET: APIRoute = async () => {
 
     const total = days.reduce((s, x) => s + x.c, 0);
     const week = days.slice(-7).reduce((s, x) => s + x.c, 0);
-    let streak = 0;
-    for (let i = days.length - 1; i >= 0; i--) {
-      if (days[i].c > 0) streak++;
-      else if (i < days.length - 1) break; // today can still be empty
-    }
 
-    return new Response(JSON.stringify({ total, week, streak, days }), {
+    return new Response(JSON.stringify({ total, week, days }), {
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
