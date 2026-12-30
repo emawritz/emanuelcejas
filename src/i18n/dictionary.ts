@@ -1425,7 +1425,7 @@ export const es: Dict = {
           "Experimento personal. Aprende el patrón de diseño de un short de referencia y genera nuevos que replican su estilo. Stack de media local y gratuito, Claude Code como cerebro, render con HyperFrames.",
         highlight: "stack de media 100% local · un short de 30 s en 3 min 16 s en una Mac mini",
         stack: ["Python", "Node", "HyperFrames", "ffmpeg", "Claude Code"],
-        links: [{ label: "Ver demo (video)", href: "/media/reelforge-gta6.mp4" }],
+        links: [{ label: "Ver demo (video)", href: "/media/reelforge-gta6.mp4" }, { label: "GitHub", href: "https://github.com/emawritz/reelforge" }],
         why:
           "El formato short tiene un patrón de diseño repetible — ritmo de cortes, tipografía, timing de los textos — y replicarlo a mano es trabajo mecánico. Quería ver si un agente podía extraer ese patrón de un video de referencia y aplicarlo a contenido nuevo.",
         decisions: [
@@ -3120,7 +3120,7 @@ export const en: Dict = {
           "Personal experiment. Learns the design pattern of a reference short-form video and generates new ones that replicate its style. Free local media stack, Claude Code as the brain, HyperFrames render.",
         highlight: "100% local media stack · a 30 s short rendered in 3 min 16 s on a Mac mini",
         stack: ["Python", "Node", "HyperFrames", "ffmpeg", "Claude Code"],
-        links: [{ label: "Watch demo (video)", href: "/media/reelforge-gta6.mp4" }],
+        links: [{ label: "Watch demo (video)", href: "/media/reelforge-gta6.mp4" }, { label: "GitHub", href: "https://github.com/emawritz/reelforge" }],
         why:
           "Short-form video has a repeatable design pattern — cut rhythm, typography, text timing — and replicating it by hand is mechanical work. I wanted to see whether an agent could extract that pattern from a reference video and apply it to new content.",
         decisions: [
