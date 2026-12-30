@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MenuBar from "../components/MenuBar.astro";
+import ReelForgeLanding from "../components/ReelForgeLanding.astro";
+import { getDict, type Locale } from "../i18n/dictionary";
+
+const locale: Locale = "es";
+const dict = getDict(locale);
+---
+
+<Layout
+  locale={locale}
+  dict={dict}
+  title="ReelForge · genera shorts con el estilo de otro video — Emanuel Cejas"
+  description="Open source: aprende el estilo de un short de referencia y genera videos nuevos que lo replican. Claude, Kokoro y HyperFrames en una Mac."
+  pathEs="/reelforge"
+  pathEn="/en/reelforge"
+  ogImagePath="/og/reelforge.png"
+  keywords="ReelForge, short video generator, AI video, HyperFrames, Kokoro TTS, Claude Code, open source"
+>
+  <MenuBar locale={locale} dict={dict} />
+  <main class="pt-16">
+    <ReelForgeLanding locale={locale} />
+  </main>
+</Layout>

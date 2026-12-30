@@ -1,0 +1,187 @@
+---
+import type { Locale } from "../i18n/dictionary";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const REPO = "https://github.com/emawritz/reelforge";
+const es = locale === "es";
+
+const t = es
+  ? {
+      back: "← proyectos",
+      backHref: "/proyectos/",
+      eyebrow: "Open source · MIT",
+      title: "Le pasás un short que te gusta.",
+      accent: "Genera shorts nuevos con el mismo estilo.",
+      intro:
+        "ReelForge mira un video de referencia, aprende su patrón de diseño —ritmo de cortes, estilo y timing de los subtítulos, paleta, tipo de plano— y genera videos verticales nuevos que lo replican, sobre cualquier tema.",
+      github: "Ver en GitHub",
+      demo: "Ver la demo con sonido",
+      stat: "Un short de 30 s, de la noticia al render, en 3 min 16 s en una Mac mini.",
+      whyTitle: "Por qué",
+      why:
+        "Los shorts que funcionan tienen un patrón repetible: cada cuánto cortan, dónde van los subtítulos, cuándo cae el gancho. Las herramientas de plantillas te dan su estilo, no el que funciona en tu nicho. ReelForge extrae ese patrón a un pattern.json y lo usa como molde. Ninguna herramienta hacía esa extracción: ese cableado es el producto.",
+      howTitle: "Cómo funciona",
+      stages: [
+        ["Aprende", "Lee el video de referencia: cadencia de cortes, subtítulos (texto, posición, timing, color, peso), movimiento de cámara, tipo de plano y grilla de beats.", "PySceneDetect · Apple Vision OCR · OpenCV · open_clip"],
+        ["Escribe", "Claude escribe el guion del tema siguiendo los beats del original: gancho, contexto, mecanismo, giro.", "Claude"],
+        ["Narra", "Voz local y marcas de tiempo palabra por palabra para los subtítulos karaoke.", "Kokoro · mlx-whisper"],
+        ["Ilustra", "Cada beat va a la fuente que corresponde: clips de stock, imágenes generadas en la Mac o gráficos animados.", "Pexels · mflux · HyperFrames"],
+        ["Compone y renderiza", "Junta patrón, guion, voz y visuales en una composición HTML/CSS/GSAP y la renderiza a MP4 de forma determinística.", "HyperFrames"],
+      ],
+      decisionsTitle: "Decisiones",
+      decisions: [
+        ["Media local y gratis", "Las APIs de video generativo cobran por segundo y no dejan iterar. Acá probar otra variante cuesta cero. El video generativo local quedó descartado: minutos por segundo de video en una Mac."],
+        ["Claude razona, las herramientas ejecutan", "Leer el patrón, escribir y componer va al modelo. Detectar escenas, OCR, voz y render son locales y reproducibles."],
+        ["Cada proveedor es opcional", "Si falta una clave, esa fuente se apaga y el router pasa a la siguiente. El pipeline no se rompe."],
+      ],
+      startTitle: "Probarlo",
+      startNote: "Requiere macOS con Apple Silicon, Python 3.10+, Node 20+, ffmpeg y Claude Code. Poné tu video de referencia en refs/reference.mp4.",
+      by: "Hecho por Emanuel Cejas.",
+      byLink: "Ver más proyectos",
+    }
+  : {
+      back: "← projects",
+      backHref: "/en/projects/",
+      eyebrow: "Open source · MIT",
+      title: "Give it a short you like.",
+      accent: "Get new shorts in the same style.",
+      intro:
+        "ReelForge watches a reference video, learns its design pattern —cut rhythm, caption style and timing, palette, shot type— and generates new vertical videos that replicate it, on any topic.",
+      github: "View on GitHub",
+      demo: "Watch the demo with sound",
+      stat: "A 30 s short, from news to render, in 3 min 16 s on a Mac mini.",
+      whyTitle: "Why",
+      why:
+        "Shorts that work have a repeatable pattern: how often they cut, where the captions sit, when the hook lands. Template tools give you their style, not the one that works in your niche. ReelForge extracts that pattern into a pattern.json and uses it as the blueprint. No tool did that extraction: that wiring is the product.",
+      howTitle: "How it works",
+      stages: [
+        ["Learn", "Reads the reference: cut cadence, captions (text, position, timing, color, weight), camera motion, shot type and beat grid.", "PySceneDetect · Apple Vision OCR · OpenCV · open_clip"],
+        ["Script", "Claude writes the script for the topic following the original's beats: hook, context, mechanism, twist.", "Claude"],
+        ["Voice", "Local voice plus word-level timestamps for karaoke captions.", "Kokoro · mlx-whisper"],
+        ["Visuals", "Each beat goes to the right source: stock clips, images generated on the Mac, or motion graphics.", "Pexels · mflux · HyperFrames"],
+        ["Compose and render", "Merges pattern, script, voice and visuals into an HTML/CSS/GSAP composition and renders it to MP4 deterministically.", "HyperFrames"],
+      ],
+      decisionsTitle: "Decisions",
+      decisions: [
+        ["Local, free media", "Generative-video APIs charge per second and make iterating expensive. Here another variant costs nothing. Local generative video was ruled out: minutes per second of footage on a Mac."],
+        ["Claude reasons, tools execute", "Reading the pattern, scripting and composing go to the model. Scene detection, OCR, voice and render are local and reproducible."],
+        ["Every provider is optional", "If a key is missing, that source switches off and the router falls back to the next. The pipeline doesn't break."],
+      ],
+      startTitle: "Try it",
+      startNote: "Requires macOS on Apple Silicon, Python 3.10+, Node 20+, ffmpeg and Claude Code. Put your reference video at refs/reference.mp4.",
+      by: "Built by Emanuel Cejas.",
+      byLink: "See more projects",
+    };
+
+const install = `git clone ${REPO} && cd reelforge
+pip install -e . && npm install
+reelforge-gen --refs refs/reference.mp4 --topic "..."`;
+---
+
+<section class="container-wide pb-12 pt-[var(--space-section)]" aria-labelledby="rf-title">
+  <a
+    href={t.backHref}
+    class="mb-12 flex w-fit font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-3)] transition-colors hover:text-[var(--color-amber)]"
+  >
+    {t.back}
+  </a>
+  <div class="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
+    <div>
+      <p class="section-eyebrow">
+        <span class="led-dot" aria-hidden="true"></span>
+        <span>{t.eyebrow}</span>
+        <span class="ml-2 font-mono text-[10.5px] tracking-[0.18em] text-[var(--color-text-faint)]">/ REELFORGE</span>
+      </p>
+      <h1 id="rf-title" class="section-h2 mt-6 max-w-3xl">
+        {t.title} <span class="text-[rgb(var(--ink)/0.6)]">{t.accent}</span>
+      </h1>
+      <p class="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-[var(--color-text-2)]">{t.intro}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={REPO}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center rounded-full bg-[var(--color-text)] px-6 text-[14px] font-medium text-[var(--color-bg,#fff)] transition-opacity hover:opacity-85"
+        >
+          {t.github} ↗
+        </a>
+        <a
+          href="/media/reelforge-gta6.mp4"
+          class="inline-flex min-h-11 items-center rounded-full border-[0.5px] border-[var(--color-divider-strong)] px-6 text-[14px] font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-text)]"
+        >
+          {t.demo}
+        </a>
+      </div>
+      <p class="mt-8 font-mono text-[12px] uppercase tracking-[0.12em] text-[rgb(var(--ink)/0.64)]">{t.stat}</p>
+    </div>
+    <video
+      class="mx-auto w-[260px] rounded-[26px] shadow-[0_30px_60px_rgba(0,0,0,0.25)]"
+      src="/media/reelforge-gta6.mp4"
+      poster="/media/reelforge-poster.jpg"
+      width="540"
+      height="960"
+      controls
+      muted
+      playsinline
+      preload="none"
+    ></video>
+  </div>
+</section>
+
+<section class="container-wide py-10" aria-labelledby="rf-why">
+  <div class="grid gap-6 border-t-[0.5px] border-[var(--color-divider-strong)] pt-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
+    <h2 id="rf-why" class="text-[20px] font-semibold tracking-[-0.015em] text-[var(--color-text)]">{t.whyTitle}</h2>
+    <p class="max-w-[68ch] text-[15.5px] leading-relaxed text-[var(--color-text-2)]">{t.why}</p>
+  </div>
+</section>
+
+<section class="container-wide py-10" aria-labelledby="rf-how">
+  <div class="grid gap-6 border-t-[0.5px] border-[var(--color-divider-strong)] pt-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
+    <h2 id="rf-how" class="text-[20px] font-semibold tracking-[-0.015em] text-[var(--color-text)]">{t.howTitle}</h2>
+    <ol class="flex flex-col gap-6">
+      {
+        t.stages.map(([name, detail, tools], i) => (
+          <li class="grid grid-cols-[2.5rem_1fr] gap-x-2">
+            <span class="font-mono text-[12px] text-[var(--color-amber)]">{String(i + 1).padStart(2, "0")}</span>
+            <div class="flex flex-col gap-1">
+              <h3 class="text-[16px] font-semibold text-[var(--color-text)]">{name}</h3>
+              <p class="text-[14.5px] leading-relaxed text-[var(--color-text-2)]">{detail}</p>
+              <p class="font-mono text-[11.5px] tracking-[0.04em] text-[rgb(var(--ink)/0.62)]">{tools}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="container-wide py-10" aria-labelledby="rf-decisions">
+  <div class="grid gap-6 border-t-[0.5px] border-[var(--color-divider-strong)] pt-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
+    <h2 id="rf-decisions" class="text-[20px] font-semibold tracking-[-0.015em] text-[var(--color-text)]">{t.decisionsTitle}</h2>
+    <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-3">
+      {
+        t.decisions.map(([name, detail]) => (
+          <div class="flex flex-col gap-1">
+            <dt class="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--color-text)]">{name}</dt>
+            <dd class="text-[14.5px] leading-relaxed text-[var(--color-text-2)]">{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="container-wide pb-24 pt-10" aria-labelledby="rf-start">
+  <div class="rounded-[18px] border-[0.5px] border-[var(--color-divider-strong)] bg-[rgb(var(--glass)/0.78)] p-7 sm:p-9" data-glass>
+    <h2 id="rf-start" class="text-[20px] font-semibold tracking-[-0.015em] text-[var(--color-text)]">{t.startTitle}</h2>
+    <pre class="mt-5 overflow-x-auto rounded-[12px] bg-[#1c1c1e] p-5 font-mono text-[13px] leading-relaxed text-[#f5f5f7]"><code>{install}</code></pre>
+    <p class="mt-4 text-[13.5px] leading-relaxed text-[var(--color-text-2)]">{t.startNote}</p>
+  </div>
+  <p class="mt-8 text-[14px] text-[var(--color-text-2)]">
+    {t.by} <a href={t.backHref} class="underline underline-offset-2 hover:text-[var(--color-amber)]">{t.byLink}</a>
+  </p>
+</section>

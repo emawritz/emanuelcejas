@@ -98,7 +98,7 @@ Trading experiments (personal, not offered as a service)
 R&D tools
 - **Lume** (2026, personal experiment) — Multi-Modal Generative Web Design (MMGD): AI conversation plus visual editing that outputs clean Astro/Next + Tailwind code. Full PRD, 7 docs, Next.js prototype.
 - **fb-marketplace-search** (2026) — Facebook Marketplace scraping plus visual ranking with local CLIP embeddings (MPS / CUDA / CPU). FastAPI + React.
-- **ReelForge** (2026, personal experiment) — learns the design pattern of a reference short-form video and generates new ones replicating its style. Fully local media stack, Claude Code as the brain, HyperFrames render. Open source (MIT): https://github.com/emawritz/reelforge
+- **ReelForge** (2026, personal experiment) — learns the design pattern of a reference short-form video and generates new ones replicating its style. Fully local media stack, Claude Code as the brain, HyperFrames render. Open source (MIT): https://github.com/emawritz/reelforge · project page: https://emanuelcejas.vercel.app/reelforge/
 - **mini-state-machine** (2026) — pure finite state machine for TypeScript with zero runtime dependencies. Plain-object definitions, four methods and one hook, plus a CLI that runs definitions from JSON.
 
 ## Stack in production (not on the CV)
