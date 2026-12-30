@@ -812,8 +812,8 @@ export const es: Dict = {
     items: [
       { period: "Jul 2026 — hoy", role: "Senior Full Stack Engineer", org: "UMA Health", detail: "Plataforma de telemedicina: el alta y la habilitación de profesionales, y las herramientas del equipo de Operaciones. NestJS, Firestore, Postgres, Next.js." },
       { period: "Jul 2025 — hoy", role: "Founder & Senior Product Engineer", org: "Duvaltech", detail: "Mi estudio. De acá salieron LocalCenter, Sesión, BoletoLive, Core Agencia y Escena." },
-      { period: "Ene 2025 — Dic 2025", role: "Software Engineer", org: "Softtek", detail: "Aplicaciones empresariales en Angular y Node.js para la infraestructura energética de YPF." },
-      { period: "Nov 2021 — Ene 2025", role: "Full Stack Developer", org: "Soflex", detail: "Aplicaciones full stack: frontend en Angular, backend en Node.js." },
+      { period: "Ene 2025 — Dic 2025", role: "Software Engineer", org: "Softtek", detail: "Desarrollo y mantenimiento de la aplicación de Upstream de YPF, en Angular y Node.js." },
+      { period: "Nov 2021 — Ene 2025", role: "Full Stack Developer", org: "Soflex", detail: "Creación y mantenimiento de aplicaciones full stack (Angular + Node.js) y su diseño de UX y UI." },
       { period: "2020 — Oct 2021", role: "Developer independiente", org: "PyMEs", detail: "Software a medida: sitios, sistemas de gestión y automatizaciones." },
     ],
   },
@@ -2471,8 +2471,8 @@ export const en: Dict = {
     items: [
       { period: "Jul 2026 — now", role: "Senior Full Stack Engineer", org: "UMA Health", detail: "Telemedicine platform: provider onboarding and credentialing, and tooling for the Operations team. NestJS, Firestore, Postgres, Next.js." },
       { period: "Jul 2025 — now", role: "Founder & Senior Product Engineer", org: "Duvaltech", detail: "My studio. Home of LocalCenter, Sesión, BoletoLive, Core Agencia and Escena." },
-      { period: "Jan 2025 — Dec 2025", role: "Software Engineer", org: "Softtek", detail: "Enterprise applications in Angular and Node.js for YPF's energy infrastructure." },
-      { period: "Nov 2021 — Jan 2025", role: "Full Stack Developer", org: "Soflex", detail: "Full stack applications: Angular front end, Node.js backend." },
+      { period: "Jan 2025 — Dec 2025", role: "Software Engineer", org: "Softtek", detail: "Built and maintained YPF's Upstream application in Angular and Node.js." },
+      { period: "Nov 2021 — Jan 2025", role: "Full Stack Developer", org: "Soflex", detail: "Built and maintained full stack applications (Angular + Node.js) and designed their UX and UI." },
       { period: "2020 — Oct 2021", role: "Independent Developer", org: "Small businesses", detail: "Custom software: websites, management systems and automations." },
     ],
   },

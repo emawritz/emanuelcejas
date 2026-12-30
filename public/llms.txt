@@ -26,8 +26,8 @@
 
 - **UMA Health** — Senior Full Stack Engineer · Jul 2026 → present · telemedicine platform: provider onboarding and credentialing, Operations tooling. NestJS + Firestore + Postgres, Next.js, OpenAPI gateway on Cloud Run.
 - **Duvaltech** — Founder & Senior Product Engineer · Jul 2025 → present · own studio; LocalCenter, Sesión, BoletoLive, Core Agencia and Escena came out of it.
-- **Softtek** — Software Engineer · Jan 2025 → Dec 2025 · Angular + Node.js enterprise apps for YPF's energy infrastructure; SQL Server, REST APIs.
-- **Soflex** — Full Stack Developer · Nov 2021 → Jan 2025 · full stack applications, Angular front end, Node.js backend.
+- **Softtek** — Software Engineer · Jan 2025 → Dec 2025 · built and maintained YPF's Upstream (exploration and production) application in Angular + Node.js; SQL Server, REST APIs.
+- **Soflex** — Full Stack Developer · Nov 2021 → Jan 2025 · built and maintained full stack applications (Angular + Node.js) and designed their UX and UI.
 - **Independent** — Developer · 2020 → Oct 2021 · custom software for small businesses.
 - **Education** — Systems Analyst, UAI (2024 → in progress).
 
