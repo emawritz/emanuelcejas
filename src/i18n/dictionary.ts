@@ -616,7 +616,7 @@ export const es: Dict = {
       },
     ],
     cta: {
-      label: "Ver los 22 proyectos con detalle",
+      label: "Ver los 23 proyectos con detalle",
       sub: "Por qué los hice, qué decidí, qué aprendí.",
       href: "/proyectos",
     },
@@ -1226,6 +1226,41 @@ export const es: Dict = {
         ],
         lessons: [
           "Los servidores MCP son el formato correcto para conectar sistemas al agente que ya tiene tu contexto, en lugar de construir una integración más que vive aislada.",
+        ],
+      },
+      {
+        slug: "leadhub",
+        category: "ai",
+        size: "small",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "LeadHub",
+        tagline:
+          "Buscás \"ferreterías en Quilmes\" y trae los negocios de Google Maps con email, WhatsApp, CUIT y redes, sin duplicados. Después los filtrás, exportás a CSV o los trabajás en un pipeline tipo CRM. Corre en tu máquina.",
+        highlight: "open source · MIT · scraping + enriquecimiento + CRM self-hosted",
+        stack: ["TypeScript", "Playwright", "Fastify", "Drizzle", "PostgreSQL", "React"],
+        links: [{ label: "GitHub", href: "https://github.com/emawritz/leadhub" }],
+        why:
+          "Prospectar comercios locales a mano es copiar y pegar de Google Maps a una planilla. Quería una herramienta que busque, complete los datos de contacto visitando la web de cada negocio y deje los leads listos para trabajar.",
+        decisions: [
+          {
+            heading: "Ingesta idempotente",
+            body:
+              "Cada negocio tiene una clave de deduplicación: volver a correr una búsqueda actualiza los datos, nunca duplica.",
+          },
+          {
+            heading: "Lógica pura separada del I/O",
+            body:
+              "Deduplicación, validación de CUIT y email, puntaje y exportación viven en un paquete sin I/O, testeado con Vitest. El scraper, la API y la web lo consumen.",
+          },
+          {
+            heading: "OpenStreetMap como fuente alternativa",
+            body:
+              "Google Maps pone captchas; OpenStreetMap no. Tener dos fuentes evita depender de una sola.",
+          },
+        ],
+        lessons: [
+          "El dato que más vale no está en Google Maps sino en la web del negocio: email, CUIT y WhatsApp salen de ahí.",
         ],
       },
       {
@@ -2275,7 +2310,7 @@ export const en: Dict = {
       },
     ],
     cta: {
-      label: "Read all 22 projects in depth",
+      label: "Read all 23 projects in depth",
       sub: "Why I built them, what I decided, what I learned.",
       href: "/en/projects",
     },
@@ -2885,6 +2920,41 @@ export const en: Dict = {
         ],
         lessons: [
           "MCP servers are the right shape for connecting systems to the agent that already has your context, instead of building one more integration that lives isolated.",
+        ],
+      },
+      {
+        slug: "leadhub",
+        category: "ai",
+        size: "small",
+        year: "2026",
+        statuses: ["SHIPPED"],
+        name: "LeadHub",
+        tagline:
+          "Search \"hardware stores in Quilmes\" and it pulls the businesses from Google Maps with email, WhatsApp, tax ID and socials, deduplicated. Then filter them, export to CSV or work them in a CRM-style pipeline. Runs on your machine.",
+        highlight: "open source · MIT · scraping + enrichment + self-hosted CRM",
+        stack: ["TypeScript", "Playwright", "Fastify", "Drizzle", "PostgreSQL", "React"],
+        links: [{ label: "GitHub", href: "https://github.com/emawritz/leadhub" }],
+        why:
+          "Prospecting local businesses by hand means copying from Google Maps into a spreadsheet. I wanted a tool that searches, fills in contact data by visiting each business's website, and leaves the leads ready to work.",
+        decisions: [
+          {
+            heading: "Idempotent ingest",
+            body:
+              "Every business has a dedup key: re-running a search updates the data and never duplicates it.",
+          },
+          {
+            heading: "Pure logic split from I/O",
+            body:
+              "Dedup, tax ID and email validation, scoring and export live in a package with no I/O, tested with Vitest. The scraper, API and web app all use it.",
+          },
+          {
+            heading: "OpenStreetMap as a fallback source",
+            body:
+              "Google Maps throws captchas; OpenStreetMap doesn't. Two sources means no single point of failure.",
+          },
+        ],
+        lessons: [
+          "The most valuable data isn't on Google Maps but on the business's own website: email, tax ID and WhatsApp come from there.",
         ],
       },
       {

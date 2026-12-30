@@ -71,6 +71,7 @@ const person = (locale: Locale) => ({
   sameAs: [
     "https://github.com/emawritz",
     "https://www.linkedin.com/in/emanuel-cejas/",
+    "https://x.com/emaacejas97",
     "https://duvaltech.com.ar",
   ],
   worksFor: [

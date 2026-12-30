@@ -20,6 +20,7 @@
 - Email: emanuel.cejas.ar@gmail.com
 - GitHub: https://github.com/emawritz
 - LinkedIn: https://www.linkedin.com/in/emanuel-cejas/
+- X: https://x.com/emaacejas97
 - Website: https://emanuelcejas.vercel.app
 
 ## Work history
@@ -63,7 +64,7 @@ Tailscale/SSH. MIT licensed.
 Stack: Tauri 2, Rust, Svelte 5, Tailscale, MCP.
 Repo: https://github.com/emawritz/share-sharvis
 
-## Full project catalog (22 projects, 4 categories)
+## Full project catalog (23 projects, 4 categories)
 
 Detail pages — why it was built, what was decided, what was learned:
 https://emanuelcejas.vercel.app/proyectos (ES) ·
@@ -86,6 +87,7 @@ AI systems
 - **Agentingk** (2026, built for a private client) — multi-tenant conversational AI operators on WhatsApp. Multi-line, anti-ban, human handover, failover to official WABA. Turborepo, Postgres + pgvector, Baileys / OpenWA / WABA.
 - **lightrag-mcp** (2026) — MCP server for LightRAG, connecting Claude Code to a unified knowledge graph + vector store. Python 3.13, Voyage AI embeddings, Anthropic API.
 - **whatsapp-mcp** (2026) — MCP server connecting WhatsApp to Claude Code: read messages, transcribe audio, analyze images from the terminal, with the codebase context already loaded. Baileys + local SQLite, nothing in the cloud. https://github.com/emawritz/whatsapp-mcp
+- **LeadHub** (2026, open source, MIT) — search Google Maps for local businesses, enrich them with email, WhatsApp, CUIT and socials by visiting each website, dedupe idempotently into Postgres and work them in a self-hosted CRM pipeline. TypeScript, Playwright, Fastify, Drizzle, React. https://github.com/emawritz/leadhub
 - **jobs-pipeline** (2026, MIT) — local agent running a senior job hunt end-to-end: scrapes 16 sources, scores with Haiku, drafts cover letters with Sonnet, fills ATS forms via Playwright, tracks replies and bounces. A done-right senior application costs ~22 minutes; 50 a week is 18 hours. https://github.com/emawritz/jobs-pipeline
 - **AI audit — Argentine retail group** (2026) — AI audit package for a retail group: process map first, then an agent portfolio, human-in-the-loop governance, ROI model, phased roadmap, risk and compliance. 10 documents. Client name withheld.
 - **marketing-engine** (2026, live with paying clients) — replaces the community manager with AI: analyses the brand, generates visual content, publishes and learns. WhatsApp is the primary frontend (80% of daily use never opens the app); Sonnet sets strategy, Haiku generates daily variants. Measured: **~$3.60 USD/month of inference for 20 clients**. Stack: Fastify, Drizzle, PostgreSQL, Redis, React, Flutter, Claude Sonnet + Haiku.
