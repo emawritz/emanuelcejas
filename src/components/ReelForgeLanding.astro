@@ -39,7 +39,7 @@ const t = es
         ["Cada proveedor es opcional", "Si falta una clave, esa fuente se apaga y el router pasa a la siguiente. El pipeline no se rompe."],
       ],
       startTitle: "Probarlo",
-      startNote: "Requiere macOS con Apple Silicon, Python 3.10+, Node 20+, ffmpeg y Claude Code. Poné tu video de referencia en refs/reference.mp4.",
+      startNote: "Requiere macOS con Apple Silicon (o Linux con Docker), Python 3.10+, Node 22.19+, ffmpeg y Claude Code. Trae 3 estilos listos, 5 idiomas (es, en, pt, fr, it), variantes A/B de gancho con --variants y una interfaz web local con reelforge-ui.",
       by: "Hecho por Emanuel Cejas.",
       byLink: "Ver más proyectos",
     }
@@ -72,14 +72,14 @@ const t = es
         ["Every provider is optional", "If a key is missing, that source switches off and the router falls back to the next. The pipeline doesn't break."],
       ],
       startTitle: "Try it",
-      startNote: "Requires macOS on Apple Silicon, Python 3.10+, Node 20+, ffmpeg and Claude Code. Put your reference video at refs/reference.mp4.",
+      startNote: "Requires macOS on Apple Silicon (or Linux with Docker), Python 3.10+, Node 22.19+, ffmpeg and Claude Code. Ships 3 ready-made styles, 5 languages (en, es, pt, fr, it), A/B hook variants with --variants and a local web UI with reelforge-ui.",
       by: "Built by Emanuel Cejas.",
       byLink: "See more projects",
     };
 
 const install = `git clone ${REPO} && cd reelforge
 pip install -e . && npm install
-reelforge-gen --refs refs/reference.mp4 --topic "..."`;
+reelforge-gen --style news-bold --lang en --variants 2 --topic "..."`;
 ---
 
 <section class="container-wide pb-12 pt-[var(--space-section)]" aria-labelledby="rf-title">
